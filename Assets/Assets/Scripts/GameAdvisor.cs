@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -47,7 +48,7 @@ namespace WorldSim
         // --- what has already been said
         readonly HashSet<string> said = new HashSet<string>();
         readonly Dictionary<string, float> lastSaid = new Dictionary<string, float>();
-        readonly int[] knownTiers = new int[4];
+        int[] knownTiers;   // tiers as of the last Changed event, to spot which trait moved
         float nextPoll, startTime;
         int peakOccupied, lastOccupied, lives;
         bool wasDrought, hadLife;
@@ -102,7 +103,7 @@ namespace WorldSim
             {
                 model = world != null ? world.Model : null; // created in WorldBootstrap.Start
                 if (model == null) return;
-                model.Evolution.Tiers.CopyTo(knownTiers, 0);
+                knownTiers = model.Evolution.Tiers.ToArray();
                 model.Evolution.Changed += OnEvolutionChanged;
             }
 
@@ -249,7 +250,7 @@ namespace WorldSim
             else { trait = PlantAttribute.Canopy; dir = +1; why = "a bigger canopy grows faster and earns more DNA"; }
 
             EvolutionModel evo = model.Evolution;
-            int current = evo.GetTier(trait);
+            int current = evo.Tiers[trait];
             int target = current + dir;
             if (target < 0 || target > TierTable.MaxTier)
                 return $"Suggested: {trait} is already at its limit, so try Canopy or Spread instead.";
@@ -264,14 +265,14 @@ namespace WorldSim
         // Explains what the player just evolved.
         void OnEvolutionChanged()
         {
-            int[] tiers = model.Evolution.Tiers;
-            for (int k = 0; k < 4; k++)
+            var tiers = model.Evolution.Tiers;
+            for (int k = 0; k < tiers.Count; k++)
             {
                 if (tiers[k] == knownTiers[k]) continue;
                 bool up = tiers[k] > knownTiers[k];
                 Say(Tone.Info, $"{(PlantAttribute)k} {(up ? "raised" : "lowered")} to tier {tiers[k]}", Effect((PlantAttribute)k, up));
+                knownTiers[k] = tiers[k];
             }
-            tiers.CopyTo(knownTiers, 0);
         }
 
         static string Effect(PlantAttribute trait, bool up)

@@ -66,5 +66,9 @@ namespace WorldSim
             ShowColorView(showingAlternate);
             FilterToggled?.Invoke(this, showingAlternate);
         }
+        public void ChangeFieldFilter(string fieldName)
+        {
+            this.alternateFieldName = fieldName;
+        }
     }
 }

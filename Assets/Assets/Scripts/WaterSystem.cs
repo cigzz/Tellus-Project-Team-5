@@ -17,7 +17,6 @@ namespace WorldSim
         public float CapacityGrowth = 0.06f;  // per deg C (~doubles every 11.5 deg C)
         public float CapacityMin = 0.04f;
         public float CapacityMax = 1.0f;
-        public float LapseRate = 10f;         // deg C colder on the highest peak than at the lowest point
 
         [Header("Evaporation")]
         public float EvapGrowth = 0.05f;      // evaporation speeds up this much per deg C above 15
@@ -27,6 +26,10 @@ namespace WorldSim
         [Header("Rain, snow and ice")]
         public float OverflowRain = 0.35f;    // share of vapour above capacity that falls each tick
         public float IceRate = 0.05f;         // share of water frozen (below 0) or ice melted (above 0) per tick, at 10 deg C past freezing
+        [Tooltip("Glacier flow: share of the ice difference between two tiles moved per tick once the ice is thick. Keep <= 0.25.")]
+        public float IceFlow = 0.05f;
+        [Tooltip("Ice thickness at which flow reaches full IceFlow speed. Thinner ice flows proportionally slower.")]
+        public float IceFlowFullAt = 1.5f;
 
         [Header("Runoff (water flows downhill)")]
         public float RunoffRate = 0.2f;       // keep <= 0.25 so 4 neighbours can't overshoot
@@ -76,10 +79,14 @@ namespace WorldSim
     //   2. Per tile: evaporation (+ transpiration), rain or snow, freeze / melt, latent heat.
     //   3. Runoff: free water flows to lower neighbours, so basins pool and slopes dry.
     //   4. Surface water seeps sideways a little (env.DW).
+    //   5. Glacier flow: thick ice spreads toward thinner neighbours.
+    //
+    // Temperatures come straight from the "temperature" field. TemperatureSystem already makes high ground colder
+    // and adds the vapour greenhouse, so this system does neither.
     //
     // Where the variety comes from (so the water map isn't a flat wash):
     //   - "soil": a fixed noise pattern. Sandy tiles (low soil) hold little and dry quickly; clay tiles (high soil)
-    //     hold more and evaporate slower. Same average as before.
+    //     hold more and evaporate slower.
     //   - "storms": a second noise pattern that drifts east over time and scales rain, so wet and dry bands move across the map.
     //   - Starting water is scattered by the soil pattern (total unchanged), so the first minutes already look uneven.
     //   - Terrain: runoff fills basins and drains peaks.
@@ -96,6 +103,7 @@ namespace WorldSim
 
         readonly int[] neighbours = new int[4];   // scratch for Runoff
         readonly float[] drops = new float[4];
+        float[] iceDelta;                         // scratch for IceFlow, allocated on first use
 
         public WaterStats Stats { get; private set; }
         public static WaterStats Latest { get; private set; }
@@ -106,9 +114,9 @@ namespace WorldSim
             p = parameters ?? new WaterParams();
         }
 
-        // Most vapour air at this surface temperature can hold.
-        public float Capacity(float surfaceTemp)
-            => Mathf.Clamp(p.CapacityAt15C * Mathf.Exp(p.CapacityGrowth * (surfaceTemp - 15f)), p.CapacityMin, p.CapacityMax);
+        // Most vapour air at this temperature can hold.
+        public float Capacity(float temperature)
+            => Mathf.Clamp(p.CapacityAt15C * Mathf.Exp(p.CapacityGrowth * (temperature - 15f)), p.CapacityMin, p.CapacityMax);
 
         public void Tick(WorldGrid grid, int tickNumber)
         {
@@ -120,7 +128,6 @@ namespace WorldSim
             float[] humidity = grid.GetField("humidity");
             float[] biomass = grid.GetField("biomass");
             float[] ice = grid.GetField("ice");
-            float[] hNorm = TerrainFields.GetNormalizedHeight(grid);
 
             bool firstTick = !grid.HasField(SoilField);
             float[] soil = TerrainFields.GetNoise(grid, SoilField, p.SoilPatchSize, 1);
@@ -132,9 +139,8 @@ namespace WorldSim
             for (int i = 0; i < grid.CellCount; i++) meanHumidity += humidity[i];
             meanHumidity /= grid.CellCount;
 
+            // TemperatureSystem adds this to every tile's target temperature (read from WaterSystem.Latest).
             float vapourWarming = p.VapourGreenhouse * Mathf.Log(Mathf.Max(meanHumidity, 0.005f) / p.VapourReference);
-            // TemperatureSystem relaxes toward equilibrium by Lambda each tick, so nudging by Lambda * X shifts it by X.
-            float globalNudge = env.Lambda * vapourWarming;
             float rainMult = DroughtMultiplier(tickNumber);
             int stormShift = Mathf.FloorToInt(tickNumber * p.WindSpeed);
 
@@ -146,18 +152,21 @@ namespace WorldSim
                     float soilHere = Centered(soil[i], p.SoilVariation);                  // 1 +- variation
                     float stormHere = Centered(storms[grid.Index(Wrap(x - stormShift, grid.Width), y)], p.RainPatchiness);
 
-                    float tSurf = TerrainFields.SurfaceTemperature(temperature[i], hNorm[i], p.LapseRate);
-                    float cap = Capacity(tSurf);
-                    float h = humidity[i], w = water[i], ic = ice[i];
+                    float temp = temperature[i];
+                    float cap = Capacity(temp);
+                    float h = humidity[i], w = water[i], ic = ice[i], b = biomass[i];
                     float deficit = Mathf.Clamp01(1f - h / cap); // dry air pulls water up, saturated air doesn't
 
-                    // Evaporation: grows with warmth, slowed by canopy shade and clay soil. Ice sublimates at the frozen rate.
-                    float boost = Mathf.Min(Mathf.Exp(p.EvapGrowth * (tSurf - 15f)), p.EvapMaxBoost);
-                    if (tSurf <= 0f) boost *= p.FrozenEvapFactor;
-                    float canopy = traits.Canopy * biomass[i];
+                    // Evaporation: grows with warmth, slowed by clay soil and cut by up to 40% under full leaf cover.
+                    // Transpiration: plants draw water up through their leaves, so it scales with leaf area.
+                    // Ice sublimates at the same rate; below 0 deg C the boost already carries FrozenEvapFactor.
+                    float boost = Mathf.Min(Mathf.Exp(p.EvapGrowth * (temp - 15f)), p.EvapMaxBoost);
+                    if (temp <= 0f) boost *= p.FrozenEvapFactor;
                     float evapRate = env.Ke * p.Difficulty * boost * deficit / soilHere;
-                    float lift = Mathf.Min(evapRate * (1f - 0.4f * canopy) * w + env.Kt * traits.Transpiration * canopy * w * deficit, w);
-                    float sublimate = Mathf.Min(evapRate * ic, ic); // boost already carries FrozenEvapFactor below 0
+                    float evaporation = evapRate * (1f - 0.4f * traits.GroundCover(b)) * w;
+                    float transpiration = env.Kt * traits.Transpiration * traits.LeafArea(b) * w * deficit;
+                    float lift = Mathf.Min(evaporation + transpiration, w);
+                    float sublimate = Mathf.Min(evapRate * ic, ic);
 
                     // Rain: drizzle that grows as air nears saturation + downpour of anything above capacity, scaled by storms and drought.
                     float drizzle = env.Kr * h * Mathf.Min(h / cap, 2f);
@@ -167,24 +176,25 @@ namespace WorldSim
                     h += lift + sublimate - rain;
                     w -= lift;
                     ic -= sublimate;
-                    if (tSurf < 0f) ic += rain; else w += rain; // snow below freezing
+                    if (temp < 0f) ic += rain; else w += rain; // snow below freezing
 
                     // Freeze or melt, faster the further from 0 deg C.
-                    float change = p.IceRate * TerrainFields.Ramp(Mathf.Abs(tSurf), 0f, 10f);
-                    if (tSurf < 0f) { float f = change * w; w -= f; ic += f; }
+                    float change = p.IceRate * TerrainFields.Ramp(Mathf.Abs(temp), 0f, 10f);
+                    if (temp < 0f) { float f = change * w; w -= f; ic += f; }
                     else { float m = change * ic; ic -= m; w += m; }
 
-                    // Latent heat: evaporating cools the tile, condensing warms it. Plus the global vapour greenhouse.
-                    temperature[i] += p.LatentHeat * (rain - lift - sublimate) + globalNudge;
+                    // Latent heat: evaporating cools the tile, condensing warms it.
+                    temperature[i] += p.LatentHeat * (rain - lift - sublimate);
 
                     water[i] = Mathf.Max(w, 0f);
                     humidity[i] = Mathf.Max(h, 0f);
                     ice[i] = Mathf.Max(ic, 0f);
                 }
 
-            // ---- 3. runoff, then 4. lateral seepage
+            // ---- 3. runoff, 4. lateral seepage, 5. glacier flow
             Runoff(grid, water, soil);
             FieldOps.Diffuse(grid, "water", env.DW);
+            IceFlow(grid, ice);
 
             Stats = CollectStats(grid, meanHumidity, vapourWarming, rainMult);
             Latest = Stats;
@@ -265,6 +275,40 @@ namespace WorldSim
                 }
 
             grid.SwapField("water");
+        }
+
+        // Glacier flow: ice moves from thicker to thinner neighbours. Speed scales with the shared thickness of
+        // each pair, so thin frost barely moves while thick sheets spread outward toward warmer tiles and melt.
+        // Each edge is handled once and the amount leaving one tile is added to the other, so water is conserved.
+        void IceFlow(WorldGrid grid, float[] ice)
+        {
+            if (p.IceFlow <= 0f) return;
+            if (iceDelta == null || iceDelta.Length != grid.CellCount) iceDelta = new float[grid.CellCount];
+            Array.Clear(iceDelta, 0, iceDelta.Length);
+
+            float rate = Mathf.Min(p.IceFlow, 0.25f);   // 4 neighbours: above 0.25 a tile could overshoot
+            float fullAt = Mathf.Max(p.IceFlowFullAt, 1e-3f);
+
+            for (int y = 0; y < grid.Height; y++)
+                for (int x = 0; x < grid.Width; x++)
+                {
+                    int i = grid.Index(x, y);
+                    Exchange(i, grid.Right(x, y));
+                    int up = grid.Up(x, y);
+                    if (up != i) Exchange(i, up);       // top row clamps to itself: no edge
+                }
+
+            for (int i = 0; i < grid.CellCount; i++) ice[i] = Mathf.Max(ice[i] + iceDelta[i], 0f);
+
+            void Exchange(int a, int b)
+            {
+                float diff = ice[a] - ice[b];
+                if (diff == 0f) return;
+                float thickness = Mathf.Clamp01(0.5f * (ice[a] + ice[b]) / fullAt);
+                float flow = rate * thickness * diff;
+                iceDelta[a] -= flow;
+                iceDelta[b] += flow;
+            }
         }
 
         WaterStats CollectStats(WorldGrid grid, float meanHumidity, float vapourWarming, float rainMult)
