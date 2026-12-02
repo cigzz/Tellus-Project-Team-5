@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace WorldSim
@@ -227,8 +229,13 @@ namespace WorldSim
         public const float PriceGrowth = 1.15f;
         public const int MaxSegments = 10;
 
-        // indexed by PlantAttribute
+        // Indexed by PlantAttribute. Only TrySetTier writes to it; everything else reads through Tiers.
         readonly int[] tiers = { TierTable.DefaultTier, TierTable.DefaultTier, TierTable.DefaultTier, TierTable.DefaultTier };
+
+        // The current tiers, read-only. Index by trait (Tiers[PlantAttribute.Canopy]) or by number in loops (Tiers[k]).
+        public TierList Tiers { get; }
+
+        public EvolutionModel() => Tiers = new TierList(tiers);
 
         public float Dna { get; private set; }    // DNA toward the next segment
         public int Segments { get; private set; } // segments banked, 0 to MaxSegments
@@ -240,7 +247,6 @@ namespace WorldSim
         // Share of the next segment earned so far (0-1). 1 once the bank is full.
         public float SegmentProgress => Segments >= MaxSegments ? 1f : Mathf.Clamp01(Dna / NextSegmentCost);
 
-        public int GetTier(PlantAttribute a) => tiers[(int)a];
         public int CostToMoveOnto(int tier) => TierTable.SegmentsToMoveOnto[Mathf.Clamp(tier, 0, TierTable.MaxTier)];
 
         // Banks every segment the DNA pays for. While the bank is full, DNA keeps accumulating for later.
@@ -258,7 +264,7 @@ namespace WorldSim
         public bool CanMove(PlantAttribute a, int target)
         {
             if (target < 0 || target > TierTable.MaxTier) return false;
-            if (Mathf.Abs(target - GetTier(a)) != 1) return false;
+            if (Mathf.Abs(target - Tiers[a]) != 1) return false;
             return Segments >= CostToMoveOnto(target);
         }
 
@@ -276,10 +282,10 @@ namespace WorldSim
         // positive), and pigmentation, which only enters albedo as (pigmentation - PRef), has its distance from it scaled.
         public PlantTraits BuildTraits(float strength = 1f)
         {
-            int c = GetTier(PlantAttribute.Canopy);
-            int t = GetTier(PlantAttribute.Transpiration);
-            int p = GetTier(PlantAttribute.Pigmentation);
-            int s = GetTier(PlantAttribute.Spread);
+            int c = Tiers[PlantAttribute.Canopy];
+            int t = Tiers[PlantAttribute.Transpiration];
+            int p = Tiers[PlantAttribute.Pigmentation];
+            int s = Tiers[PlantAttribute.Spread];
             return new PlantTraits
             {
                 Canopy = Stretch(TierTable.Canopy, c, strength),
@@ -303,6 +309,22 @@ namespace WorldSim
         {
             float start = table[TierTable.DefaultTier];
             return start + strength * (table[tier] - start);
+        }
+
+        // Read-only view of the tier array. It shares the array rather than copying it, so it always shows the
+        // current tiers.
+        public sealed class TierList : IReadOnlyList<int>
+        {
+            readonly int[] tiers;
+
+            internal TierList(int[] tiers) => this.tiers = tiers;
+
+            public int this[PlantAttribute trait] => tiers[(int)trait];
+            public int this[int index] => tiers[index];
+            public int Count => tiers.Length;
+
+            public IEnumerator<int> GetEnumerator() => ((IEnumerable<int>)tiers).GetEnumerator();
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
         }
     }
 

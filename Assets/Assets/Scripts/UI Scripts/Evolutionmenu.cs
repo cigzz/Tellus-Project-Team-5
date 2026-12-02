@@ -249,7 +249,7 @@ public class EvolutionMenu : MonoBehaviour
         var attribute = (PlantAttribute)attributeIndex;
         if (model == null || TicksLocked(attribute) > 0) return;
 
-        if (model.Evolution.TrySetTier(attribute, model.Evolution.GetTier(attribute) + direction) && ticks != null)
+        if (model.Evolution.TrySetTier(attribute, model.Evolution.Tiers[attribute] + direction) && ticks != null)
         {
             lockedAttribute = attributeIndex;
             lockedUntilTick = ticks.TickNumber + upgradeCooldownTicks;
@@ -303,7 +303,7 @@ public class EvolutionMenu : MonoBehaviour
 
     void RefreshRow(TraitRow row, EvolutionModel evo, PlantAttribute attribute)
     {
-        int tier = evo.GetTier(attribute);
+        int tier = evo.Tiers[attribute];
         row.TierText.text = $"Tier {tier} / {TierTable.MaxTier}";
 
         // Signal bars: bar b lights once the tier passes it, so tier 0 shows none and the top tier shows them all.

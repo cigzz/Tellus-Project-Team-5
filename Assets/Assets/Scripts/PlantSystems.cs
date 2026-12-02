@@ -10,7 +10,7 @@ namespace WorldSim
     // Slow tick, every Nth tick, in order:     SuitabilitySystem, GrowthSystem, SpreadSystem, CarbonSystem,
     //                                          TerrainAlbedoSystem, AggregateSystem
     //
-    // Field names: temperature, water, humidity, ice, groundwater, co2, deadCarbon, insolation, height, albedo,
+    // Field names: temperature, water, humidity, ice, co2, deadCarbon, insolation, height, albedo,
     //              baseAlbedo, biomass, pressure, suitability, tempEma, lightEma, plantGrowth (render stage 0-8)
 
     static class FieldOps

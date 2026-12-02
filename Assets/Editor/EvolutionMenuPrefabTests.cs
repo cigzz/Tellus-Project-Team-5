@@ -64,13 +64,13 @@ public class EvolutionMenuPrefabTests
         int start = TierTable.DefaultTier;
 
         canopyUp.onClick.Invoke();
-        Assert.AreEqual(start + 1, model.Evolution.GetTier(PlantAttribute.Canopy), "the first upgrade goes through");
+        Assert.AreEqual(start + 1, model.Evolution.Tiers[PlantAttribute.Canopy], "the first upgrade goes through");
         Assert.IsFalse(canopyUp.interactable, "+ is locked on the trait just changed");
         Assert.IsFalse(canopyDown.interactable, "- is locked on the trait just changed");
         Assert.IsTrue(spreadUp.interactable, "other traits stay free");
 
         canopyUp.onClick.Invoke();
-        Assert.AreEqual(start + 1, model.Evolution.GetTier(PlantAttribute.Canopy), "a click while locked is ignored");
+        Assert.AreEqual(start + 1, model.Evolution.Tiers[PlantAttribute.Canopy], "a click while locked is ignored");
 
         SetTick(engine, delay - 1);
         menu.Open(); // redraws the buttons
@@ -80,7 +80,7 @@ public class EvolutionMenuPrefabTests
         menu.Open();
         Assert.IsTrue(canopyUp.interactable, "free again once the delay has passed");
         canopyUp.onClick.Invoke();
-        Assert.AreEqual(start + 2, model.Evolution.GetTier(PlantAttribute.Canopy));
+        Assert.AreEqual(start + 2, model.Evolution.Tiers[PlantAttribute.Canopy]);
     }
 
     // Initializes the menu with a fresh model holding the maximum DNA segments, a stopped tick engine at tick 0

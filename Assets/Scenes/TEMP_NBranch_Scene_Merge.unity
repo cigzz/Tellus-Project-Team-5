@@ -1754,21 +1754,19 @@ MonoBehaviour:
     EvapGrowth: 0.1
     EvapMaxBoost: 5
     FrozenEvapFactor: 0.15
-    Sublimation: 1.5
-    SublimationMinDeficit: 0.1
     OverflowRain: 0.3
-    FreezeRate: 0.02
-    MeltRate: 0.015
+    IceRate: 0.05
     IceFlow: 0.04
     IceFlowFullAt: 2
     RunoffRate: 0.75
     WaterDepthScale: 7
-    MaxRunoffShare: 0.9
     SoilRetention: 0.3
-    Infiltration: 0.002
-    SpringRate: 0.01
-    GroundwaterDiffusion: 0.2
-    StartGroundwater: 0.1
+    SoilVariation: 0.8
+    SoilPatchSize: 12
+    RainPatchiness: 0.7
+    StormSize: 30
+    WindSpeed: 0.05
+    StartWaterVariation: 0.7
     VapourGreenhouse: 7
     VapourReference: 0.1
     LatentHeat: 8
@@ -1778,6 +1776,8 @@ MonoBehaviour:
     LowlandAlbedo: 0.18
     HighlandAlbedo: 0.4
     HeightCurve: 0.8
+    TerrainVariation: 0.07
+    PatchSize: 12
     WaterAlbedo: 0.1
     WetFrom: 0.7
     WetFull: 1.8
@@ -1795,13 +1795,13 @@ MonoBehaviour:
     victoryMessage: Congratulations you have created a stable home for life!
     extinctionIcon: {fileID: 0}
     tooHotIcon: {fileID: 2657203607299594427, guid: bfc9bc98767f492498228cf7c528de99, type: 3}
-    tooHotMessage: "{\r\nIt appears the planet was too hot to accommodate your plant. There are several evolutions that can prevent this outcome.  \r\n\r\nA lighter pigmentation can be used to reflect more solar energy into space. \r\n\r\nMore transpiration moderately lower temperatures. \r\n\r\nCanopy size increases effects the magnitude of both pigmentation and transpiration evolutions as well. \r\n\r\nYou get a second chance but your plant does not. \r\n        }"
+    tooHotMessage: "It appears the planet was too hot to accommodate your plant. There are several evolutions that can prevent this outcome.  \r\n\r\nA lighter pigmentation can be used to reflect more solar energy into space. \r\n\r\nMore transpiration moderately lower temperatures. \r\n\r\nCanopy size increases effects the magnitude of both pigmentation and transpiration evolutions as well. \r\n\r\nYou get a second chance but your plant does not."
     tooColdIcon: {fileID: 0}
-    tooColdMessage: "{\r\nIt appears the planet was too cold to accommodate your plant. There are several evolutions that can prevent this outcome. \r\n\r\nA darker pigmentation can be used to absorb more solar energy. \r\n\r\nLess transpiration moderately raises temperatures. \r\n\r\nCanopy size increases effects the magnitude of both pigmentation and transpiration evolutions as well. Meaning the larger the canopy, the more pigmentation and transpiration effect the environment. \r\n\r\nYou get a second chance but your plant does not. \r\n        }"
+    tooColdMessage: "It appears the planet was too cold to accommodate your plant. There are several evolutions that can prevent this outcome. \r\n\r\nA darker pigmentation can be used to absorb more solar energy. \r\n\r\nLess transpiration moderately raises temperatures. \r\n\r\nCanopy size increases effects the magnitude of both pigmentation and transpiration evolutions as well. Meaning the larger the canopy, the more pigmentation and transpiration effect the environment. \r\n\r\nYou get a second chance but your plant does not."
     droughtIcon: {fileID: -3730317744956221475, guid: f5c00f12cc0d9364c8db3f667cd55e4a, type: 3}
-    droughtMessage: "{\r\nIt appears the planet became too dry to accommodate your plant. To prevent this, less transpiration and a smaller canopy size can preserve water levels. There is still water in the air, but not enough in the ground. \r\n\r\nYou get a second chance but your plant does not. \r\n        }"
+    droughtMessage: "It appears the planet became too dry to accommodate your plant. To prevent this, less transpiration and a smaller canopy size can preserve water levels. There is still water in the air, but not enough in the ground. \r\n\r\nYou get a second chance but your plant does not."
     floodIcon: {fileID: -3730317744956221475, guid: f5c00f12cc0d9364c8db3f667cd55e4a, type: 3}
-    floodMessage: "{\r\nIt appears the planet became too wet to support your plant. To prevent this, a larger canopy size can preserve water levels. \r\n\r\nYou get a second chance but your plant does not. \r\n        }"
+    floodMessage: "It appears the planet became too wet to support your plant. To prevent this, a larger canopy size can preserve water levels. \r\n\r\nYou get a second chance but your plant does not."
   showTutorial: 1
   evolutionMenuPrefab: {fileID: 7319652208413005141, guid: 7a4cb67b045d21849a03f81748dc3f0c, type: 3}
 --- !u!114 &168468599
