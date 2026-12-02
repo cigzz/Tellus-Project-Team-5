@@ -1658,7 +1658,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05af3f6d1ff412a46ad04c1c8908849a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.WorldBootstrap
-  evolutionMenuPrefab: {fileID: 7319652208413005141, guid: 7a4cb67b045d21849a03f81748dc3f0c, type: 3}
   clockTextGO: {fileID: 0}
   referenceTicksPerSecond: 8
   width: 256
@@ -1804,6 +1803,7 @@ MonoBehaviour:
     floodIcon: {fileID: -3730317744956221475, guid: f5c00f12cc0d9364c8db3f667cd55e4a, type: 3}
     floodMessage: "{\r\nIt appears the planet became too wet to support your plant. To prevent this, a larger canopy size can preserve water levels. \r\n\r\nYou get a second chance but your plant does not. \r\n        }"
   showTutorial: 1
+  evolutionMenuPrefab: {fileID: 7319652208413005141, guid: 7a4cb67b045d21849a03f81748dc3f0c, type: 3}
 --- !u!114 &168468599
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1894,7 +1894,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ba7c60bedf3df9348a53e6536dbfd6df, type: 2}
   - {fileID: 11400000, guid: d1063f5d63064014bbaef21e40849c28, type: 2}
   - {fileID: 11400000, guid: c8e55a7913016774c886cd17f08518f4, type: 2}
-  - {fileID: 11400000, guid: 50a22148a9f3cd34e86ee154ab3e3521, type: 2}
+  - {fileID: 11400000, guid: 95d3cd85ccb840546a30e4cec2f12bef, type: 2}
   usePlantFormula: 1
   plantCombine: 0
   suitabilityField: suitability
@@ -1915,8 +1915,8 @@ MonoBehaviour:
   showIce: 1
   iceField: ice
   iceThreshold: 0.35
-  oceanTile: {fileID: 0}
-  iceTile: {fileID: 0}
+  oceanTile: {fileID: 11400000, guid: 59940d070a07aba4288ffd8839a8c792, type: 2}
+  iceTile: {fileID: 11400000, guid: a324ba653ac1d4b4695f7557e567ae03, type: 2}
   colorSteps: 16
 --- !u!114 &168468607
 MonoBehaviour:
