@@ -1,0 +1,1519 @@
+fileFormatVersion: 2
+guid: 576328d5388ed5c4c9cdab1cbf8bf007
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4992750465629068540
+    second: dna_spritesheet_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dna_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4160
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403630c77ef26bab0800000000000000
+      internalID: -4992750465629068540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 4160
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b45a210ac695f847ada8238dab73720
+      internalID: -1015736939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 4160
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbed3e61bcd1e62439d18f23cf97a072
+      internalID: 2096049172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 4160
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4788677e709c61342b4e553be5326f26
+      internalID: 1683459567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 4160
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17806e92195987243b18707010f45bd9
+      internalID: 1967273794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 4160
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f5293d53fc285e43966451fddc71867
+      internalID: 1994463430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 4160
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58fc0408c5bf84247819b6fca4498cd6
+      internalID: 991625772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3640
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b21f98d613696264cbf464918cc402f7
+      internalID: -678154822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 3640
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaa25419693f61842ba20a93854be838
+      internalID: -549327854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 3640
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccdb9ce93a5d51548a5b30d6409a886b
+      internalID: 2135445659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 3640
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3c51f74c610122408cb8ceef160a150
+      internalID: 93841221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 3640
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e5da531825921147adf0faea304601a
+      internalID: -668330418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 3640
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c883e1d0f8ee8840a4e6c014fb085a4
+      internalID: 53357434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 3640
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17d6620f3dbb1d2458ec207f38e9dddb
+      internalID: -633905292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3120
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4bf8af7e639c9d4891fa88a18b893c6
+      internalID: 1496572757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 3120
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a87c1789e416d514791ae50a508d4848
+      internalID: 1360580682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 3120
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da3223ad2b2cf184c833d578064d7952
+      internalID: -109549833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 3120
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f39a82fd80615f42b4be6b65cbfa4fc
+      internalID: -1156956535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 3120
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a6c14db69cd12a4293df7794c06391d
+      internalID: -2029260180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 3120
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88ec7e3aef1fcc64fb4af0c345ab3757
+      internalID: -1452442887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 3120
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fa44698ebd7f1c42b1928b5a7bc8fd4
+      internalID: 1591414977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2600
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46f3b37812f25654bb38b13aa46f1332
+      internalID: 2076906568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_22
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 2600
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51a14b8ce6b262e4cb21adfd393beb2d
+      internalID: -1364498288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_23
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 2600
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0badedc4093f5b14fb84646a801a3ee7
+      internalID: -1988945573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_24
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 2600
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 120f4f6928caf624babb35d8a69a373b
+      internalID: -1128340926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_25
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 2600
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ff81636c05c20449818cf053ccc253a
+      internalID: 671043470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_26
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 2600
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df4e575e44df8af45b2afe0520204aa1
+      internalID: 403994334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_27
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 2600
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfc349b988f316543a9809bcd7967fc4
+      internalID: 700887515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2080
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c341c2cf72134074cb6f1b61a1b9ad63
+      internalID: 985590381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_29
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 2080
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f9f026b0f8fad541a575b7a5063fa61
+      internalID: 933890613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_30
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 2080
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec5fe10f5d9b70e4481d5470adb530b0
+      internalID: 64478269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_31
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 2080
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c973fbbd093a88140aef00bb41b5cf9b
+      internalID: 87944680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_32
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 2080
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105983ec26bb02d4b938e30ff753f5c0
+      internalID: 1426440103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_33
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 2080
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d22dcc81e4f56874b86956c5a0c1fb26
+      internalID: -1436405350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_34
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 2080
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e9bed5478ee1b94bb672a710ae985ba
+      internalID: 1349325605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1560
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1311856740977ed47b46b502301fba6c
+      internalID: -1801138071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_36
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 1560
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58ae40101ba8e354ba7ddfe0a860bee6
+      internalID: 753888213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_37
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1560
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b075395b57a094ebe268a9a272e064
+      internalID: 1086352046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_38
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1560
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbe6b67eed2011c4d9ae414b7f4be199
+      internalID: -1385605959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_39
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1560
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9a69acb9d2646747babb84e54a270ff
+      internalID: 1375785268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_40
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1560
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc69788c75899b1488fdb105ddacec0d
+      internalID: 1812216715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_41
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1560
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb86bdca5db1f0b4aa2d40b989afb5a2
+      internalID: -2036023359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1040
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25b99eb05360ae545b5bd565c220dea4
+      internalID: 2138732610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_43
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 1040
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ac0e5ca1a4f7f44a83e3c5dffbda083
+      internalID: -1418200156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_44
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1040
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55d14b3b71fad264abddc8f8878b924f
+      internalID: -2139268516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_45
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 1040
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b28c99ddc36bcf94cb864aed4d37b566
+      internalID: -1184211813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_46
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1040
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 035061a60e0fafc4181f1cbd7382b1d9
+      internalID: 164745002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_47
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1040
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b81c76bb9df7cc4dae99579ff53843b
+      internalID: 631927997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_48
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1040
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54b45ca7db47642478c7a159358fab35
+      internalID: 1324796508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a80cab0e156456a41a112e197a4d2868
+      internalID: -1149142087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_50
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 520
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75a0f67f0a8ccaf4da0db57a5c3b91ad
+      internalID: -1274461761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_51
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 520
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b09803ef4f80dd4d9906171bbd22f28
+      internalID: -334418918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_52
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 520
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75d218f5e7fce134d81e665bb817d2eb
+      internalID: 956550759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_53
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 520
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b67eaae6972c3a4fb6e17867582368e
+      internalID: -1290838816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_54
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 520
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd131096bcf9abb41a177fe42f760e7a
+      internalID: -1832291552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_55
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 520
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1609e3cb5db021b47a2c34d4add64ba3
+      internalID: -174001495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ad3cdd6b2e60cb43b1d6ebae2f01ffe
+      internalID: 1999133869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_57
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7cd50cc5388739428ec80af21a98bcc
+      internalID: -2086611310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_58
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 0
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d9088b9fffa88b4993568b6f5d4ebe6
+      internalID: 855734789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dna_spritesheet_59
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 170
+        height: 520
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2afd3a8c3a78b9349ad9343693b6abba
+      internalID: -1784755259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 65e65f1f1fd06ee4fb550d3f451d05f8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: True
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":170.0,"y":520.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      dna_spritesheet_0: -4992750465629068540
+      dna_spritesheet_1: -1015736939
+      dna_spritesheet_10: 93841221
+      dna_spritesheet_11: -668330418
+      dna_spritesheet_12: 53357434
+      dna_spritesheet_13: -633905292
+      dna_spritesheet_14: 1496572757
+      dna_spritesheet_15: 1360580682
+      dna_spritesheet_16: -109549833
+      dna_spritesheet_17: -1156956535
+      dna_spritesheet_18: -2029260180
+      dna_spritesheet_19: -1452442887
+      dna_spritesheet_2: 2096049172
+      dna_spritesheet_20: 1591414977
+      dna_spritesheet_21: 2076906568
+      dna_spritesheet_22: -1364498288
+      dna_spritesheet_23: -1988945573
+      dna_spritesheet_24: -1128340926
+      dna_spritesheet_25: 671043470
+      dna_spritesheet_26: 403994334
+      dna_spritesheet_27: 700887515
+      dna_spritesheet_28: 985590381
+      dna_spritesheet_29: 933890613
+      dna_spritesheet_3: 1683459567
+      dna_spritesheet_30: 64478269
+      dna_spritesheet_31: 87944680
+      dna_spritesheet_32: 1426440103
+      dna_spritesheet_33: -1436405350
+      dna_spritesheet_34: 1349325605
+      dna_spritesheet_35: -1801138071
+      dna_spritesheet_36: 753888213
+      dna_spritesheet_37: 1086352046
+      dna_spritesheet_38: -1385605959
+      dna_spritesheet_39: 1375785268
+      dna_spritesheet_4: 1967273794
+      dna_spritesheet_40: 1812216715
+      dna_spritesheet_41: -2036023359
+      dna_spritesheet_42: 2138732610
+      dna_spritesheet_43: -1418200156
+      dna_spritesheet_44: -2139268516
+      dna_spritesheet_45: -1184211813
+      dna_spritesheet_46: 164745002
+      dna_spritesheet_47: 631927997
+      dna_spritesheet_48: 1324796508
+      dna_spritesheet_49: -1149142087
+      dna_spritesheet_5: 1994463430
+      dna_spritesheet_50: -1274461761
+      dna_spritesheet_51: -334418918
+      dna_spritesheet_52: 956550759
+      dna_spritesheet_53: -1290838816
+      dna_spritesheet_54: -1832291552
+      dna_spritesheet_55: -174001495
+      dna_spritesheet_56: 1999133869
+      dna_spritesheet_57: -2086611310
+      dna_spritesheet_58: 855734789
+      dna_spritesheet_59: -1784755259
+      dna_spritesheet_6: 991625772
+      dna_spritesheet_7: -678154822
+      dna_spritesheet_8: -549327854
+      dna_spritesheet_9: 2135445659
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

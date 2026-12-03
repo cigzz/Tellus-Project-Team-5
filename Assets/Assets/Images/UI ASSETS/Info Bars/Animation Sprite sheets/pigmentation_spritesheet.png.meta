@@ -1,0 +1,1519 @@
+fileFormatVersion: 2
+guid: 17316a9960b60444ba31fcc4a2ac4b1a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9119306392961071506
+    second: pigmentation_spritesheet_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299b46629d84e8e70800000000000000
+      internalID: 9119306392961071506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb4d9b7ddb0fa8840b56b3472df53a51
+      internalID: 1793509148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e1b46e9371edec4aa5d04c6235cca4e
+      internalID: 2118938721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e773d4dae2faac24f9f2007448533ba1
+      internalID: 1267554767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f8791f6aa3b05142ad1d09a14706d23
+      internalID: -342322600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8c3d50cbea42724f826c0a36d302262
+      internalID: -734294131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98733526f5b46284e9731e3707b610f1
+      internalID: -945535236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c5cbb7e91c6ff542a7e18c757377ac8
+      internalID: -1914342105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80cf6bc8d706be34896a4b16e8999803
+      internalID: -1409955205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cfc633b10aeb3147b2a3b6f6b0b4901
+      internalID: -1438282562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4fdc2621455e854a807d58489ab4a0c
+      internalID: -2039488945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fb5e1f889da40a4e91833c642f55099
+      internalID: 938561151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c437d8361530bd5488a1999a713b5de4
+      internalID: -1233552070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1749253865c2736449d1967ad03eab40
+      internalID: 1734376626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6e219a6982b94341a4b7a605ba03e1a
+      internalID: 458315203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a21ea36b6405e4b48af1654aca330ad0
+      internalID: 2125109792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8116614e00a889b41ac760fa3ebb9771
+      internalID: 1011531334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e80f725cc79ee784cbdc9e280411f44f
+      internalID: -955410394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fddab9acbaa5f1241b3b2f38956e2d78
+      internalID: 514659660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1627a94cda2d1f4e9e0d39352de685c
+      internalID: 1367239510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3efc1bc686dc354ea1dab25988ca334
+      internalID: -1210651898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ad6c7035b599f141a4fafe80659b171
+      internalID: -1030522003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_22
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ac94969bb4150245b856e1f15f82daf
+      internalID: -1914231510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_23
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a47ef8b66fc5544bf5e09ae3951e14
+      internalID: -1463305207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_24
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc16373af1ad75d47b72404595fcc8dc
+      internalID: -940804372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_25
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dc6925504cb3f440b2ea9b70552cfa0
+      internalID: -2108237907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_26
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f26340c4d457cc641bd13ad61f98d9cb
+      internalID: -1192374966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_27
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0fbf551e88d59243a1547d310889a37
+      internalID: 224434866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53ee49e990a79314d983ccf12ec503c0
+      internalID: -437329949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_29
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6b0a5f129ea9b48bc52666775760b4
+      internalID: -1620503474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_30
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c7d8f21b0ae670439a05f4d5af12064
+      internalID: -606506097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_31
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9256c465a0724249aeb7f4fef99ffe1
+      internalID: -508187118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_32
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64788ad053ce24645899743b18b7145d
+      internalID: 1062439347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_33
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cf1fda5beefd364ab64a4b3d7f876fb
+      internalID: -1408418970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_34
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1656afcc8c5f79f4bb4567ff78f64a20
+      internalID: 1597397781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdcd7d45fb7875c4c8120319a5787d8d
+      internalID: -840019094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_36
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0acaac87f2738e42a0c3804efd4a875
+      internalID: -1352118224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_37
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d63b3631878354e92a02fd7ec7c4f8
+      internalID: 1596562343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_38
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1064140713a300a4bab4d3ce432cc272
+      internalID: -1880027825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_39
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0944afb05e42afe4ba20286d1e0489c8
+      internalID: 8558003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_40
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb44e3673b3ec145927620cae66adaa
+      internalID: 1097917685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_41
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb2dafe30edba54459a535241a8f9683
+      internalID: -167341157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2de9b7d7107583f4c8703651b18adbbe
+      internalID: -1051562276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_43
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fd62e71894791243ae0d2df45ff9217
+      internalID: 962407924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_44
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 622ecaba1f6ab4b4e99069e9646a1906
+      internalID: -2137982993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_45
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 163af178ae445e44a81e900be81ac622
+      internalID: 1031433875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_46
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fa351ed0bf8b9c44b88ca0f521e2dd0
+      internalID: 391510144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_47
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b1a97b3a7eee7f4395b37ab71f001e6
+      internalID: -840195771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_48
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aff79a2b27b5b9145a56e5ca4977d3ec
+      internalID: -975196107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c74bf0e11b35144bb904dcc96c00a6
+      internalID: -1094725343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_50
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2afda0e30fb0b44298b944fe5f0c010
+      internalID: 591033273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_51
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6195fd81cc8730440ab812d65949f416
+      internalID: -695004649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_52
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57660f1ac809d6e4c993bc578c75d02d
+      internalID: 921667657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_53
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a825de532b09ba4b8171278a67df28c
+      internalID: -287647682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_54
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00992f76af11bbe47b7fde2615177c33
+      internalID: 1926432400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_55
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 059747f1727711849bfd5d352e05a84e
+      internalID: 1805231016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da69bb715540f064cbd70394c506f9f3
+      internalID: -788926772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_57
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74f7d8591ad10d5498d5d8c35196f048
+      internalID: -283055318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_58
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0131259346e9334a9b2fa2145ead473
+      internalID: -707552564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pigmentation_spritesheet_59
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0524d91e559d5741b2c3a437889c682
+      internalID: -794169566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fde4565578c35a345861ac67ed04c694
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: True
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":855.0,"y":110.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      pigmentation_spritesheet_0: 9119306392961071506
+      pigmentation_spritesheet_1: 1793509148
+      pigmentation_spritesheet_10: -2039488945
+      pigmentation_spritesheet_11: 938561151
+      pigmentation_spritesheet_12: -1233552070
+      pigmentation_spritesheet_13: 1734376626
+      pigmentation_spritesheet_14: 458315203
+      pigmentation_spritesheet_15: 2125109792
+      pigmentation_spritesheet_16: 1011531334
+      pigmentation_spritesheet_17: -955410394
+      pigmentation_spritesheet_18: 514659660
+      pigmentation_spritesheet_19: 1367239510
+      pigmentation_spritesheet_2: 2118938721
+      pigmentation_spritesheet_20: -1210651898
+      pigmentation_spritesheet_21: -1030522003
+      pigmentation_spritesheet_22: -1914231510
+      pigmentation_spritesheet_23: -1463305207
+      pigmentation_spritesheet_24: -940804372
+      pigmentation_spritesheet_25: -2108237907
+      pigmentation_spritesheet_26: -1192374966
+      pigmentation_spritesheet_27: 224434866
+      pigmentation_spritesheet_28: -437329949
+      pigmentation_spritesheet_29: -1620503474
+      pigmentation_spritesheet_3: 1267554767
+      pigmentation_spritesheet_30: -606506097
+      pigmentation_spritesheet_31: -508187118
+      pigmentation_spritesheet_32: 1062439347
+      pigmentation_spritesheet_33: -1408418970
+      pigmentation_spritesheet_34: 1597397781
+      pigmentation_spritesheet_35: -840019094
+      pigmentation_spritesheet_36: -1352118224
+      pigmentation_spritesheet_37: 1596562343
+      pigmentation_spritesheet_38: -1880027825
+      pigmentation_spritesheet_39: 8558003
+      pigmentation_spritesheet_4: -342322600
+      pigmentation_spritesheet_40: 1097917685
+      pigmentation_spritesheet_41: -167341157
+      pigmentation_spritesheet_42: -1051562276
+      pigmentation_spritesheet_43: 962407924
+      pigmentation_spritesheet_44: -2137982993
+      pigmentation_spritesheet_45: 1031433875
+      pigmentation_spritesheet_46: 391510144
+      pigmentation_spritesheet_47: -840195771
+      pigmentation_spritesheet_48: -975196107
+      pigmentation_spritesheet_49: -1094725343
+      pigmentation_spritesheet_5: -734294131
+      pigmentation_spritesheet_50: 591033273
+      pigmentation_spritesheet_51: -695004649
+      pigmentation_spritesheet_52: 921667657
+      pigmentation_spritesheet_53: -287647682
+      pigmentation_spritesheet_54: 1926432400
+      pigmentation_spritesheet_55: 1805231016
+      pigmentation_spritesheet_56: -788926772
+      pigmentation_spritesheet_57: -283055318
+      pigmentation_spritesheet_58: -707552564
+      pigmentation_spritesheet_59: -794169566
+      pigmentation_spritesheet_6: -945535236
+      pigmentation_spritesheet_7: -1914342105
+      pigmentation_spritesheet_8: -1409955205
+      pigmentation_spritesheet_9: -1438282562
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
