@@ -46,6 +46,29 @@ namespace WorldSim
         [SerializeField] TileBase iceTile;
         [SerializeField, Min(0)] int colorSteps = 16;          // shade bands; fewer = fewer redraws. 0 = smooth
 
+        [System.Serializable]
+        public class TileVariant
+        {
+            public int baseIndex;                          // which tileSet index gets variants
+            public TileBase[] variants;                    // one is picked per cell
+            [Range(0f, 1f)] public float amount = 0.25f;   // share of those cells that use a variant (0.25 = 1 in 4)
+        }
+
+        [Header("Tile variants (swap some cells of a base tile for a variant)")]
+        [SerializeField] TileVariant[] tileVariants;
+        [SerializeField] int variantSeed = 1;              // change to reshuffle which cells get variants
+
+        [Header("Dead carbon (drawn under the other tiles where no plants grow)")]
+        [SerializeField] bool showDeadCarbon;
+        [SerializeField] Tilemap deadCarbonTilemap;        // second tilemap on the same Grid
+        [SerializeField] TileBase deadCarbonTile;          // empty = plain colored square
+        [SerializeField] string deadCarbonField = "deadCarbon";
+        [SerializeField] Color deadCarbonColor = new Color(0.35f, 0.25f, 0.15f);
+        [SerializeField] float deadCarbonShowAmount = 0.5f;   // tile appears at this amount
+        [SerializeField] float deadCarbonFullAmount = 5f;     // at or above this the tile is at max opacity
+        [SerializeField, Range(0f, 1f)] float deadCarbonMinOpacity = 0.15f;
+        [SerializeField, Range(0f, 1f)] float deadCarbonMaxOpacity = 0.8f;
+
         const int OceanIndex = -2;
         const int IceIndex = -3;
         Color32[] lastColor;    // previously drawn tint per cell
@@ -55,6 +78,11 @@ namespace WorldSim
         public TileBase[] TileSet => tileSet;
         int[] lastTileIndex; // previously drawn tile indices
         readonly System.Collections.Generic.List<TileChangeData> changes = new System.Collections.Generic.List<TileChangeData>();
+        float[] cellRoll;        // fixed random 0-1 per cell so variants don't flicker
+        Color32[] lastDeadColor; // previously drawn dead carbon tint per cell (all zero = empty)
+        int[] tinted;            // pass number each cell was last re-tinted in
+        int tintPass;
+        readonly System.Collections.Generic.List<TileChangeData> deadChanges = new System.Collections.Generic.List<TileChangeData>();
 
         // Shows or hides this view. Hidden: stops drawing and hides its tilemap. Shown: repaints every cell.
         public void SetShown(bool shown)
@@ -62,6 +90,11 @@ namespace WorldSim
             enabled = shown;
             var tilemapRenderer = tilemap.GetComponent<TilemapRenderer>();
             if (tilemapRenderer != null) tilemapRenderer.enabled = shown;
+            if (deadCarbonTilemap != null)
+            {
+                var deadRenderer = deadCarbonTilemap.GetComponent<TilemapRenderer>();
+                if (deadRenderer != null) deadRenderer.enabled = shown;
+            }
             if (!shown) return;
 
             if (lastTileIndex != null)
@@ -96,6 +129,8 @@ namespace WorldSim
             float[] ice = showIce ? grid.GetField(iceField) : null;
             // HasField: don't create "water" early as zeros, the plant model seeds it with a start value
             float[] water = showWater && grid.HasField(waterField) ? grid.GetField(waterField) : null;
+            float[] dead = showDeadCarbon && deadCarbonTilemap != null && grid.HasField(deadCarbonField) ? grid.GetField(deadCarbonField) : null;
+            float[] plants = dead != null && grid.HasField(biomassField) ? grid.GetField(biomassField) : null;
 
             if (lastColor == null || lastColor.Length != grid.CellCount)
                 lastColor = new Color32[grid.CellCount];
@@ -107,7 +142,31 @@ namespace WorldSim
                     lastTileIndex[i] = -1;
             }
 
+            if (cellRoll == null || cellRoll.Length != grid.CellCount)
+            {
+                var rng = new System.Random(variantSeed);
+                cellRoll = new float[grid.CellCount];
+                for (int i = 0; i < cellRoll.Length; i++)
+                    cellRoll[i] = (float)rng.NextDouble();
+                tinted = new int[grid.CellCount];
+            }
+
+            if (dead != null && (lastDeadColor == null || lastDeadColor.Length != grid.CellCount))
+            {
+                lastDeadColor = new Color32[grid.CellCount]; // all zero = empty, matching the empty tilemap
+
+                // one time: keep the dead carbon tilemap one step under this renderer's tilemap
+                var mainRenderer = tilemap.GetComponent<TilemapRenderer>();
+                var deadRenderer = deadCarbonTilemap.GetComponent<TilemapRenderer>();
+                if (mainRenderer != null && deadRenderer != null)
+                {
+                    deadRenderer.sortingLayerID = mainRenderer.sortingLayerID;
+                    deadRenderer.sortingOrder = mainRenderer.sortingOrder - 1;
+                }
+            }
+
             changes.Clear();
+            deadChanges.Clear();
 
             for (int y = 0; y < grid.Height; y++) // loop through the grid
             {
@@ -132,11 +191,13 @@ namespace WorldSim
                         color = shadeByBiomass ? Shade(biomass[i]) : Color.white;
                     }
 
+                    if (dead != null) QueueDeadCarbon(x, y, i, tileIndex < 0, dead[i], plants); // tileIndex < 0 = water/ice on top
+
                     if (tileIndex == lastTileIndex[i] && color.Equals(lastColor[i])) continue; // if unchanged, skip it
 
                     TileBase tile = tileIndex == IceIndex ? (iceTile != null ? iceTile : PlainTile())
                                   : tileIndex == OceanIndex ? (oceanTile != null ? oceanTile : PlainTile())
-                                  : tileSet[tileIndex];
+                                  : PickTile(tileIndex, i);
                     changes.Add(new TileChangeData(new Vector3Int(x, y, 0), tile, color, Matrix4x4.identity)); // queue only the cells that changed
                     lastTileIndex[i] = tileIndex; // updates recorded tile index for the cell position
                     lastColor[i] = color;
@@ -147,31 +208,16 @@ namespace WorldSim
             if (changes.Count > 0)
             {
                 tilemap.SetTiles(changes.ToArray(), true); // true = tint even though tiles have Lock Color
-                ReapplyNeighbourTints(grid);
+                Retint(tilemap, changes, lastColor, grid);
+            }
+
+            if (deadChanges.Count > 0)
+            {
+                deadCarbonTilemap.SetTiles(deadChanges.ToArray(), true); // true = tint even though tiles have Lock Color
+                if (deadCarbonTile != null) Retint(deadCarbonTilemap, deadChanges, lastDeadColor, grid); // the plain square doesn't refresh neighbours
             }
         }
 
-        // The plant tiles are AutoTiles: setting one refreshes its 8 neighbours, and that refresh resets their tint
-        // to white (and the water/ice square resets to white too). Re-tint the neighbours of every changed cell.
-        void ReapplyNeighbourTints(WorldGrid grid)
-        {
-            foreach (TileChangeData change in changes)
-            {
-                for (int dy = -1; dy <= 1; dy++)
-                {
-                    for (int dx = -1; dx <= 1; dx++)
-                    {
-                        int x = change.position.x + dx, y = change.position.y + dy;
-                        if (x < 0 || x >= grid.Width || y < 0 || y >= grid.Height) continue;
-                        int i = grid.Index(x, y);
-                        if (lastTileIndex[i] == -1) continue; // not drawn yet
-                        var pos = new Vector3Int(x, y, 0);
-                        tilemap.SetTileFlags(pos, TileFlags.None);
-                        tilemap.SetColor(pos, lastColor[i]);
-                    }
-                }
-            }
-        }
         int ValueToTileIndex(float value) // the field value is the tile index (plantGrowth 0-8 -> tileSet[0-8])
         {
             return Mathf.Clamp(Mathf.FloorToInt(value), 0, tileSet.Length - 1);
@@ -211,6 +257,72 @@ namespace WorldSim
         // snaps a 0-1 blend to colorSteps bands so tiny value drift doesn't repaint the tile
         float Step(float t) => colorSteps > 0 ? Mathf.Round(t * colorSteps) / colorSteps : t;
 
+        // Returns tileSet[tileIndex], or one of its variants for a fixed share of cells.
+        // Only called for cells that changed, so this adds no work to unchanged cells.
+        TileBase PickTile(int tileIndex, int cell)
+        {
+            if (tileVariants != null)
+            {
+                foreach (TileVariant v in tileVariants)
+                {
+                    if (v.baseIndex != tileIndex || v.variants == null || v.variants.Length == 0) continue;
+                    if (cellRoll[cell] < v.amount)
+                    {
+                        int pick = Mathf.FloorToInt(cellRoll[cell] / v.amount * v.variants.Length);
+                        TileBase chosen = v.variants[Mathf.Min(pick, v.variants.Length - 1)];
+                        if (chosen != null) return chosen;
+                    }
+                }
+            }
+            return tileSet[tileIndex];
+        }
+
+        // Dead carbon shows where there are no plants and no water/ice on top, once it reaches deadCarbonShowAmount,
+        // getting more opaque up to deadCarbonMaxOpacity at deadCarbonFullAmount. Only cells whose opacity changed are queued.
+        void QueueDeadCarbon(int x, int y, int i, bool covered, float deadAmount, float[] plants)
+        {
+            float alpha = 0f;
+            bool noPlant = plants == null || plants[i] <= 0f;
+            if (!covered && noPlant && deadAmount >= deadCarbonShowAmount)
+            {
+                float t = Step(Mathf.InverseLerp(deadCarbonShowAmount, deadCarbonFullAmount, deadAmount));
+                alpha = Mathf.Lerp(deadCarbonMinOpacity, deadCarbonMaxOpacity, t);
+            }
+
+            Color c = deadCarbonColor;
+            c.a = alpha;
+            Color32 color = alpha > 0f ? (Color32)c : default; // empty = all zero
+            if (color.Equals(lastDeadColor[i])) return; // unchanged, skip it
+            lastDeadColor[i] = color;
+
+            TileBase tile = alpha > 0f ? (deadCarbonTile != null ? deadCarbonTile : PlainTile()) : null; // null clears the cell
+            deadChanges.Add(new TileChangeData(new Vector3Int(x, y, 0), tile, color, Matrix4x4.identity));
+        }
+
+        // AutoTiles refresh their 8 neighbours when set, which resets their tint.
+        // Re-tint the changed cells and their neighbours from the saved colors, each cell once.
+        void Retint(Tilemap map, System.Collections.Generic.List<TileChangeData> changed, Color32[] colors, WorldGrid grid)
+        {
+            tintPass++;
+            foreach (TileChangeData change in changed)
+            {
+                for (int dy = -1; dy <= 1; dy++)
+                {
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        int x = change.position.x + dx, y = change.position.y + dy;
+                        if (x < 0 || x >= grid.Width || y < 0 || y >= grid.Height) continue;
+                        int i = grid.Index(x, y);
+                        if (colors[i].a == 0 || tinted[i] == tintPass) continue; // empty, or already re-tinted
+                        tinted[i] = tintPass;
+                        var pos = new Vector3Int(x, y, 0);
+                        map.SetTileFlags(pos, TileFlags.None);
+                        map.SetColor(pos, colors[i]);
+                    }
+                }
+            }
+        }
+
         TileBase PlainTile()
         {
             if (plainTile == null)
@@ -218,6 +330,7 @@ namespace WorldSim
                 Texture2D tex = Texture2D.whiteTexture;
                 float pixelsPerUnit = tex.width / tilemap.layoutGrid.cellSize.x; // sprite fills one cell
                 plainTile = ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();
+                plainTile.flags = TileFlags.None; // unlocked color: a neighbour refreshing can't reset the tint to white
                 plainTile.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), pixelsPerUnit);
             }
             return plainTile;

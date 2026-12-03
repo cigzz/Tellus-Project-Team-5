@@ -1859,8 +1859,8 @@ MonoBehaviour:
     StartCo2: 600
     DeadCarbonDecay: 0.02
     GlobalMix: 0.03
-    StartWater: 1.4
-    StartHumidity: 0.1
+    StartWater: 1.2
+    StartHumidity: 0.4
     A0: 0.45
     Ka: 0.2
     PRef: 0.2
@@ -1884,17 +1884,17 @@ MonoBehaviour:
     SteeringFlatBelow: 0.002
     Beta: 0.2
     TemperatureFactor:
-      Lo: 0
-      OptLo: 15
-      OptHi: 28
+      Lo: 1
+      OptLo: 17
+      OptHi: 27
       Hi: 40
-      Weight: 0.3
+      Weight: 0.4
     WaterFactor:
       Lo: 0.05
       OptLo: 0.3
-      OptHi: 0.8
-      Hi: 1
-      Weight: 0.3
+      OptHi: 0.63
+      Hi: 0.86
+      Weight: 0.4
     LightFactor:
       Lo: 0.1
       OptLo: 0.4
@@ -1917,39 +1917,39 @@ MonoBehaviour:
     Difficulty: 1
     CapacityAt15C: 0.45
     CapacityGrowth: 0.06
-    CapacityMin: 0.04
+    CapacityMin: 0.08
     CapacityMax: 1
     EvapGrowth: 0.1
     EvapMaxBoost: 5
     FrozenEvapFactor: 0.15
     OverflowRain: 0.3
-    IceRate: 0.05
+    IceRate: 0.04
     IceFlow: 0.04
     IceFlowFullAt: 2
-    RunoffRate: 0.75
-    WaterDepthScale: 7
-    SoilRetention: 0.3
+    RunoffRate: 0.9
+    WaterDepthScale: 5
+    SoilRetention: 0.25
     SoilVariation: 0.8
     SoilPatchSize: 12
-    RainPatchiness: 0.7
+    RainPatchiness: 0.75
     StormSize: 30
-    WindSpeed: 0.05
+    WindSpeed: 0.2
     StartWaterVariation: 0.7
     VapourGreenhouse: 7
     VapourReference: 0.1
-    LatentHeat: 8
-    DroughtAmplitude: 0.5
-    DroughtPeriodTicks: 2400
+    LatentHeat: 12
+    DroughtAmplitude: 0.75
+    DroughtPeriodTicks: 3600
   albedo:
     LowlandAlbedo: 0.18
     HighlandAlbedo: 0.4
     HeightCurve: 0.8
-    TerrainVariation: 0.07
-    PatchSize: 12
+    TerrainVariation: 0.12
+    PatchSize: 23
     WaterAlbedo: 0.1
-    WetFrom: 0.7
-    WetFull: 1.8
-    MaxWaterCover: 0.8
+    WetFrom: 0.8
+    WetFull: 2
+    MaxWaterCover: 1
     IceAlbedo: 0.6
     IceFull: 1.2
     CanopyHidesSnow: 0.5
@@ -2062,7 +2062,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ba7c60bedf3df9348a53e6536dbfd6df, type: 2}
   - {fileID: 11400000, guid: d1063f5d63064014bbaef21e40849c28, type: 2}
   - {fileID: 11400000, guid: c8e55a7913016774c886cd17f08518f4, type: 2}
-  - {fileID: 11400000, guid: 95d3cd85ccb840546a30e4cec2f12bef, type: 2}
+  - {fileID: 11400000, guid: f8f312f68c25eb848b2743616c3ccbc8, type: 2}
   usePlantFormula: 1
   plantCombine: 0
   suitabilityField: suitability
@@ -2076,16 +2076,27 @@ MonoBehaviour:
   shadeWeight: 0.62
   showWater: 1
   waterField: water
-  waterThreshold: 1
+  waterThreshold: 0.9
   deepWaterValue: 2.25
   shallowWaterColor: {r: 0.55, g: 0.75, b: 1, a: 1}
   deepWaterColor: {r: 0.05, g: 0.15, b: 0.5, a: 1}
   showIce: 1
   iceField: ice
   iceThreshold: 0.35
-  oceanTile: {fileID: 11400000, guid: 59940d070a07aba4288ffd8839a8c792, type: 2}
-  iceTile: {fileID: 11400000, guid: a324ba653ac1d4b4695f7557e567ae03, type: 2}
+  oceanTile: {fileID: 11400000, guid: ffe357aaa34b52f46b95de1f4b5bbe48, type: 2}
+  iceTile: {fileID: 11400000, guid: e7ab0b1e7a01d874b84eec86550627a9, type: 2}
   colorSteps: 16
+  tileVariants: []
+  variantSeed: 1
+  showDeadCarbon: 1
+  deadCarbonTilemap: {fileID: 873743551}
+  deadCarbonTile: {fileID: 11400000, guid: 4ea9b3ffdf799ea4abfa0a851a1fa5b6, type: 2}
+  deadCarbonField: deadCarbon
+  deadCarbonColor: {r: 0.35, g: 0.25, b: 0.15, a: 1}
+  deadCarbonShowAmount: 50
+  deadCarbonFullAmount: 1500
+  deadCarbonMinOpacity: 0.15
+  deadCarbonMaxOpacity: 0.6
 --- !u!114 &168468607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5946,8 +5957,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00003886223, y: -0.000026583672}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -0.00003886223, y: 3.85}
+  m_SizeDelta: {x: 180, y: 180}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &678122342
 MonoBehaviour:
@@ -6047,7 +6058,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 889778855177847242, guid: 578d3736e6aa6a24e8a4dc056611101d, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -7549,6 +7560,133 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 872950437}
   m_CullTransparentMesh: 1
+--- !u!1 &873743548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 873743549}
+  - component: {fileID: 873743551}
+  - component: {fileID: 873743550}
+  m_Layer: 0
+  m_Name: DeadCarbonMap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &873743549
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873743548}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1982583704}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!483693784 &873743550
+TilemapRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873743548}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_ChunkSize: {x: 32, y: 32, z: 32}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
+  m_MaxChunkCount: 32
+  m_MaxFrameAge: 64
+  m_SortOrder: 0
+  m_Mode: 0
+  m_DetectChunkCullingBounds: 0
+--- !u!1839735485 &873743551
+Tilemap:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873743548}
+  m_Enabled: 1
+  m_Tiles: {}
+  m_AnimatedTiles: {}
+  m_TileAssetArray: []
+  m_TileSpriteArray: []
+  m_TileMatrixArray: []
+  m_TileColorArray: []
+  m_TileObjectToInstantiateArray: []
+  m_AnimationFrameRate: 1
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Origin: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0, y: 0, z: 1}
+  m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
+  m_TileOrientation: 0
+  m_TileOrientationMatrix:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
 --- !u!1 &890645914
 GameObject:
   m_ObjectHideFlags: 0
@@ -9253,7 +9391,6 @@ GameObject:
   m_Component:
   - component: {fileID: 974249230}
   - component: {fileID: 974249233}
-  - component: {fileID: 974249231}
   - component: {fileID: 974249234}
   m_Layer: 5
   m_Name: Pause Button
@@ -9282,50 +9419,6 @@ RectTransform:
   m_AnchoredPosition: {x: 3, y: 0.91999817}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &974249231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 974249229}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_PressedColor: {r: 1, g: 0.16016236, b: 0, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_DisabledColor: {r: 0.67058825, g: 0.67058825, b: 0.67058825, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.5
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!222 &974249233
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14868,7 +14961,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 8192
   m_textAlignment: 65535
   m_characterSpacing: 8.56
   m_characterHorizontalScale: 1
@@ -16722,10 +16815,10 @@ MonoBehaviour:
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topLeft: {r: 0, g: 0, b: 0, a: 1}
     topRight: {r: 1, g: 1, b: 1, a: 1}
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 0, g: 0, b: 0, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
@@ -20355,6 +20448,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1042075987}
+  - {fileID: 873743549}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1982583705
@@ -21497,11 +21591,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 77541167649304525, guid: ce9016934402b384bace5aa44cf11254, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 52.4
+      value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 77541167649304525, guid: ce9016934402b384bace5aa44cf11254, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -92
       objectReference: {fileID: 0}
     - target: {fileID: 77541167649304525, guid: ce9016934402b384bace5aa44cf11254, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -21531,6 +21625,10 @@ PrefabInstance:
       propertyPath: m_FontData.m_Font
       value: 
       objectReference: {fileID: 12800000, guid: d3be5807bcc803d448cda4e577e6d6b5, type: 3}
+    - target: {fileID: 706202526673433415, guid: ce9016934402b384bace5aa44cf11254, type: 3}
+      propertyPath: m_FontData.m_Alignment
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 706202526673433415, guid: ce9016934402b384bace5aa44cf11254, type: 3}
       propertyPath: m_FontData.m_VerticalOverflow
       value: 1
