@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 21bce8f6d5ad864478ce2ea69dcfea6b
+guid: d85e6a1dcf035bf4ba7ca3932a41aa3d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2566906039580158383
-    second: ClockSprite_0
+      213: -7703334361759470922
+    second: evolution hud_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,49 +98,40 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ClockSprite_0
+      name: evolution hud_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 100
-        width: 340
-        height: 100
+        y: 0
+        width: 1120
+        height: 780
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fa9eaf4617b7f9320800000000000000
-      internalID: 2566906039580158383
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ClockSprite_1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 340
-        height: 100
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87e293baee9c09a4d9c76146f36cea83
-      internalID: -38600648
+      spriteID: 6ba24454632481590800000000000000
+      internalID: -7703334361759470922
       vertices: []
       indices: 
       edges: []
@@ -149,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 3ee55d8e121603e46a16f28062d21ddd
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -157,12 +148,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":340.0,"y":100.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      ClockSprite_0: 2566906039580158383
-      ClockSprite_1: -38600648
+      evolution hud_0: -7703334361759470922
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

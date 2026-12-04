@@ -14,6 +14,7 @@ namespace WorldSim
 
         [Header("Alternate view")]
         [SerializeField] string alternateFieldName = "water";
+        internal string AlternateFieldName => alternateFieldName;
         [SerializeField] float alternateMinValue = 0f;      // value that is fully the low color
         [SerializeField] float alternateOptimalValue = 5f;  // value that is fully the optimal color
         [SerializeField] float alternateMaxValue = 10f;     // value that is fully the high color
@@ -28,9 +29,12 @@ namespace WorldSim
         float originalMin, originalOptimal, originalMax, originalTolerance;
         Color originalLowColor, originalOptimalColor, originalHighColor;
         bool showingAlternate;
+        string appliedFieldName;
 
         void Awake()
         {
+            if (targetRenderer == null) return;
+
             // Remember the renderer's starting setup so we can switch back to it.
             originalFieldName = targetRenderer.FieldName;
             originalMin = targetRenderer.MinValue;
@@ -54,11 +58,19 @@ namespace WorldSim
 
         public void Toggle()
         {
-            showingAlternate = !showingAlternate;
+            if (targetRenderer == null) return;
+
+            // These buttons share a renderer. Another button may have replaced this view since the last click.
+            bool isCurrentView = showingAlternate && targetRenderer.isActiveAndEnabled
+                && targetRenderer.FieldName == appliedFieldName;
+            showingAlternate = !isCurrentView;
 
             if (showingAlternate)
+            {
+                appliedFieldName = alternateFieldName;
                 targetRenderer.SetField(alternateFieldName, alternateMinValue, alternateOptimalValue, alternateMaxValue,
                                         alternateTolerance, alternateLowColor, alternateOptimalColor, alternateHighColor);
+            }
             else
                 targetRenderer.SetField(originalFieldName, originalMin, originalOptimal, originalMax,
                                         originalTolerance, originalLowColor, originalOptimalColor, originalHighColor);
