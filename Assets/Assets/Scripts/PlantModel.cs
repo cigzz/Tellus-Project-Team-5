@@ -215,8 +215,8 @@ namespace WorldSim
         public static readonly float[] GrowthFromSpread = { 1.05f,  0.99f,  0.94f,  0.88f,  0.82f,  0.77f,  0.71f,  0.66f };
         // The doc's (1 + tier), moved up one tier so the start still pays 3x; the new bottom tier pays half.
         public static readonly float[] DnaFromPigment   = { 0.5f,   1f,     2f,     3f,     4f,     5f,     6f,     7f    };
-        // The doc's max(1, tier), moved up one tier so returning to the start still costs 2.
-        public static readonly int[] SegmentsToMoveOnto = { 1,      1,      1,      2,      3,      4,      5,      6     };
+        // max(1, tier): moving onto a tier costs that tier's number, with tier 0 still costing 1.
+        public static readonly int[] SegmentsToMoveOnto = { 1,      1,      2,      3,      4,      5,      6,      7     };
     }
 
     // The player's tiers, DNA and banked segments.

@@ -102,7 +102,7 @@ namespace WorldSim
             return false;
         }
 
-        //display field GridTilemapRenderer draws
+        //display field DynamicTileRenderer draws
         public static void UpdateDisplay(WorldGrid grid)
         {
             float[] terrain = grid.GetField("terrain");

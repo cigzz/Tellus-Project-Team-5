@@ -10,7 +10,7 @@ namespace WorldSim
         internal static event System.Action<FieldViewToggle, bool> FilterToggled;
 
         [SerializeField] ColorBlendTilemapRenderer targetRenderer;
-        [SerializeField] GridTilemapRenderer otherRenderer; // turned off while the color view is on (optional)
+        [SerializeField] DynamicTileRenderer otherRenderer; // turned off while the color view is on (optional)
 
         [Header("Alternate view")]
         [SerializeField] string alternateFieldName = "water";

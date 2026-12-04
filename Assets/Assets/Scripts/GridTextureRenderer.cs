@@ -67,15 +67,15 @@ namespace WorldSim
             {
                 float t = Mathf.InverseLerp(minValue, maxValue, values[i]); // normalize value to 0-1
                 t = Mathf.Clamp01(t + noise[i] * noiseAmount); // add small random noise
-                pixels[i] = EvaluateGradient(t); // pick blended color from the 5 stops
+                pixels[i] = EvaluateGradient(colorStops, t); // pick blended color from the 5 stops
             }
 
             texture.SetPixels32(pixels); // uploads pixels color data to the texture
             texture.Apply(false); // applies texture without updating mipmaps
         }
 
-        // Returns the color at t by blending between the two stops it falls between
-        Color EvaluateGradient(float t)
+        // Returns the color at t by blending between the two stops it falls between. Also used by DynamicTileRenderer
+        public static Color EvaluateGradient(ColorStop[] colorStops, float t)
         {
             if (t <= colorStops[0].point) return colorStops[0].color; // below first stop
 

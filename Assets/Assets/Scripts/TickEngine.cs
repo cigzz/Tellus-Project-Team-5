@@ -11,8 +11,8 @@ namespace WorldSim
     }
     public class TickEngine : MonoBehaviour
     {
-        [SerializeField] float ticksPerSecond = 8f;
-        [SerializeField] int slowGroupInterval = 3;
+        [SerializeField, Min(0.01f)] float ticksPerSecond = 8f;
+        [SerializeField, Min(1)] int slowGroupInterval = 3;
         public bool Paused;
         public WorldGrid Grid { get; private set; }
         public int TickNumber { get; private set; }
@@ -49,6 +49,9 @@ namespace WorldSim
                 timer -= tickLength;
                 RunOneTick();
             }
+
+            // Too far behind: skip the backlog instead of catching up over many frames
+            if (safety < 0) timer = 0f;
         }
         void RunOneTick()
         {
@@ -66,15 +69,15 @@ namespace WorldSim
         }
         public void TogglePaused()
         {
-            this.Paused = !this.Paused;
+            Paused = !Paused;
         }
-        public void SetTickRate(float tr)
+        public void SetTickRate(float newTicksPerSecond)
         {
-            this.ticksPerSecond = tr;
+            ticksPerSecond = Mathf.Max(newTicksPerSecond, 0.01f);
         }
         public float GetTickRate()
         {
-            return this.ticksPerSecond;
+            return ticksPerSecond;
         }
     }
 }

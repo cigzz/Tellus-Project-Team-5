@@ -9,6 +9,7 @@ using WorldSim;
 // look; this script, on the prefab's root, finds its parts by name (Bind), wires the buttons and keeps the numbers live.
 // The player spends banked DNA segments to move the plant's four traits one tier at a time (rules in EvolutionModel,
 // PlantModel.cs). Changing a trait locks that trait, both + and -, for upgradeCooldownTicks simulation ticks.
+// Each trait keeps its own timer, so several traits can be locked at once.
 //
 // WorldBootstrap spawns it (Spawn) under the canvas of the scene's "Evolution" button.
 // Close it with the Close button, a click on the dimmed backdrop, or Esc.
@@ -52,8 +53,7 @@ public class EvolutionMenu : MonoBehaviour
 
     PlantModel model;
     TickEngine ticks;             // the simulation clock the upgrade delay counts
-    int lockedAttribute = -1;     // trait changed last (PlantAttribute index), or -1
-    int lockedUntilTick;
+    readonly int[] lockedUntilTick = new int[CardNames.Length]; // per trait (PlantAttribute index)
 
     RectTransform panel;
     CanvasGroup panelFade;
@@ -250,16 +250,13 @@ public class EvolutionMenu : MonoBehaviour
         if (model == null || TicksLocked(attribute) > 0) return;
 
         if (model.Evolution.TrySetTier(attribute, model.Evolution.Tiers[attribute] + direction) && ticks != null)
-        {
-            lockedAttribute = attributeIndex;
-            lockedUntilTick = ticks.TickNumber + upgradeCooldownTicks;
-        }
+            lockedUntilTick[attributeIndex] = ticks.TickNumber + upgradeCooldownTicks;
         Refresh();
     }
 
     // Simulation ticks until this attribute can change again (0 = free now).
     int TicksLocked(PlantAttribute attribute) =>
-        (int)attribute == lockedAttribute && ticks != null ? Mathf.Max(0, lockedUntilTick - ticks.TickNumber) : 0;
+        ticks != null ? Mathf.Max(0, lockedUntilTick[(int)attribute] - ticks.TickNumber) : 0;
 
     void Refresh()
     {

@@ -13,7 +13,7 @@ namespace WorldSim
         [SerializeField] int width = 100;
         [SerializeField] int height = 100;
         [SerializeField] int seed = 12345;
-        [SerializeField] GridTilemapRenderer tileRenderer; 
+        [SerializeField] DynamicTileRenderer tileRenderer; 
 
         [Header("Use Existing Tilemap")]
         [SerializeField] bool readTilemap = true;  

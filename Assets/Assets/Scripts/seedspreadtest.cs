@@ -8,7 +8,7 @@ namespace WorldSim
     {
         [SerializeField] TickEngine tickEngine;
         [SerializeField] Tilemap tilemap;
-        [SerializeField] GridTilemapRenderer tileRenderer; 
+        [SerializeField] DynamicTileRenderer tileRenderer; 
 
         void Update()
         {

@@ -44,7 +44,7 @@ public static class ClimateTestSceneBuilder
 
         SetSerialized(bootstrap, "width", MapWidth);
         SetSerialized(bootstrap, "height", MapHeight);
-        SetSerialized(bootstrap, "renderer", (Object)null);
+        SetSerialized(bootstrap, "tileRenderer", (Object)null);
         SetSerialized(bootstrap, "heightRenderer", mapRenderer);
         SetSerialized(bootstrap, "heightmapFileName", HeightmapName);
         SetSerialized(bootstrap, "minHeight", 0f);

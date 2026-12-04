@@ -5212,7 +5212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c707a2e73d336a4e8ac8008ae8aadc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvolutionMenu
-  upgradeCooldownTicks: 24
+  upgradeCooldownTicks: 60
   popInSeconds: 0.18
   barOffColor: {r: 1, g: 1, b: 1, a: 0.1}
   dnaColor: {r: 0.27, g: 0.62, b: 1, a: 1}

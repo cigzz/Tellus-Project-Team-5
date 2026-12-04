@@ -1,6 +1,7 @@
 using TMPro;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Serialization;
 #if UNITY_EDITOR
 using UnityEngine.InputSystem;
 #endif
@@ -14,7 +15,7 @@ namespace WorldSim
         [SerializeField, Min(0.01f)] float referenceTicksPerSecond = 8f; // ticks per in-game clock second
         [SerializeField] int width = 245;
         [SerializeField] int height = 245;
-        [SerializeField] GridTilemapRenderer renderer;        // discrete tiles, e.g. plant growth
+        [SerializeField, FormerlySerializedAs("renderer")] DynamicTileRenderer tileRenderer; // discrete tiles, e.g. plant growth
         [SerializeField] GridTextureRenderer heightRenderer;  // continuous grayscale, for height
         [SerializeField] ColorBlendTilemapRenderer colorRenderer; // blended-color field view
 
@@ -34,7 +35,7 @@ namespace WorldSim
         [SerializeField] AlbedoParams albedo = new AlbedoParams();
 
         [Header("Coverage victory")]
-            [SerializeField, Range(0f, 1f)] float victoryMinCoverage = 0.4f;
+        [SerializeField, Range(0f, 1f)] float victoryMinCoverage = 0.4f;
         [SerializeField] EndGameParams endGame = new EndGameParams();
         EndGameSystem endGameSystem;
         public EndGameSystem EndGame => endGameSystem;
@@ -65,6 +66,9 @@ namespace WorldSim
             Model = new PlantModel(env, growth);
             Model.InitGrid(grid);
 
+            // Height never changes after loading, so it is drawn once
+            if (heightRenderer != null) heightRenderer.Draw(grid);
+
             var tickEngine = GetComponent<TickEngine>();
             tickEngine.Init(grid);
 
@@ -88,11 +92,14 @@ namespace WorldSim
             endGameSystem = new EndGameSystem(Model, tickEngine, victoryMinCoverage, endGame);
             tickEngine.AddSlowSystem(endGameSystem);
 
-            // Redraw both views every tick.
+            // Redraw the changing views every tick.
             tickEngine.OnTick += () =>
             {
-                if (renderer != null) renderer.Draw(grid);
-                if (heightRenderer != null) heightRenderer.Draw(grid);
+                if (tileRenderer != null)
+                {
+                    tileRenderer.SetPigment(Model.Traits.Pigmentation); // plant colors follow evolved pigmentation
+                    tileRenderer.Draw(grid);
+                }
                 if (colorRenderer != null) colorRenderer.Draw(grid);
             };
 

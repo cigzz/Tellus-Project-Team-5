@@ -3,7 +3,7 @@ using UnityEngine.Tilemaps;
 
 namespace WorldSim
 {
-    // Modified GridTilemapRenderer: paints one template tile on every cell and tints it
+    // Modified DynamicTileRenderer: paints one template tile on every cell and tints it
     // with a color blended between three set points (low, optimal, high) based on the cell's value.
     // The template tile's sprite should be white (or light gray) so the tint shows true.
     public class ColorBlendTilemapRenderer : MonoBehaviour

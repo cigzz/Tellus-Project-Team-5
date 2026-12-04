@@ -3247,7 +3247,7 @@ MonoBehaviour:
   referenceTicksPerSecond: 8
   width: 256
   height: 144
-  renderer: {fileID: 168468604}
+  tileRenderer: {fileID: 168468604}
   heightRenderer: {fileID: 1110829557}
   colorRenderer: {fileID: 168468608}
   heightmapFileName: heightmap.png
@@ -3274,10 +3274,10 @@ MonoBehaviour:
     DW: 0.6
     DH: 0.2
     StartCo2: 600
-    DeadCarbonDecay: 0.02
+    DeadCarbonDecay: 0.015
     GlobalMix: 0.03
-    StartWater: 1.2
-    StartHumidity: 0.4
+    StartWater: 1.15
+    StartHumidity: 0.2
     A0: 0.45
     Ka: 0.2
     PRef: 0.2
@@ -3340,9 +3340,9 @@ MonoBehaviour:
     EvapMaxBoost: 5
     FrozenEvapFactor: 0.15
     OverflowRain: 0.3
-    IceRate: 0.04
+    IceRate: 0.02
     IceFlow: 0.04
-    IceFlowFullAt: 2
+    IceFlowFullAt: 2.75
     RunoffRate: 0.9
     WaterDepthScale: 5
     SoilRetention: 0.25
@@ -3354,7 +3354,7 @@ MonoBehaviour:
     StartWaterVariation: 0.7
     VapourGreenhouse: 7
     VapourReference: 0.1
-    LatentHeat: 12
+    LatentHeat: 7
     DroughtAmplitude: 0.75
     DroughtPeriodTicks: 3600
   albedo:
@@ -3470,16 +3470,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.GridTilemapRenderer
   tilemap: {fileID: 1042075989}
   fieldName: plantGrowth
-  tileSet:
-  - {fileID: 11400000, guid: 39392167c20bf9941bb9af3572da679e, type: 2}
-  - {fileID: 11400000, guid: ad412477da0dfde4db660dd481d233b4, type: 2}
-  - {fileID: 11400000, guid: 18bd8f5ca0f5939478f7ef6e0e8b95b9, type: 2}
-  - {fileID: 11400000, guid: c54b0c212aada5d4b9150b80a08f1e49, type: 2}
-  - {fileID: 11400000, guid: 57697a252ae17094591b350abe8bf630, type: 2}
-  - {fileID: 11400000, guid: 85242d739fdfd35409be3a5af830c4a0, type: 2}
-  - {fileID: 11400000, guid: 20bd9b7a11488b54195fc31ad457e681, type: 2}
-  - {fileID: 11400000, guid: bfaf5e8651836ca459da414b0e585a00, type: 2}
-  - {fileID: 11400000, guid: 7ea81b4ec2f4adb4d829758320a4b6f6, type: 2}
+  baseTile: {fileID: 11400000, guid: 9341836c6626a58448346fa8f836e52e, type: 2}
+  minValue: 0
+  maxValue: 8
+  colorStops:
+  - color: {r: 0.84313726, g: 0.627451, b: 0.34901962, a: 1}
+    point: 0
+  - color: {r: 0.6509804, g: 0.85098046, b: 0.2509804, a: 1}
+    point: 0.5
+  - color: {r: 0, g: 0.6509804, b: 0.2509804, a: 1}
+    point: 1
+  levelColorSteps: 16
+  indexCount: 9
+  tileVariants:
+  - drawOver: 0
+    firstIndex: 1
+    lastIndex: 8
+    indexList: 
+    amount: 1
+    textures:
+    - {fileID: 11400000, guid: b754711839a4d75439480425fdc0dd67, type: 2}
+    - {fileID: 11400000, guid: a8f198ed0edc1c14996043e5ea0dae5b, type: 2}
+    - {fileID: 11400000, guid: 51bbe27f4aa13d149a71564437a7cb6f, type: 2}
+  variantSeed: 1
+  pigmentNoShift: 0.2
+  pigmentFullShift: 0.94
+  fullLightnessShift: 0.4
   usePlantFormula: 1
   plantCombine: 0
   suitabilityField: suitability
@@ -3490,7 +3506,7 @@ MonoBehaviour:
   minPlantLevel: 0
   shadeByBiomass: 1
   biomassField: biomass
-  shadeWeight: 0.62
+  shadeWeight: 0.2
   fadeByBiomass: 1
   fadeStartBiomass: 0
   fadeFullBiomass: 1
@@ -3501,26 +3517,26 @@ MonoBehaviour:
   deepWaterValue: 2.25
   shallowWaterColor: {r: 0.55, g: 0.75, b: 1, a: 1}
   deepWaterColor: {r: 0.05, g: 0.15, b: 0.5, a: 1}
+  fadeWater: 1
+  waterFadeStartValue: 0.9
+  waterFadeFullValue: 1.05
+  waterMinOpacity: 0.3
+  waterMaxOpacity: 1
   showIce: 1
   iceField: ice
   iceThreshold: 0.35
   oceanTile: {fileID: 11400000, guid: ffe357aaa34b52f46b95de1f4b5bbe48, type: 2}
   iceTile: {fileID: 11400000, guid: e7ab0b1e7a01d874b84eec86550627a9, type: 2}
   colorSteps: 16
-  tileVariants:
-  - baseIndex: 0
-    variants: []
-    amount: 0
-  variantSeed: 1
   showDeadCarbon: 1
   deadCarbonTilemap: {fileID: 873743551}
-  deadCarbonTile: {fileID: 11400000, guid: 4ea9b3ffdf799ea4abfa0a851a1fa5b6, type: 2}
+  deadCarbonTile: {fileID: 11400000, guid: dc363fea880116348ab360d486cd7ec0, type: 2}
   deadCarbonField: deadCarbon
   deadCarbonColor: {r: 1, g: 1, b: 1, a: 1}
   deadCarbonShowAmount: 50
   deadCarbonFullAmount: 1500
   deadCarbonMinOpacity: 0.35
-  deadCarbonMaxOpacity: 0.9
+  deadCarbonMaxOpacity: 1
 --- !u!114 &168468607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3577,17 +3593,17 @@ MonoBehaviour:
   label: {fileID: 971070502}
   tooltip: {fileID: 872950439}
   windowSlowTicks: 15
-  minDeathsToAlert: 7
-  lowRate: 0.01
-  moderateRate: 0.03
-  highRate: 0.08
-  criticalRate: 0.15
+  minDeathsToAlert: 10
+  lowRate: 0.06
+  moderateRate: 0.09
+  highRate: 0.14
+  criticalRate: 0.2
   lowColor: {r: 0.95, g: 0.85, b: 0.35, a: 1}
   moderateColor: {r: 0.98, g: 0.6, b: 0.2, a: 1}
   highColor: {r: 0.92, g: 0.3, b: 0.2, a: 1}
   criticalColor: {r: 0.75, g: 0.1, b: 0.35, a: 1}
   blendColors: 1
-  holdSlowTicks: 6
+  holdSlowTicks: 8
   causeSwitchMargin: 0.15
   pulseOnCritical: 1
   pulseSpeed: 4
