@@ -65,12 +65,12 @@ You get a second chance but your plant does not.
         public enum ProgressReset { None, LowCoverage, TooCold, TooHot }
         // Which victory condition broke and reset progress. Stays set until all conditions are met again
         public ProgressReset LastReset { get; private set; }
-        // True once the game has ended and the player chose Keep Playing
-        public bool KeptPlaying => hasEnded && overlay == null;
+        // True once the player has won and chose Keep Playing. Extinction can still end the run after this
+        public bool KeptPlaying => victoryReached && overlay == null;
 
         GameObject overlay;
-        bool hadPlants;
-        bool hasEnded;
+        bool hadPlants;        // plants have existed since the last extinction, so the next wipe-out counts as a loss
+        bool victoryReached;   // the victory popup has fired; the hold timer stops but extinction stays armed
         bool wasPaused;
 
         public EndGameSystem(PlantModel model, TickEngine engine, float victoryCoverage, EndGameParams p)
@@ -86,24 +86,33 @@ You get a second chance but your plant does not.
 
         public void Tick(WorldGrid grid, int tickNumber)
         {
-            // DOesnt need to check if the main screen is up
-            if (hasEnded || overlay != null)
+            // Nothing to check while an end screen is up
+            if (overlay != null)
                 return;
 
             // Grab coverage for our use
             float coverage = model.Stats.Coverage;
 
-            // Prevents starting with a failure when you start with an empty map
+            // Prevents starting with a failure when you start with an empty map.
+            // Checked every slow tick for the whole game (also after Keep Playing), and re-armed when the player
+            // replants, so every wipe-out that follows living plants ends the run
             if (coverage <= 0f)
             {
                 if (hadPlants)
                 {
+                    hadPlants = false;
+                    heldTicks = 0;
+                    LastReset = ProgressReset.None;
                     SetCause();
                     FinishRun(false, coverage);
                 }
                 return;
             }
             hadPlants = true;
+
+            // Victory only fires once; after Keep Playing only extinction is watched
+            if (victoryReached)
+                return;
 
             // Rolling timer: coverage and temperature must hold for victoryHoldSlowTicks in a row
             float temp = model.Stats.MeanTemp;
@@ -122,7 +131,7 @@ You get a second chance but your plant does not.
 
         void FinishRun(bool won, float coverage)
         {
-            hasEnded = true;
+            if (won) victoryReached = true;
             ShowEnding(won, coverage);
         }
 
@@ -141,10 +150,10 @@ You get a second chance but your plant does not.
             Sprite icon = null;
             switch (lastCause)
             {
-                case PlantDeathCause.Heat:        causeWord = "Heat";    endMessage = p.tooHotMessage;  icon = p.tooHotIcon;  break;
-                case PlantDeathCause.Cold:        causeWord = "Cold";    endMessage = p.tooColdMessage; icon = p.tooColdIcon; break;
-                case PlantDeathCause.Drought:     causeWord = "Drought"; endMessage = p.droughtMessage; icon = p.droughtIcon; break;
-                case PlantDeathCause.Waterlogged: causeWord = "Flood";   endMessage = p.floodMessage;   icon = p.floodIcon;   break;
+                case PlantDeathCause.Heat: causeWord = "Heat"; endMessage = p.tooHotMessage; icon = p.tooHotIcon; break;
+                case PlantDeathCause.Cold: causeWord = "Cold"; endMessage = p.tooColdMessage; icon = p.tooColdIcon; break;
+                case PlantDeathCause.Drought: causeWord = "Drought"; endMessage = p.droughtMessage; icon = p.droughtIcon; break;
+                case PlantDeathCause.Waterlogged: causeWord = "Flood"; endMessage = p.floodMessage; icon = p.floodIcon; break;
             }
             endIcon = icon != null ? icon : p.extinctionIcon;
         }
