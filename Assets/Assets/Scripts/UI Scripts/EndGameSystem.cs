@@ -61,6 +61,9 @@ You get a second chance but your plant does not.
 
         // 0 to 1: how far the victory hold timer has run
         public float VictoryProgress => Mathf.Clamp01((float)heldTicks / p.victoryHoldSlowTicks);
+        internal float VictoryMinTemperature => p.victoryMinTemp;
+        internal float VictoryMaxTemperature => p.victoryMaxTemp;
+        internal int VictoryHoldUpdates => p.victoryHoldSlowTicks;
 
         public enum ProgressReset { None, LowCoverage, TooCold, TooHot }
         // Which victory condition broke and reset progress. Stays set until all conditions are met again

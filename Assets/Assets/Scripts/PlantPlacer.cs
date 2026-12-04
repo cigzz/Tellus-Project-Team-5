@@ -23,7 +23,8 @@ namespace WorldSim
         string message;
         float messageUntil;
 
-        public bool HasPlanted { get; private set; } // true once a plant has been placed
+        public bool HasPlanted => LastPlantedTile.HasValue;
+        internal int? LastPlantedTile { get; private set; }
 
         void Update()
         {
@@ -46,15 +47,7 @@ namespace WorldSim
 
             if (HasAnyPlant(grid)) return; // one plant at a time; it spreads on its own
 
-            Vector3 worldPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int cell = tilemap.WorldToCell(worldPoint);
-            if (cell.x < 0 || cell.x >= grid.Width || cell.y < 0 || cell.y >= grid.Height)
-            {
-                Debug.Log($"[PlantPlacer] Click ignored: cell ({cell.x}, {cell.y}) is outside the {grid.Width} x {grid.Height} grid.");
-                return;
-            }
-
-            int index = grid.Index(cell.x, cell.y);
+            if (!TryGetPointerTile(grid, out int index, out Vector3Int cell)) return;
             float suitability = grid.GetField("suitability")[index];
             if (!model.CanGrowAt(suitability))
             {
@@ -69,9 +62,30 @@ namespace WorldSim
             // SeedTile takes the seedling's carbon from the air so the planet's carbon total stays constant.
             if (model.SeedTile(grid, index))
             {
-                HasPlanted = true;
+                LastPlantedTile = index;
                 Debug.Log($"[PlantPlacer] Planted at ({cell.x}, {cell.y}), suitability {suitability:0.00}.");
             }
+        }
+
+        internal bool TryReadPointerTile(out int index)
+        {
+            index = -1;
+            WorldGrid grid = tickEngine.Grid;
+            return grid != null && !PointerBlockedByUI(out _) && TryGetPointerTile(grid, out index, out _);
+        }
+
+        bool TryGetPointerTile(WorldGrid grid, out int index, out Vector3Int cell)
+        {
+            index = -1;
+            cell = default;
+            Camera camera = Camera.main;
+            if (camera == null || tilemap == null) return false;
+
+            cell = tilemap.WorldToCell(camera.ScreenToWorldPoint(Input.mousePosition));
+            if (cell.x < 0 || cell.x >= grid.Width || cell.y < 0 || cell.y >= grid.Height) return false;
+
+            index = grid.Index(cell.x, cell.y);
+            return true;
         }
 
         bool EnsureModel()
@@ -91,8 +105,7 @@ namespace WorldSim
             return false;
         }
 
-        // Only things the player can interact with (buttons, sliders) or the open evolution menu swallow a click.
-        // Decorative panels and text don't, so an oversized background image can't block planting.
+        // Interactive controls and the field guide surface take priority over the map.
         bool PointerBlockedByUI(out string blocker)
         {
             blocker = null;
@@ -112,7 +125,8 @@ namespace WorldSim
             es.RaycastAll(data, uiHits);
             foreach (RaycastResult hit in uiHits)
             {
-                if (hit.gameObject.GetComponentInParent<Selectable>() != null)
+                if (hit.gameObject.GetComponentInParent<Selectable>() != null ||
+                    hit.gameObject.GetComponentInParent<GameplayTutorial>() != null)
                 {
                     blocker = hit.gameObject.name;
                     return true;
