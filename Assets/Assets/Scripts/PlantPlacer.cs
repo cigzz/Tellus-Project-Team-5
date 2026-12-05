@@ -18,18 +18,39 @@ namespace WorldSim
         [SerializeField] TickEngine tickEngine;
         [SerializeField] Tilemap tilemap; // converts a click into a grid cell and holds the marker
         [SerializeField] MapZoom mapZoom;
-        [SerializeField] PlantPlacerConfirmation confirmation;
-        [SerializeField] PlantPlacerNotification notification;
+        [SerializeField] Canvas uiCanvas; // the Yes/No menu and message are spawned here
+        [SerializeField] PlantPlacerConfirmation confirmationPrefab;
+        [SerializeField] PlantPlacerNotification notificationPrefab;
         [SerializeField] Color markerColor = new Color(1f, 0f, 0f, 0.6f);
+
+        [Header("Close-up of the picked tile")]
+        [Tooltip("Grid scale used while the Yes/No menu is open. The old zoom comes back afterwards.")]
+        [SerializeField] float pickZoomGridScale = 13f;
+        [SerializeField] Sprite arrowSprite; // drawn pointing down at the marker
+        [Tooltip("Arrow height, measured in tiles.")]
+        [SerializeField] float arrowSizeInTiles = 1.5f;
+        [Tooltip("Space between the marker and the arrow tip, measured in tiles.")]
+        [SerializeField] float arrowGapInTiles = 0.5f;
 
         PlantModel model;
         readonly List<RaycastResult> uiHits = new List<RaycastResult>();
         SpriteRenderer marker;
+        PlantPlacerConfirmation confirmation;
+        PlantPlacerNotification notification;
 
         public bool HasPlanted => LastPlantedTile.HasValue;
         internal int? LastPlantedTile { get; private set; }
 
-        void Awake() => CreateMarker();
+        void Awake()
+        {
+            CreateMarker();
+
+            // Spawned from the prefabs so they are not kept in the scene. Each one hides itself in its own Awake.
+            confirmation = Instantiate(confirmationPrefab, uiCanvas.transform, false);
+            confirmation.name = confirmationPrefab.name;
+            notification = Instantiate(notificationPrefab, uiCanvas.transform, false);
+            notification.name = notificationPrefab.name;
+        }
 
         void Update()
         {
@@ -67,14 +88,16 @@ namespace WorldSim
             AskToPlant(grid, index, cell);
         }
 
-        // Centers the tile in the left half of the screen beside the menu, then puts the map back.
+        // Zooms in on the tile and centers it in the left half of the screen beside the menu, then puts the map back.
         void AskToPlant(WorldGrid grid, int index, Vector3Int cell)
         {
             Vector3 tileWorld = tilemap.GetCellCenterWorld(cell);
             Vector2 startScreen = Camera.main.WorldToScreenPoint(tileWorld);
             Vector2 leftHalfCenter = new Vector2(Screen.width * 0.25f, Screen.height * 0.5f);
+            float startGridScale = mapZoom.transform.localScale.x;
 
             mapZoom.InputLocked = true;
+            mapZoom.ZoomToGridScale(pickZoomGridScale, tileWorld);
             mapZoom.MoveMapTo(tileWorld, leftHalfCenter);
             marker.transform.localPosition = tilemap.GetCellCenterLocal(cell);
             marker.gameObject.SetActive(true);
@@ -82,7 +105,9 @@ namespace WorldSim
             confirmation.Open(confirmed =>
             {
                 marker.gameObject.SetActive(false);
-                mapZoom.MoveMapTo(tilemap.GetCellCenterWorld(cell), startScreen);
+                Vector3 pickedTileWorld = tilemap.GetCellCenterWorld(cell);
+                mapZoom.ZoomToGridScale(startGridScale, pickedTileWorld);
+                mapZoom.MoveMapTo(pickedTileWorld, startScreen);
                 mapZoom.InputLocked = false;
 
                 // SeedTile takes the seedling's carbon from the air so the planet's carbon total stays constant.
@@ -107,7 +132,29 @@ namespace WorldSim
             marker.sortingLayerID = tilemap.GetComponent<TilemapRenderer>().sortingLayerID;
             marker.sortingOrder = 101; // above the TileInspector region outline
 
+            if (arrowSprite != null) CreateArrow();
+            else Debug.LogWarning("[PlantPlacer] No Arrow Sprite assigned, so no arrow is drawn above the marker.");
+
             markerObject.SetActive(false);
+        }
+
+        // Child of the marker, so it shows and hides with it. In the marker's space 1 unit = 1 tile.
+        void CreateArrow()
+        {
+            var arrowObject = new GameObject("PlantPlacerArrow");
+            arrowObject.transform.SetParent(marker.transform, false);
+
+            var arrow = arrowObject.AddComponent<SpriteRenderer>();
+            arrow.sprite = arrowSprite;
+            arrow.sortingLayerID = marker.sortingLayerID;
+            arrow.sortingOrder = marker.sortingOrder + 1;
+
+            float spriteSize = Mathf.Max(arrowSprite.bounds.size.x, arrowSprite.bounds.size.y);
+            float arrowScale = arrowSizeInTiles / spriteSize;
+            float markerTop = 0.5f;
+            arrowObject.transform.localScale = new Vector3(arrowScale, arrowScale, 1f);
+            arrowObject.transform.localPosition = new Vector3(0f, markerTop + arrowGapInTiles + arrowSizeInTiles / 2f, 0f);
+            arrowObject.transform.localRotation = Quaternion.Euler(0f, 0f, -90f); // the sprite points right; turn it to point down
         }
 
         internal bool TryReadPointerTile(out int index)

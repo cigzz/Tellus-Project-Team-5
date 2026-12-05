@@ -30,18 +30,8 @@ public class MapZoom : MonoBehaviour
 
         if (scrollInput != 0)
         {
-            float oldScaleFactor = currentScaleFactor;
             float zoomStep = scrollInput > 0 ? 1f + scaleSpeed : 1f / (1f + scaleSpeed);
-            currentScaleFactor = Mathf.Clamp(currentScaleFactor * zoomStep, minScaleFactor, maxScaleFactor);
-
-            transform.localScale = new Vector3(
-                startScale.x * currentScaleFactor,
-                startScale.y * currentScaleFactor,
-                startScale.z);
-
-            // Move the map so the zoom centers on the mouse
-            float zoomRatio = currentScaleFactor / oldScaleFactor;
-            ZoomAroundPoint(mousePosition, zoomRatio);
+            SetScaleFactor(currentScaleFactor * zoomStep, mousePosition);
         }
 
         // When right mouse is held and it is on the world grid, move the map with the mouse
@@ -61,6 +51,27 @@ public class MapZoom : MonoBehaviour
         offset.z = 0f;
 
         transform.position += offset;
+    }
+
+    // Zooms until the Grid's scale is gridScale, keeping worldPoint in the same spot on screen
+    public void ZoomToGridScale(float gridScale, Vector3 worldPoint)
+    {
+        SetScaleFactor(gridScale / startScale.x, worldPoint);
+    }
+
+    void SetScaleFactor(float scaleFactor, Vector3 worldPoint)
+    {
+        float oldScaleFactor = currentScaleFactor;
+        currentScaleFactor = Mathf.Clamp(scaleFactor, minScaleFactor, maxScaleFactor);
+
+        transform.localScale = new Vector3(
+            startScale.x * currentScaleFactor,
+            startScale.y * currentScaleFactor,
+            startScale.z);
+
+        // Move the map so the zoom centers on worldPoint
+        float zoomRatio = currentScaleFactor / oldScaleFactor;
+        ZoomAroundPoint(worldPoint, zoomRatio);
     }
 
     bool MouseOverMap(Vector2 mousePosition)
