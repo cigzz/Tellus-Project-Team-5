@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace WorldSim
 {
@@ -11,9 +12,13 @@ namespace WorldSim
         [SerializeField] Image fill;
         [Tooltip("Optional. Found automatically if left empty.")]
         [SerializeField] WorldBootstrap bootstrap;
+        [Tooltip("Optional. Shows the fill as a percent, like the coverage text.")]
+        [SerializeField] TMP_Text label;
+        [SerializeField] string labelPrefix = "Stability Goal: ";
 
         TickEngine engine;
         float from, to, t = 1f;
+        float shownPercent = -1f;
 
         void Awake()
         {
@@ -41,6 +46,14 @@ namespace WorldSim
             float slowTickSeconds = engine.SlowGroupInterval / Mathf.Max(engine.GetTickRate(), 0.01f);
             t = Mathf.Min(1f, t + Time.deltaTime / slowTickSeconds);
             fill.fillAmount = Mathf.Lerp(from, to, t);
+
+            // Only rebuild the text when the shown percent changes
+            float percent = Mathf.Round(fill.fillAmount * 1000f) / 10f;
+            if (label != null && percent != shownPercent)
+            {
+                shownPercent = percent;
+                label.text = labelPrefix + percent.ToString("F1") + "%";
+            }
         }
     }
 }

@@ -12,23 +12,28 @@ namespace WorldSim
     //
     // A click is ignored, with a line in the Console saying why, when it lands on a button or slider, when the
     // evolution menu is open, or when the tile is too harsh for a seedling to survive (that case also shows an
-    // on-screen message and does NOT use up the seed).
+    // on-screen message and does NOT use up the seed). A valid tile is marked and moved beside a Yes/No menu first.
     public class PlantPlacer : MonoBehaviour
     {
         [SerializeField] TickEngine tickEngine;
-        [SerializeField] Tilemap tilemap; // only used to convert a click into a grid cell
+        [SerializeField] Tilemap tilemap; // converts a click into a grid cell and holds the marker
+        [SerializeField] MapZoom mapZoom;
+        [SerializeField] PlantPlacerConfirmation confirmation;
+        [SerializeField] PlantPlacerNotification notification;
+        [SerializeField] Color markerColor = new Color(1f, 0f, 0f, 0.6f);
 
         PlantModel model;
         readonly List<RaycastResult> uiHits = new List<RaycastResult>();
-        string message;
-        float messageUntil;
+        SpriteRenderer marker;
 
         public bool HasPlanted => LastPlantedTile.HasValue;
         internal int? LastPlantedTile { get; private set; }
 
+        void Awake() => CreateMarker();
+
         void Update()
         {
-            if (!Input.GetMouseButtonDown(0)) return; // return if no mouse input
+            if (!Input.GetMouseButtonDown(0) || confirmation.IsOpen) return;
 
             WorldGrid grid = tickEngine.Grid;
             if (grid == null) return; // grid not created yet
@@ -53,18 +58,56 @@ namespace WorldSim
             {
                 float temperature = grid.GetField("temperature")[index];
                 Debug.Log($"[PlantPlacer] Click ignored: ({cell.x}, {cell.y}) is too harsh, suitability {suitability:0.00}, {temperature:0.0} C.");
-                Show(temperature < 10f
+                notification.Show(temperature < 10f
                     ? "Too cold to grow here. Try a tile nearer the middle of the map."
                     : "Nothing can grow on this tile right now. Try another one.");
                 return;
             }
 
-            // SeedTile takes the seedling's carbon from the air so the planet's carbon total stays constant.
-            if (model.SeedTile(grid, index))
+            AskToPlant(grid, index, cell);
+        }
+
+        // Centers the tile in the left half of the screen beside the menu, then puts the map back.
+        void AskToPlant(WorldGrid grid, int index, Vector3Int cell)
+        {
+            Vector3 tileWorld = tilemap.GetCellCenterWorld(cell);
+            Vector2 startScreen = Camera.main.WorldToScreenPoint(tileWorld);
+            Vector2 leftHalfCenter = new Vector2(Screen.width * 0.25f, Screen.height * 0.5f);
+
+            mapZoom.InputLocked = true;
+            mapZoom.MoveMapTo(tileWorld, leftHalfCenter);
+            marker.transform.localPosition = tilemap.GetCellCenterLocal(cell);
+            marker.gameObject.SetActive(true);
+
+            confirmation.Open(confirmed =>
             {
-                LastPlantedTile = index;
-                Debug.Log($"[PlantPlacer] Planted at ({cell.x}, {cell.y}), suitability {suitability:0.00}.");
-            }
+                marker.gameObject.SetActive(false);
+                mapZoom.MoveMapTo(tilemap.GetCellCenterWorld(cell), startScreen);
+                mapZoom.InputLocked = false;
+
+                // SeedTile takes the seedling's carbon from the air so the planet's carbon total stays constant.
+                if (confirmed && model.SeedTile(grid, index))
+                {
+                    LastPlantedTile = index;
+                    Debug.Log($"[PlantPlacer] Planted at ({cell.x}, {cell.y}).");
+                }
+            });
+        }
+
+        // One-cell red square drawn above the tilemap. Hidden until a tile is picked.
+        void CreateMarker()
+        {
+            var markerObject = new GameObject("PlantPlacerMarker");
+            markerObject.transform.SetParent(tilemap.transform, false);
+            markerObject.transform.localScale = tilemap.cellSize;
+
+            marker = markerObject.AddComponent<SpriteRenderer>();
+            marker.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+            marker.color = markerColor;
+            marker.sortingLayerID = tilemap.GetComponent<TilemapRenderer>().sortingLayerID;
+            marker.sortingOrder = 101; // above the TileInspector region outline
+
+            markerObject.SetActive(false);
         }
 
         internal bool TryReadPointerTile(out int index)
@@ -106,7 +149,7 @@ namespace WorldSim
         }
 
         // Interactive controls and the field guide surface take priority over the map.
-        bool PointerBlockedByUI(out string blocker)
+        internal bool PointerBlockedByUI(out string blocker)
         {
             blocker = null;
 
@@ -133,27 +176,6 @@ namespace WorldSim
                 }
             }
             return false;
-        }
-
-        void Show(string text)
-        {
-            message = text;
-            messageUntil = Time.unscaledTime + 3f;
-        }
-
-        // Plain on-screen message so no canvas wiring is needed.
-        void OnGUI()
-        {
-            if (string.IsNullOrEmpty(message) || Time.unscaledTime > messageUntil) return;
-
-            var style = new GUIStyle(GUI.skin.box)
-            {
-                fontSize = 24,
-                wordWrap = true,
-                alignment = TextAnchor.MiddleCenter,
-            };
-            float width = Mathf.Min(900f, Screen.width - 40f);
-            GUI.Box(new Rect((Screen.width - width) / 2f, Screen.height * 0.30f, width, 70f), message, style);
         }
     }
 }

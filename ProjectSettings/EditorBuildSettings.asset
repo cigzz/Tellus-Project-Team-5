@@ -11,13 +11,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Start Menu.unity
     guid: 2eb14326848eb4c439a14e03c61b5e9f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Archived Scenes/Engine_UI_Scene.unity
     guid: fdf8736b99ddbdc42b3fd0e73a1adf2f
   - enabled: 1
     path: Assets/Scenes/Dynamic_UI.unity
     guid: 86ce21ee326d0f94aa2ed09fccaf5cc0
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Archived Scenes/Dynamic_UI_V2.unity
     guid: fb43720099c92674189809e435f80359
   m_configObjects:

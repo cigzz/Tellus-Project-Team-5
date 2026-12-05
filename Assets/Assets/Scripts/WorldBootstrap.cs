@@ -86,7 +86,6 @@ namespace WorldSim
             tickEngine.AddSlowSystem(new TerrainAlbedoSystem(Model, albedo));
             tickEngine.AddSlowSystem(new AggregateSystem(Model));
             tickEngine.AddSlowSystem(new WorldClock(clockTextGO, referenceTicksPerSecond));
-            StatDisplayManager.SetModel(Model);
 
             // Check coverage
             endGameSystem = new EndGameSystem(Model, tickEngine, victoryMinCoverage, endGame);

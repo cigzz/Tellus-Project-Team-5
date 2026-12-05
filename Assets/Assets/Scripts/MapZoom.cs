@@ -1,87 +1,88 @@
-using System;
-using System.Numerics;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
-using UnityEngine.EventSystems;
 
+// Goes on the Grid. The tilemaps and height map are children, so they zoom and move with it.
 public class MapZoom : MonoBehaviour
 {
-    public GameObject heightMap;
-    public float scaleSpeed = 0.08f;
+    [Tooltip("Zoom change per scroll step. 0.15 = 15% closer each step, so steps get bigger as you zoom in.")]
+    public float scaleSpeed = 0.15f;
     public float minScaleFactor = 0.00001f;
     public float maxScaleFactor = 50f;
 
-    private float currentScaleFactor = 1f;
+    public bool InputLocked { get; set; } // blocks scroll zoom and drag while true
 
-    private UnityEngine.Vector3 oldHeightScale;
-    private UnityEngine.Vector3 oldTileScale;
-    
+    private float currentScaleFactor = 1f;
+    private Vector3 startScale;
+
     void Start()
     {
-        oldTileScale = transform.localScale;
-        oldHeightScale = heightMap.transform.localScale;
+        startScale = transform.localScale;
     }
 
     void Update()
     {
-        UnityEngine.Vector2 mouseScreen = Mouse.current.position.ReadValue();
-        UnityEngine.Vector3 mousePosition = ScreenToWorld(mouseScreen);
-        
+        if (InputLocked) return;
+
+        Vector2 mouseScreen = Mouse.current.position.ReadValue();
+        Vector3 mousePosition = ScreenToWorld(mouseScreen);
+
         float scrollInput = Mouse.current.scroll.ReadValue().y;
 
         if (scrollInput != 0)
         {
             float oldScaleFactor = currentScaleFactor;
-            float scaleChange = Mathf.Sign(scrollInput) * scaleSpeed;
-            currentScaleFactor = Mathf.Clamp(currentScaleFactor + scaleChange, minScaleFactor, maxScaleFactor);
+            float zoomStep = scrollInput > 0 ? 1f + scaleSpeed : 1f / (1f + scaleSpeed);
+            currentScaleFactor = Mathf.Clamp(currentScaleFactor * zoomStep, minScaleFactor, maxScaleFactor);
 
-            transform.localScale = new UnityEngine.Vector3(
-                oldTileScale.x * currentScaleFactor,
-                oldTileScale.y * currentScaleFactor,
-                oldTileScale.z);
+            transform.localScale = new Vector3(
+                startScale.x * currentScaleFactor,
+                startScale.y * currentScaleFactor,
+                startScale.z);
 
-            heightMap.transform.localScale = new UnityEngine.Vector3(
-                oldHeightScale.x * currentScaleFactor,
-                oldHeightScale.y * currentScaleFactor,
-                oldHeightScale.z);
-            // Move both maps so the zoom centers on the mouse
+            // Move the map so the zoom centers on the mouse
             float zoomRatio = currentScaleFactor / oldScaleFactor;
-            ZoomAroundPoint(transform, mousePosition, zoomRatio);
-            ZoomAroundPoint(heightMap.transform, mousePosition, zoomRatio);
+            ZoomAroundPoint(mousePosition, zoomRatio);
         }
- 
-        // When right mouse is held and it is on the world grid, move both maps with mouse position
-    if (Mouse.current.rightButton.isPressed && MouseOverMap(mousePosition))
+
+        // When right mouse is held and it is on the world grid, move the map with the mouse
+        if (Mouse.current.rightButton.isPressed && MouseOverMap(mousePosition))
         {
             // Where the mouse was last frame (current spot minus how far it moved)
-            UnityEngine.Vector3 lastMousePosition = ScreenToWorld(mouseScreen - Mouse.current.delta.ReadValue());
- 
+            Vector3 lastMousePosition = ScreenToWorld(mouseScreen - Mouse.current.delta.ReadValue());
+
             transform.position += mousePosition - lastMousePosition;
-            heightMap.transform.position += mousePosition - lastMousePosition;
         }
     }
 
-    bool MouseOverMap(UnityEngine.Vector2 mousePosition)
+    // Slides the map, without zooming, so worldPoint ends up under screenPoint
+    public void MoveMapTo(Vector3 worldPoint, Vector2 screenPoint)
     {
-        UnityEngine.Vector2 point = mousePosition;
-        return Physics2D.OverlapPoint(point, LayerMask.GetMask("Map")) != null;
+        Vector3 offset = ScreenToWorld(screenPoint) - worldPoint;
+        offset.z = 0f;
+
+        transform.position += offset;
     }
-    // Turns a spot on the screen into a position in the world
-    UnityEngine.Vector3 ScreenToWorld(UnityEngine.Vector2 screenPoint)
+
+    bool MouseOverMap(Vector2 mousePosition)
     {
-        UnityEngine.Vector3 point = screenPoint;
+        return Physics2D.OverlapPoint(mousePosition, LayerMask.GetMask("Map")) != null;
+    }
+
+    // Turns a spot on the screen into a position in the world
+    Vector3 ScreenToWorld(Vector2 screenPoint)
+    {
+        Vector3 point = screenPoint;
         point.z = Mathf.Abs(Camera.main.transform.position.z - transform.position.z);
         return Camera.main.ScreenToWorldPoint(point);
     }
- 
-    // Pushes an object toward or away from a point by the zoom amount
-    void ZoomAroundPoint(Transform map, UnityEngine.Vector3 point, float zoomRatio)
+
+    // Pushes the map toward or away from a point by the zoom amount
+    void ZoomAroundPoint(Vector3 point, float zoomRatio)
     {
-        UnityEngine.Vector3 offset = map.position - point;
-        map.position = new UnityEngine.Vector3(
+        Vector3 offset = transform.position - point;
+        transform.position = new Vector3(
             point.x + offset.x * zoomRatio,
             point.y + offset.y * zoomRatio,
-            map.position.z);
+            transform.position.z);
     }
 }

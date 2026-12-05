@@ -1,40 +1,52 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class FillRound : MonoBehaviour
 {
-    float distance;
     public Image ImgFill, ImgStartDot, ImgEndDot;
-    public ImgsFillDynamic ImgsFD;
-    private void Awake()
+    [Tooltip("Optional. Dark ring showing the full arc. Follows Start Angle and the fill cap.")]
+    public Image ImgTrack;
+    [Tooltip("Where the fill starts, in degrees clockwise from the top. 216 centers an 80% fill's gap at the bottom.")]
+    public float StartAngle = 0f;
+
+    float radius;
+
+    void Awake()
     {
-        this.distance = Vector3.Distance(this.transform.position, this.ImgStartDot.transform.position);
+        radius = ImgStartDot.transform.localPosition.magnitude;
+
+        AlignToStartAngle(ImgFill);
+        if (ImgTrack != null) AlignToStartAngle(ImgTrack);
+    }
+
+    // Shows the track as long as a full gauge.
+    public void SetTrackLength(float maxFill)
+    {
+        if (ImgTrack != null) ImgTrack.fillAmount = maxFill;
+    }
+
+    // Turns a radial ring so its top fill origin sits at the start angle.
+    void AlignToStartAngle(Image ring)
+    {
+        ring.type = Image.Type.Filled;
+        ring.fillMethod = Image.FillMethod.Radial360;
+        ring.fillOrigin = (int)Image.Origin360.Top;
+        ring.fillClockwise = true;
+        ring.transform.localRotation = Quaternion.Euler(0f, 0f, -StartAngle);
     }
 
     public void SetFill(float _amount)
     {
-        this.ImgFill.fillAmount = _amount;
-        this.RefreshAngle();
+        ImgFill.fillAmount = _amount;
+        PlaceDot(ImgStartDot, StartAngle);
+        PlaceDot(ImgEndDot, StartAngle + _amount * 360f);
     }
 
-    void RefreshAngle()
+    // Puts a dot on the ring at an angle measured clockwise from the top.
+    void PlaceDot(Image dot, float angle)
     {
-        float ratio = this.ImgsFD != null ? this.ImgsFD.Factor : this.ImgFill.fillAmount;
-
-        this.ImgStartDot.transform.localPosition = Vector3.zero;
-        this.ImgStartDot.transform.rotation = Quaternion.identity;
-        this.ImgStartDot.transform.Translate(0, this.distance, 0);
-
-        this.ImgEndDot.transform.localPosition = Vector3.zero;
-        this.ImgEndDot.transform.rotation = Quaternion.identity;
-        this.ImgEndDot.transform.Rotate(0, 0, -this.GetAngle(ratio), Space.Self);
-        this.ImgEndDot.transform.Translate(0, this.distance, 0, Space.Self);
-    }
-
-    float GetAngle(float _amount)
-    {
-        return _amount * 360F;
+        float radians = angle * Mathf.Deg2Rad;
+        dot.transform.localPosition = new Vector3(Mathf.Sin(radians) * radius, Mathf.Cos(radians) * radius, 0f);
+        dot.transform.localRotation = Quaternion.Euler(0f, 0f, -angle);
     }
 }

@@ -61,6 +61,7 @@ You get a second chance but your plant does not.
 
         // 0 to 1: how far the victory hold timer has run
         public float VictoryProgress => Mathf.Clamp01((float)heldTicks / p.victoryHoldSlowTicks);
+        internal float VictoryCoverage => victoryCoverage;
         internal float VictoryMinTemperature => p.victoryMinTemp;
         internal float VictoryMaxTemperature => p.victoryMaxTemp;
         internal int VictoryHoldUpdates => p.victoryHoldSlowTicks;

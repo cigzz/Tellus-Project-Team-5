@@ -39,4 +39,30 @@ public static class WebOptimizer
             + $"  wasm2023 = {PlayerSettings.WebGL.wasm2023}\n"
             + $"  codeOptimization = {UnityEditor.WebGL.UserBuildSettings.codeOptimization}");
     }
+
+    // Builds the enabled scenes to Builds/WebItch and writes a one-line summary to Builds/itch_result.txt.
+    // Deferred with delayCall so the menu click returns before the long build starts.
+    [MenuItem("Tools/Build Web Release (itch.io)")]
+    public static void BuildForItch()
+    {
+        EditorApplication.delayCall += RunItchBuild;
+    }
+
+    static void RunItchBuild()
+    {
+        Optimize();
+
+        var options = new BuildPlayerOptions
+        {
+            scenes = EditorBuildSettingsScene.GetActiveSceneList(EditorBuildSettings.scenes),
+            locationPathName = "Builds/WebItch",
+            target = BuildTarget.WebGL,
+            options = BuildOptions.None
+        };
+
+        var summary = BuildPipeline.BuildPlayer(options).summary;
+        string resultLine = $"{summary.result} {summary.totalSize} {summary.totalTime} errors={summary.totalErrors}";
+        System.IO.File.WriteAllText("Builds/itch_result.txt", resultLine);
+        Debug.Log("Web itch.io build finished: " + resultLine);
+    }
 }

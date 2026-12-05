@@ -1,0 +1,98 @@
+================================================================================
+Heroicons (Solid Play Pause icon)
+Source: https://heroicons.com/
+License: MIT License
+================================================================================
+
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+SVG Repo Icons (Water Drop)
+Source: https://www.svgrepo.com/
+License: SVG Repo License
+================================================================================
+
+Vectors and icons by SVG Repo (https://www.svgrepo.com)
+
+================================================================================
+Creative Commons Attribution 4.0 International (CC BY 4.0) Assets
+License URL: https://creativecommons.org/licenses/by/4.0/
+================================================================================
+
+1. "Weather thermometer temperature" (from Weather Icons light)
+   Author: Light Design
+   Source: https://icon-icons.com/icon/weather-thermometer-temperature/67746
+   License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+   Modifications: Recolored / resized for UI integration.
+
+2. "Win reward cup success" (from Video Game Elements)
+   Author: Yaicon
+   Source: https://icon-icons.com/icon/win-reward-cup-success-achievement-prize-winner-award-trophy/210768
+   License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+3. "Free Fallen Leaf Animation"
+   Author: Google Inc.
+   Source: https://iconscout.com/free-lottie-animation/free-fallen-leaf-animation_12152573
+   License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+   Modifications: Recolored / resized for UI integration.
+
+
+================================================================================
+Pexels Photo ("Stars on Night Sky")
+Author: Ademir Mattos
+Source: https://www.pexels.com/photo/stars-on-night-sky-17954395/
+License: Pexels License (https://www.pexels.com/license/)
+================================================================================
+
+Photo by Ademir Mattos from Pexels (https://www.pexels.com/photo/stars-on-night-sky-17954395/).
+
+================================================================================
+Mars MGS MOLA - MEX HRSC Blended DEM Global 200m
+Authors: USGS Astrogeology Science Center (Originators: DLR, NASA, Goddard Space Flight Center)
+Source: https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_global_200m
+License: Public Domain (USGS / NASA PDS Planetary Data)
+================================================================================
+
+Recommended Citation:
+Fergason, R. L, Hare, T. M., & Laura, J. (2018). HRSC and MOLA Blended Digital
+Elevation Model at 200m v2. Astrogeology PDS Annex, U.S. Geological Survey.
+https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_global_200m
+
+================================================================================
+Public Domain / CC0 Assets
+================================================================================
+
+- Sun icon
+  Source: openclipart.org/220481
+  License: Public Domain / CC0
+
+- Warning triangle UK road sign
+  Source: openclipart.org/348407
+  License: Public Domain / CC0
+
+- Silhouette drawing of Halloween small dead tree
+  Source: https://publicdomainvectors.org/en/free-clipart/Silhouette-drawing-of-Halloween-small-dead-tree/14384.html
+  License: Public Domain / CC0
+
+
+
