@@ -1,0 +1,1519 @@
+fileFormatVersion: 2
+guid: efc60363ede5ae54f98e1425106d5035
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9038996468028649004
+    second: new transpir ss_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: new transpir ss_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1542d5a980f8280800000000000000
+      internalID: -9038996468028649004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_1
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c59092bb1a94da4eba6583e857d9b42
+      internalID: -514289390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_2
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4321c1967ead5d8498e47e0f841f6142
+      internalID: 1278930654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_3
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6e3a3f026637794aa8c785ecea6525e
+      internalID: -1352047273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_4
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fce5bd03a868bbf46a072f9c8139d344
+      internalID: -824658129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_5
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dc1e76880df7044aab0aa47b46004f0
+      internalID: 1031194348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_6
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf815492e2486044bbd01079e40a9ea4
+      internalID: 267371523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc86e1d33ce26a4492a716a9fff03f7
+      internalID: -1724711610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_8
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e5d1627be5d63b42bdd69322563b5c4
+      internalID: 425016779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_9
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a095fc64f2425d4a83e87634d16c7bf
+      internalID: -636143700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_10
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5231b855f3343d4e92ec1e8a18642f0
+      internalID: -1734923328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_11
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 063f67c950e889f4ba7071b25f7806ad
+      internalID: -1678017801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_12
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f952d1b4bc3db0e4a82c06826588ca69
+      internalID: 2124469532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_13
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ae28cdcec28f6043ba8768825f09f5f
+      internalID: 439597046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9de98b021cd866f44abb2566919b52f1
+      internalID: -135700343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_15
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 712549cbbb1614e49bf17a7c5b1bd261
+      internalID: 536100960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_16
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29f5aec22f2c2de4a85e268bf2b08a5b
+      internalID: -1154297947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_17
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b9cff731fd4774a8d2846a53ca2ff6
+      internalID: -240761135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_18
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0b70d070c1cd7c46a0f3ae0edd9859d
+      internalID: -774894637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_19
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e512a3f46092444c80438add5839cc2
+      internalID: 1106683730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_20
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b18d060eee75204a8a61267ec637315
+      internalID: -538804661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1b9bdfe3b1428a46b96bd3318603e46
+      internalID: 2111793765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_22
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44a33a94a0916af4e896095cc080d1e9
+      internalID: 1019364292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_23
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b135d0cb47d5e6b47827bc304d3d4b33
+      internalID: 961267548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_24
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9733db911c224fb4088fb1afa7ce530d
+      internalID: -2126835458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_25
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 521f7bf7ac18ce4458ea12a13867663c
+      internalID: -1862758623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_26
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 982517770a405e24bae0c7b4f38e6bb3
+      internalID: 2128553357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_27
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c39440bf9ae5a847b9e5b444be451bc
+      internalID: 702619340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52d0647eb49916047a54db3d0f2768d3
+      internalID: 1581858225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_29
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcff2d3a1148a4441bfe0b4690433f4d
+      internalID: 576862876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_30
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b47253218d6b5342953270d37aef34b
+      internalID: -68700656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_31
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe0b9c0372dfc6143b6960ed0a313e82
+      internalID: 389327995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_32
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcd02cb01be20434a94b262bc541a952
+      internalID: 30475814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_33
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d35e7895b2304324e9a2cb909d00fe12
+      internalID: -91642019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_34
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4986b97b1ed1bb4fbe8443fa323d8f8
+      internalID: -194224635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b45194970538b94e91289cfa3194dc5
+      internalID: -935779835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_36
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c9e85d72f568ae499716d9a01a4fee5
+      internalID: 1953341644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_37
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b6787f0277b11d419b89dacf02cdb7b
+      internalID: 212093053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_38
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c591ada1e73ac04784e2d370d2d573f
+      internalID: -1188791579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_39
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81c2d0323c2349c41bbc88202e80d88f
+      internalID: -705695788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_40
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c951308052423e646972c9662d80d2d6
+      internalID: -2134910827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_41
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 570546d0981a31f40aeec4c5f5117915
+      internalID: 2098698631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28c8007a6fe91da45915cbadbf4c4452
+      internalID: 636580014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_43
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7586b989ae4d4b94da4b799516b076ea
+      internalID: 90335169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_44
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c3c681cd666a14ead7aae7e85cab04
+      internalID: 1986543277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_45
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6fc1a23ffece72419487b43eafecbaf
+      internalID: 341290086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_46
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f9bc67f86d9f1d49a34f1fd9098b29d
+      internalID: -809602878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_47
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74d33c9ca933a3f418c7920f72808f91
+      internalID: -28991173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_48
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fbec7438d3a0d84cb1805f8ad4935b4
+      internalID: 2035595286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a87059df88362f4dacabe1a94f58d0e
+      internalID: -1722836215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_50
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 938dd47d2fe75a7439cbd221f0eae5c3
+      internalID: -1671608489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_51
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bdb277aa2b5e3b48b589dc71aff8a52
+      internalID: 1048404525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_52
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8c69eb511324f2469b98541d63a8728
+      internalID: 1832992350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_53
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3dec8e19ce34cc408b8ab7730a470fe
+      internalID: -1932037746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_54
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e6ed1377cdc8a5429b87d382362a18b
+      internalID: -93528529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_55
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b43a33b4d3d2664e910f7885d2b7851
+      internalID: 411783536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68ef0c2bfd4906e4f934248a85d53c8a
+      internalID: 57752962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_57
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3a397979ef0c4d4993a7ea5a3e4715f
+      internalID: -1957803857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_58
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e34b048caeac04f8826c50c3a1e34c
+      internalID: 1135028949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new transpir ss_59
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5991df6e406439c4bad23a5ef6922766
+      internalID: 1885607325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8e05e1e1eb281aa419b1ed6c79966e01
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: True
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":855.0,"y":110.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      new transpir ss_0: -9038996468028649004
+      new transpir ss_1: -514289390
+      new transpir ss_10: -1734923328
+      new transpir ss_11: -1678017801
+      new transpir ss_12: 2124469532
+      new transpir ss_13: 439597046
+      new transpir ss_14: -135700343
+      new transpir ss_15: 536100960
+      new transpir ss_16: -1154297947
+      new transpir ss_17: -240761135
+      new transpir ss_18: -774894637
+      new transpir ss_19: 1106683730
+      new transpir ss_2: 1278930654
+      new transpir ss_20: -538804661
+      new transpir ss_21: 2111793765
+      new transpir ss_22: 1019364292
+      new transpir ss_23: 961267548
+      new transpir ss_24: -2126835458
+      new transpir ss_25: -1862758623
+      new transpir ss_26: 2128553357
+      new transpir ss_27: 702619340
+      new transpir ss_28: 1581858225
+      new transpir ss_29: 576862876
+      new transpir ss_3: -1352047273
+      new transpir ss_30: -68700656
+      new transpir ss_31: 389327995
+      new transpir ss_32: 30475814
+      new transpir ss_33: -91642019
+      new transpir ss_34: -194224635
+      new transpir ss_35: -935779835
+      new transpir ss_36: 1953341644
+      new transpir ss_37: 212093053
+      new transpir ss_38: -1188791579
+      new transpir ss_39: -705695788
+      new transpir ss_4: -824658129
+      new transpir ss_40: -2134910827
+      new transpir ss_41: 2098698631
+      new transpir ss_42: 636580014
+      new transpir ss_43: 90335169
+      new transpir ss_44: 1986543277
+      new transpir ss_45: 341290086
+      new transpir ss_46: -809602878
+      new transpir ss_47: -28991173
+      new transpir ss_48: 2035595286
+      new transpir ss_49: -1722836215
+      new transpir ss_5: 1031194348
+      new transpir ss_50: -1671608489
+      new transpir ss_51: 1048404525
+      new transpir ss_52: 1832992350
+      new transpir ss_53: -1932037746
+      new transpir ss_54: -93528529
+      new transpir ss_55: 411783536
+      new transpir ss_56: 57752962
+      new transpir ss_57: -1957803857
+      new transpir ss_58: 1135028949
+      new transpir ss_59: 1885607325
+      new transpir ss_6: 267371523
+      new transpir ss_7: -1724711610
+      new transpir ss_8: 425016779
+      new transpir ss_9: -636143700
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

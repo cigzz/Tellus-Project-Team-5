@@ -1,0 +1,1519 @@
+fileFormatVersion: 2
+guid: a16708fb85518e44f810292a46b7336f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7755650201602518538
+    second: new canopy ss_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: new canopy ss_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e64b464ca91ab60800000000000000
+      internalID: 7755650201602518538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_1
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88c02e55bb86bd64c8dba63cdc490c31
+      internalID: 1243293362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_2
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73831d01a2965414f9f11b644d22827e
+      internalID: -1943524706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_3
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5037e91ab6549a4187aa83a94d0ba76
+      internalID: 1754429756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_4
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8b9456f0923fa549b13ea48ea0ff0bf
+      internalID: -510197736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_5
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb0ab25a18d65446869460cc8fffa2b
+      internalID: -235752015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_6
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 880
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb045cebc74c75a47ab3fc7b33df3f0a
+      internalID: 932711603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf353f32002daa46b85e18438041b83
+      internalID: -69602477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_8
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1eae71c1a400e49a805b62790c583d
+      internalID: -1453237768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_9
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2083ab731484541b3aa918b24377b4
+      internalID: -1906283698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_10
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 519e4e80042ccff40bdf7518c9626e8a
+      internalID: -885559083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_11
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 057a6916d6a847c4c9702ef0dfc7b7eb
+      internalID: 2138970364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_12
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3510cf25614a76549a43df0024d186e4
+      internalID: -1154554506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_13
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 770
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c4ef20a3148a64458993536d1ed289f
+      internalID: 193731665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe78937270be956429ea32744ac05bea
+      internalID: -2147188310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_15
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6137ca667821c60479a5009d4d4f0d50
+      internalID: 1648486270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_16
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5203733a42e7b045aeb4a43c57c3f8d
+      internalID: -57226823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_17
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f2a3340dda67d947b84cf6f578be804
+      internalID: 1423869593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_18
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f52282b4c0c9f14590360363e640ac0
+      internalID: 1301477371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_19
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77e3295dfd5b3f3438b0d7bdb0f213fc
+      internalID: -1366472304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_20
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 660
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a98de65f94b7a44bbd3e2249b88d27
+      internalID: 1503571221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a798b61ccb611e499288ed38b71e206
+      internalID: -1057498731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_22
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 175110ba399f9af46a8d2a2f3ea24690
+      internalID: 769516883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_23
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0a95ad37126f00449ad2f2f94e25d53
+      internalID: -890854333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_24
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e57804f67b0c5742ae974abaa45f8cb
+      internalID: -1131668167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_25
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 703d73641a7c74245ae6e68de464dccc
+      internalID: 606752101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_26
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54d141fa8c1c5ce41ba895a2ec3164d9
+      internalID: 732455930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_27
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 550
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d17c211816d20294d828fd3c74ae4f7b
+      internalID: -1618722954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 203ece461e32da34594e07871333ce7a
+      internalID: -517153133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_29
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c1b659480791f54b994cd5a0b58fffd
+      internalID: 579839142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_30
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0476a68e9f8c0045ba48b819c07ce35
+      internalID: -776955572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_31
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1017a00f15c65714e8724744e290095f
+      internalID: 614038036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_32
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7043d14785fbf9b45aa729e4cd103fa7
+      internalID: -409079226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_33
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52bc3c18375d23d42a094b54b4ebd0d1
+      internalID: -1990304285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_34
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 440
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a8e1c40f6a8c83468473fd97724ca35
+      internalID: 246607286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 315d6dd4c4c3dc64cbea5ce2886aa548
+      internalID: 834567151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_36
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d96146d6d72d00e49837777ed161e3de
+      internalID: 98286852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_37
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b65e7fc2b82f0c74d80f2a3045c495d3
+      internalID: -119817199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_38
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cda995283c99d0a4e9b9fac01bf68a48
+      internalID: 256305704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_39
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2637209dc94b7884087af77e9dd6b863
+      internalID: 11818255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_40
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 280859e9f26bf1e409ff9c2de98fad2e
+      internalID: -1240404045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_41
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 330
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72d5f574934494544be7f42bd31c2bd2
+      internalID: -1066816725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cababda28a900b49b456a74d2c03fba
+      internalID: 1903482678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_43
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b76f1a1c4456a142a8c548b2044b114
+      internalID: -560001753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_44
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8879c3036f8e3341b84c4a4743f8d79
+      internalID: 1907987229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_45
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ab2e778f3a804429fd29c4a24d6a01
+      internalID: 1019951566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_46
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b09a1c8bef565a349a623e59bf1a61d1
+      internalID: -1293422337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_47
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c427b05803034f4991260e0b850fcc2
+      internalID: -1414625525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_48
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 220
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c766a5febea2312449ceead60ef26665
+      internalID: 1338757571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d209ac4dbeb963445aa970ed9ad2a032
+      internalID: -1488794182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_50
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b11d9ceed97fcc4da803ea9d7f0ac6f
+      internalID: 1220598981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_51
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d73d77dec0906a84f9dcf277bf3f8dfc
+      internalID: 986083981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_52
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a34435956d4e514b960b108da3cacea
+      internalID: -60840192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_53
+      rect:
+        serializedVersion: 2
+        x: 3420
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a85eb30c9cb21140943976b26ffbbff
+      internalID: 1385744963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_54
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 017cd80c83b081f4894feabe7d858abf
+      internalID: -1093037113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_55
+      rect:
+        serializedVersion: 2
+        x: 5130
+        y: 110
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 967e557d6fc68684588e10f40d3ab773
+      internalID: 1440344074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69f39ece9b9bad943bd0550a752bc74c
+      internalID: 1739769727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_57
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c9bbcfa823a9684c89f068ef2b2bf9a
+      internalID: -814568141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_58
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67c09c1f1275c3249a0b43af4ad05c26
+      internalID: -2016914794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: new canopy ss_59
+      rect:
+        serializedVersion: 2
+        x: 2565
+        y: 0
+        width: 855
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b129dd7fc9791c440a47d13af8cf1d39
+      internalID: 1919282580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8ff3870d86026b745bc35aa2d2e7e1f3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: True
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":855.0,"y":110.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      new canopy ss_0: 7755650201602518538
+      new canopy ss_1: 1243293362
+      new canopy ss_10: -885559083
+      new canopy ss_11: 2138970364
+      new canopy ss_12: -1154554506
+      new canopy ss_13: 193731665
+      new canopy ss_14: -2147188310
+      new canopy ss_15: 1648486270
+      new canopy ss_16: -57226823
+      new canopy ss_17: 1423869593
+      new canopy ss_18: 1301477371
+      new canopy ss_19: -1366472304
+      new canopy ss_2: -1943524706
+      new canopy ss_20: 1503571221
+      new canopy ss_21: -1057498731
+      new canopy ss_22: 769516883
+      new canopy ss_23: -890854333
+      new canopy ss_24: -1131668167
+      new canopy ss_25: 606752101
+      new canopy ss_26: 732455930
+      new canopy ss_27: -1618722954
+      new canopy ss_28: -517153133
+      new canopy ss_29: 579839142
+      new canopy ss_3: 1754429756
+      new canopy ss_30: -776955572
+      new canopy ss_31: 614038036
+      new canopy ss_32: -409079226
+      new canopy ss_33: -1990304285
+      new canopy ss_34: 246607286
+      new canopy ss_35: 834567151
+      new canopy ss_36: 98286852
+      new canopy ss_37: -119817199
+      new canopy ss_38: 256305704
+      new canopy ss_39: 11818255
+      new canopy ss_4: -510197736
+      new canopy ss_40: -1240404045
+      new canopy ss_41: -1066816725
+      new canopy ss_42: 1903482678
+      new canopy ss_43: -560001753
+      new canopy ss_44: 1907987229
+      new canopy ss_45: 1019951566
+      new canopy ss_46: -1293422337
+      new canopy ss_47: -1414625525
+      new canopy ss_48: 1338757571
+      new canopy ss_49: -1488794182
+      new canopy ss_5: -235752015
+      new canopy ss_50: 1220598981
+      new canopy ss_51: 986083981
+      new canopy ss_52: -60840192
+      new canopy ss_53: 1385744963
+      new canopy ss_54: -1093037113
+      new canopy ss_55: 1440344074
+      new canopy ss_56: 1739769727
+      new canopy ss_57: -814568141
+      new canopy ss_58: -2016914794
+      new canopy ss_59: 1919282580
+      new canopy ss_6: 932711603
+      new canopy ss_7: -69602477
+      new canopy ss_8: -1453237768
+      new canopy ss_9: -1906283698
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
