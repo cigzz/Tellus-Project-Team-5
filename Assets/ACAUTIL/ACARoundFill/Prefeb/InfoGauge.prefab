@@ -320,7 +320,7 @@ MonoBehaviour:
   source: 0
   stat: 3
   regionField: water
-  tileInspector: {fileID: 0}
+  regionInfo: {fileID: 0}
   gaugeFill: {fileID: 1899898029282573489}
   minValue: 0
   maxValue: 1

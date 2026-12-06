@@ -4,20 +4,20 @@ using UnityEngine;
 using UnityEngine.UI;
 using WorldSim;
 
-// Edit-mode checks for the Evolution menu prefab and its upgrade delay.
+// Edit-mode checks for the Traits menu prefab and its upgrade delay.
 // Run them from Window > General > Test Runner > EditMode > Run All. They don't need Play mode or a scene.
-public class EvolutionMenuPrefabTests
+public class TraitsMenuPrefabTests
 {
-    const string PrefabPath = "Assets/Assets/Images/UI ASSETS/Prefabs/EvolutionMenuRoot.prefab";
+    const string PrefabPath = "Assets/Assets/Images/UI ASSETS/Prefabs/TraitsMenuRoot.prefab";
 
     GameObject canvas;
-    EvolutionMenu menu;
+    TraitsMenu menu;
 
     [SetUp]
     public void SetUp()
     {
-        var prefab = AssetDatabase.LoadAssetAtPath<EvolutionMenu>(PrefabPath);
-        Assert.IsNotNull(prefab, $"No prefab with an EvolutionMenu component on its root at {PrefabPath}");
+        var prefab = AssetDatabase.LoadAssetAtPath<TraitsMenu>(PrefabPath);
+        Assert.IsNotNull(prefab, $"No prefab with a TraitsMenu component on its root at {PrefabPath}");
         canvas = new GameObject("TestCanvas", typeof(RectTransform), typeof(Canvas));
         menu = Object.Instantiate(prefab, canvas.transform, false);
     }
@@ -64,13 +64,13 @@ public class EvolutionMenuPrefabTests
         int start = TierTable.DefaultTier;
 
         canopyUp.onClick.Invoke();
-        Assert.AreEqual(start + 1, model.Evolution.Tiers[PlantAttribute.Canopy], "the first upgrade goes through");
+        Assert.AreEqual(start + 1, model.TraitUpgrades.Tiers[PlantAttribute.Canopy], "the first upgrade goes through");
         Assert.IsFalse(canopyUp.interactable, "+ is locked on the trait just changed");
         Assert.IsFalse(canopyDown.interactable, "- is locked on the trait just changed");
         Assert.IsTrue(spreadUp.interactable, "other traits stay free");
 
         canopyUp.onClick.Invoke();
-        Assert.AreEqual(start + 1, model.Evolution.Tiers[PlantAttribute.Canopy], "a click while locked is ignored");
+        Assert.AreEqual(start + 1, model.TraitUpgrades.Tiers[PlantAttribute.Canopy], "a click while locked is ignored");
 
         SetTick(engine, delay - 1);
         menu.Open(); // redraws the buttons
@@ -80,18 +80,18 @@ public class EvolutionMenuPrefabTests
         menu.Open();
         Assert.IsTrue(canopyUp.interactable, "free again once the delay has passed");
         canopyUp.onClick.Invoke();
-        Assert.AreEqual(start + 2, model.Evolution.Tiers[PlantAttribute.Canopy]);
+        Assert.AreEqual(start + 2, model.TraitUpgrades.Tiers[PlantAttribute.Canopy]);
     }
 
     // Initializes the menu with a fresh model holding the maximum DNA segments, a stopped tick engine at tick 0
-    // and an "Evolution" open button.
+    // and a "TraitsButton" open button.
     Button InitializeMenu(out PlantModel model, out TickEngine engine)
     {
         model = new PlantModel(new EnvParams(), new GrowthParams());
-        model.Evolution.AddIncome(100000f);
+        model.TraitUpgrades.AddIncome(100000f);
         engine = canvas.AddComponent<TickEngine>();
 
-        var open = new GameObject("Evolution", typeof(RectTransform), typeof(Image), typeof(Button));
+        var open = new GameObject("TraitsButton", typeof(RectTransform), typeof(Image), typeof(Button));
         open.transform.SetParent(canvas.transform, false);
         var openButton = open.GetComponent<Button>();
 

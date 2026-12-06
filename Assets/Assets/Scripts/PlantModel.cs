@@ -109,9 +109,9 @@ namespace WorldSim
         [Tooltip("Empty tiles below this suitability build no seed pressure.")]
         public float MinSeedSuit = 0.15f;
 
-        [Header("Evolution strength")]
+        [Header("Trait strength")]
         [InspectorLabel("Trait Strength")]
-        [Tooltip("How hard the evolution tiers hit. 1 = the TierTable values exactly. Higher pushes every tier further " +
+        [Tooltip("How hard the trait tiers hit. 1 = the TierTable values exactly. Higher pushes every tier further " +
                  "from the starting tier (3), so upgrades and downgrades matter more. Very high values make tiers 0 and 7 extreme.")]
         public float TraitStrength = 1.5f;
 
@@ -163,7 +163,7 @@ namespace WorldSim
 
     public enum PlantAttribute { Canopy = 0, Transpiration = 1, Pigmentation = 2, Spread = 3 }
 
-    // The numbers the simulation actually uses, looked up from the player's tiers (EvolutionModel.BuildTraits).
+    // The numbers the simulation actually uses, looked up from the player's tiers (TraitsModel.BuildTraits).
     public struct PlantTraits
     {
         // Ground cover per unit of leaf area (see GroundCover). 2.5 lets a starting canopy cover ~90% of its tile at
@@ -199,7 +199,7 @@ namespace WorldSim
     // trait's total range (tier 0 to tier 7) is about 30% wider than the doc's. Tier 3 keeps the doc's starting values
     // except for two retunes: Pigmentation starts at 0.2 instead of 0.4, and Spread is shifted up so its slowest tier
     // is the old starting speed.
-    // These are the values before GrowthParams.TraitStrength stretches them (see EvolutionModel.BuildTraits).
+    // These are the values before GrowthParams.TraitStrength stretches them (see TraitsModel.BuildTraits).
     public static class TierTable
     {
         public const int MaxTier = 7;
@@ -223,7 +223,7 @@ namespace WorldSim
     //   DNA income per slow tick = sum(canopy * biomass) * DnaFromPigment[pigmentation tier] / tile count (GrowthSystem)
     //   the next segment costs 10 * 1.15^(segments banked); up to 10 can be banked
     //   moving onto tier t costs SegmentsToMoveOnto[t] segments, one tier up or down at a time
-    public class EvolutionModel
+    public class TraitsModel
     {
         public const float FirstSegmentCost = 10f;
         public const float PriceGrowth = 1.15f;
@@ -235,7 +235,7 @@ namespace WorldSim
         // The current tiers, read-only. Index by trait (Tiers[PlantAttribute.Canopy]) or by number in loops (Tiers[k]).
         public TierList Tiers { get; }
 
-        public EvolutionModel() => Tiers = new TierList(tiers);
+        public TraitsModel() => Tiers = new TierList(tiers);
 
         public float Dna { get; private set; }    // DNA toward the next segment
         public int Segments { get; private set; } // segments banked, 0 to MaxSegments
@@ -328,13 +328,13 @@ namespace WorldSim
         }
     }
 
-    // Owns the parameters, the player's evolution state and the latest stats.
+    // Owns the parameters, the player's trait state and the latest stats.
     // WorldBootstrap creates one and hands it to every system.
     public class PlantModel
     {
         public readonly EnvParams Env;
         public readonly GrowthParams Growth;
-        public readonly EvolutionModel Evolution = new EvolutionModel();
+        public readonly TraitsModel TraitUpgrades = new TraitsModel();
         public PlantStats Stats;
 
         // Planet-mean atmospheric CO2 (ppm). Set by CarbonSystem every slow tick; drives the greenhouse term.
@@ -358,7 +358,7 @@ namespace WorldSim
             {
                 if (traitsDirty || traitsBuiltWithStrength != Growth.TraitStrength)
                 {
-                    traits = Evolution.BuildTraits(Growth.TraitStrength);
+                    traits = TraitUpgrades.BuildTraits(Growth.TraitStrength);
                     traitsBuiltWithStrength = Growth.TraitStrength;
                     traitsDirty = false;
                 }
@@ -370,7 +370,7 @@ namespace WorldSim
         {
             Env = env;
             Growth = growth;
-            Evolution.Changed += () => traitsDirty = true;
+            TraitUpgrades.Changed += () => traitsDirty = true;
         }
 
         // The tilemap renderer shows "plantGrowth" as 0-8 (0 = empty, 1-8 = Plant1..Plant8 sprites).

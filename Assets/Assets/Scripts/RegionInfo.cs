@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 namespace WorldSim
 {
-    public enum TileInspectorMode { Standard, Debug } // defines inspection modes, debug shows all field data and standard has a defined list for the player
-    public class TileInspector : MonoBehaviour
+    public enum RegionInfoMode { Standard, Debug } // defines inspection modes, debug shows all field data and standard has a defined list for the player
+    public class RegionInfo : MonoBehaviour
     {
         public KeyCode DebugToggleKey = KeyCode.P; // key that switches between Standard and Debug mode
         public KeyCode ShowTextKey = KeyCode.I;    // key that shows or hides the debug tooltip text (hidden at start)
@@ -16,7 +16,7 @@ namespace WorldSim
         public float RefreshInterval = 0.25f; // how often shown data is re-read while hovering
 
         [Header("Mode")] // inspector heading
-        public TileInspectorMode Mode = TileInspectorMode.Standard; // current inspection mode
+        public RegionInfoMode Mode = RegionInfoMode.Standard; // current inspection mode
         [SerializeField] string[] standardFields = { "water", "plantGrowth", "temperature" }; // fields shown in Standard mode
 
         [Header("Region")] // inspector heading
@@ -62,7 +62,7 @@ namespace WorldSim
             // toggle between Standard and Debug mode when the shortcut key is pressed
             if (Input.GetKeyDown(DebugToggleKey))
             {
-                Mode = Mode == TileInspectorMode.Standard ? TileInspectorMode.Debug : TileInspectorMode.Standard;
+                Mode = Mode == RegionInfoMode.Standard ? RegionInfoMode.Debug : RegionInfoMode.Standard;
                 refreshTimer = RefreshInterval; // makes an open tooltip update right away with the new mode
             }
 
@@ -243,7 +243,7 @@ namespace WorldSim
             var sb = new StringBuilder();
             sb.Append($"({x}, {y}), ");
 
-            IEnumerable<string> fieldsToShow = Mode == TileInspectorMode.Debug ? grid.FieldNames : standardFields; 
+            IEnumerable<string> fieldsToShow = Mode == RegionInfoMode.Debug ? grid.FieldNames : standardFields; 
 
             foreach (string fieldName in fieldsToShow)
             {

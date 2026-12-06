@@ -6655,7 +6655,7 @@ GameObject:
   - component: {fileID: 3610667719276611290}
   - component: {fileID: 6612265772679920363}
   m_Layer: 0
-  m_Name: EvolutionMenuRoot
+  m_Name: TraitsMenuRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6734,7 +6734,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c707a2e73d336a4e8ac8008ae8aadc0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EvolutionMenu
+  m_EditorClassIdentifier: Assembly-CSharp::TraitsMenu
   upgradeCooldownTicks: 24
   popInSeconds: 0.18
   barOffColor: {r: 1, g: 1, b: 1, a: 0.1}

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace WorldSim
 {
-    // The guide starts with lessons on reading the map, planting, and evolution.
+    // The guide starts with lessons on reading the map, planting, and traits.
     // After the last question it stays available as a live guide for the rest of the run.
     // The world runs the simulation. This script reads its state and tells the player what to try.
     public sealed class GameplayTutorial : MonoBehaviour
@@ -33,7 +33,7 @@ namespace WorldSim
         PlantModel model;
         TickEngine ticks;
         EndGameSystem endGame;
-        EvolutionMenu evolutionMenu;
+        TraitsMenu traitsMenu;
         float coverageGoal;
 
         Lesson lesson;
@@ -80,18 +80,18 @@ namespace WorldSim
             guide.coverageGoal = Mathf.Clamp01(victoryCoverage);
 
             // The menu can start hidden
-            foreach (var menu in FindObjectsByType<EvolutionMenu>(FindObjectsInactive.Include))
+            foreach (var menu in FindObjectsByType<TraitsMenu>(FindObjectsInactive.Include))
             {
                 if (menu.gameObject.scene != overlay.scene) continue;
-                guide.evolutionMenu = menu;
+                guide.traitsMenu = menu;
                 break;
             }
 
             // store the starting tiers so it can make recs based off what tiers you currently have
             for (int i = 0; i < guide.lastTiers.Length; i++)
-                guide.lastTiers[i] = guide.model.Evolution.Tiers[i];
+                guide.lastTiers[i] = guide.model.TraitUpgrades.Tiers[i];
 
-            guide.model.Evolution.Changed += guide.OnTraitChanged;
+            guide.model.TraitUpgrades.Changed += guide.OnTraitChanged;
             FieldViewToggle.FilterToggled += guide.OnFilterToggled;
             guide.BuildPanel();
             guide.ShowLesson(Lesson.Survey);
@@ -101,7 +101,7 @@ namespace WorldSim
         void OnDestroy()
         {
             FieldViewToggle.FilterToggled -= OnFilterToggled;
-            if (model != null) model.Evolution.Changed -= OnTraitChanged;
+            if (model != null) model.TraitUpgrades.Changed -= OnTraitChanged;
         }
 
         // keeps track of which filters are on and if you have enabled a certain one
@@ -126,7 +126,7 @@ namespace WorldSim
         {
             for (int i = 0; i < lastTiers.Length; i++)
             {
-                int tier = model.Evolution.Tiers[i];
+                int tier = model.TraitUpgrades.Tiers[i];
                 int previous = lastTiers[i];
                 if (previous == tier) continue;
 
@@ -163,7 +163,7 @@ namespace WorldSim
             }
 
             bool wasVisible = guideCanvas.enabled;
-            guideCanvas.enabled = evolutionMenu == null || !evolutionMenu.IsOpen;
+            guideCanvas.enabled = traitsMenu == null || !traitsMenu.IsOpen;
             if (collapsed || !guideCanvas.enabled || (wasVisible && Time.unscaledTime < nextRefresh)) return;
             Refresh();
         }
@@ -324,18 +324,18 @@ namespace WorldSim
             SetCopy("Earn and spend DNA",
                 "Your plants earn DNA while time runs. When the meter fills, you get a segment to spend. More leaf area and higher Pigmentation fill it faster.",
                 DnaStatus(),
-                "Check the cost beside + or - in Evolution. Either button spends DNA to move a trait one level.");
+                "Check the cost beside + or - in Traits. Either button spends DNA to move a trait one level.");
             firstOption = "Continue";
         }
 
         // shows how many dna segments are ready to spend and how close the next one is
         string DnaStatus()
         {
-            // reads from the same model as the evolution menu so the numbers match
-            EvolutionModel dna = model.Evolution;
-            string progressText = dna.Segments >= EvolutionModel.MaxSegments
+            // reads from the same model as the traits menu so the numbers match
+            TraitsModel dna = model.TraitUpgrades;
+            string progressText = dna.Segments >= TraitsModel.MaxSegments
                 ? "Bank full" : $"Next segment {dna.SegmentProgress:0.0%}";
-            return $"DNA {dna.Segments}/{EvolutionModel.MaxSegments} banked   •   {progressText}";
+            return $"DNA {dna.Segments}/{TraitsModel.MaxSegments} banked   •   {progressText}";
         }
 
         // after the lessons the player can switch between the live colony and the last experiment
@@ -372,7 +372,7 @@ namespace WorldSim
             }
 
             // only show actions for the menu and experiment when they are available
-            if (evolutionMenu != null) firstOption = "Open Evolution";
+            if (traitsMenu != null) firstOption = "Open Traits";
             if (experimentTitle != null) secondOption = showExperiment ? "Show colony" : "Last experiment";
         }
 
@@ -442,7 +442,7 @@ namespace WorldSim
                 : "Your plants grow faster where they already are, but take longer to spread to new tiles."
         };
 
-        // the first button can pick an answer, advance a lesson, or open evolution
+        // the first button can pick an answer, advance a lesson, or open traits
         void SelectFirst()
         {
             switch (lesson)
@@ -458,7 +458,7 @@ namespace WorldSim
                     if (answered) ShowLesson(Lesson.Monitor);
                     else Answer(false, "Paler leaves reflect more sunlight, so they could make the colony colder. Which change would save water and reduce cooling?");
                     break;
-                case Lesson.Monitor: evolutionMenu.Open(); break;
+                case Lesson.Monitor: traitsMenu.Open(); break;
             }
         }
 

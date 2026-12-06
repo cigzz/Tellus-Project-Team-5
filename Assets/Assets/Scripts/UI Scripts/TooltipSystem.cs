@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,71 +10,118 @@ using WorldSim;
 
 public class TooltipSystem : MonoBehaviour
 {
-    // container holding 3 strings: canvas UI name, bolded header, and underneath explanation text
-    struct Entry
+    // container holding 4 strings: canvas UI name, header, explanation text, and linked Help Page
+    // The body is not shown in the tooltip. It is kept as the source text for the guide page sections
+    public struct Entry
     {
-        public string objectName, title, body;
-        public Entry(string objectName, string title, string body)
+        public string objectName, title, body, helpPage;
+        public Entry(string objectName, string title, string body, string helpPage)
         {
             this.objectName = objectName;
             this.title = title;
             this.body = body;
+            this.helpPage = helpPage;
         }
     }
 
-    // EDIT TOOLTIP TEXT HERE 
-    // First entry is exact canvas name, 2nd is tooltip header, 3rd is description
+    // Page names under Options Menu > Setting Groups > Help Pages. NoPage hides the right-click hint
+    const string GagesPage = "Gages";
+    const string FiltersPage = "Filters";
+    const string TileDisplayPage = "Tile Display";
+    const string TraitsPage = "Traits";
+    const string EventsPage = "Events";
+    const string NoPage = "";
+
+    // EDIT TOOLTIP TEXT HERE
+    // 1st is exact canvas name, 2nd is tooltip and guide section header, 3rd is guide section description, 4th is the Help Page right-click opens
     static readonly Entry[] Entries =
     {
         new Entry("CoverageBar", "Coverage",
-            "The share of the planet your plants cover. The color shows how healthy their world is: red is danger, yellow is safe for now, green is thriving."),
+            "The share of the planet your plants cover. The color shows how healthy their world is: red is danger, yellow is safe for now, green is thriving.",
+            GagesPage),
         new Entry("Coverage%", "Coverage",
-            "The share of the planet your plants cover. The color shows how healthy their world is: red is danger, yellow is safe for now, green is thriving."),
+            "The share of the planet your plants cover. The color shows how healthy their world is: red is danger, yellow is safe for now, green is thriving.",
+            GagesPage),
         new Entry("AvgTemperature", "Average Temperature",
-            "The average temperature across the whole planet. Your plants grow best in a certain range, and too hot or too cold slows them down."),
+            "The average temperature across the whole planet. Your plants grow best in a certain range, and too hot or too cold slows them down.",
+            GagesPage),
         new Entry("AvgHumidity", "Average Humidity",
-            "How much water vapor is in the air. Plants release water into the air, so more plants usually means more humidity."),
-        new Entry("InspectBar", "Tile Inspector",
-            "Hover over a tile to see its conditions. Every spot on the planet is different, so check where your plants are struggling."),
-        new Entry("TileInspectIcon", "Tile Inspector",
-            "Hover over a tile to see its conditions. Every spot on the planet is different, so check where your plants are struggling."),
+            "How much water vapor is in the air. Plants release water into the air, so more plants usually means more humidity.",
+            GagesPage),
+        new Entry("StabilityGoalBar", "Stability Goal",
+            "Fills while your plants cover enough of the planet and stay in a comfortable temperature range. If either slips, the bar starts over. Fill it to win.",
+            GagesPage),
+        new Entry("InspectBar", "Region Info",
+            "Hover over a tile to see its conditions. Every spot on the planet is different, so check where your plants are struggling.",
+            TileDisplayPage),
+        new Entry("RegionInfoIcon", "Region Info",
+            "Hover over a tile to see its conditions. Every spot on the planet is different, so check where your plants are struggling.",
+            TileDisplayPage),
         new Entry("Show/Hide", "Map Filters",
-            "Open or close the map filters."),
+            "Open or close the map filters.",
+            FiltersPage),
         new Entry("TempFilterButton", "Temperature Filter",
-            "See which tiles are hot or cold. Select again to return to plant coverage."),
+            "See which tiles are hot or cold. Select again to return to plant coverage.",
+            FiltersPage),
         new Entry("WaterFilterButton", "Water Filter",
-            "See where the ground is wetter or drier. Select again to return to plant coverage."),
+            "See where the ground is wetter or drier. Select again to return to plant coverage.",
+            FiltersPage),
         new Entry("AlbedoFilterButton", "Albedo Filter",
-            "See how much sunlight each tile reflects. Select again to return to plant coverage."),
+            "See how much sunlight each tile reflects. Select again to return to plant coverage.",
+            FiltersPage),
+        new Entry("SuitabilityFilterButton", "Suitability Filter",
+            "See how well each tile suits your plant. Red is harsh, yellow is livable, green is ideal. Select again to return to plant coverage.",
+            FiltersPage),
+        new Entry("BiomassFilterButton", "Biomass Filter",
+            "See how much plant matter has grown on each tile. Darker tiles hold more. Select again to return to plant coverage.",
+            FiltersPage),
         new Entry("Tick scroll bar", "Tick Speed",
-            "Controls how fast time passes. Slow down to watch what is changing, speed up to see long-term results."),
-        new Entry("Evolution", "Evolution",
-            "Change your plant's traits using DNA. Different conditions need different traits."),
+            "Controls how fast time passes. Slow down to watch what is changing, speed up to see long-term results.",
+            NoPage),
+        new Entry("TraitsButton", "Traits",
+            "Change your plant's traits using DNA. Different conditions need different traits.",
+            TraitsPage),
         new Entry("Options", "Options",
-            "Save your game, adjust settings, or exit."),
+            "Save your game, adjust settings, or exit.",
+            NoPage),
     };
 
     static readonly Entry PauseTooltip = new Entry("", "Play / Pause",
-        "Pause or resume time. While paused, the planet stops changing, so it is a good time to think.");
+        "Pause or resume time. While paused, the planet stops changing, so it is a good time to think.",
+        NoPage);
+
+    // Page used by tooltips that other scripts register, like the plant death alert
+    public const string AlertHelpPage = EventsPage;
 
     public static TooltipSystem Instance { get; private set; }
-    public bool IsVisible => shown;
+    public bool IsVisible => shownOwner != null;
 
-    // EDIT PANEL AND FONT STUFF HERE
-    [SerializeField] float showDelay = 1.5f;   // seconds of hovering before the tooltip appears
-    [SerializeField] float panelWidth = 460f; // tooltip box width
-    [SerializeField] float padding = 16f; // padding between box edge and text
-    [SerializeField] float titleSize = 30f; // header size
-    [SerializeField] float bodySize = 24f; // description size
+    [SerializeField] float showDelay = 1.5f;  // seconds of hovering before the tooltip appears
+    [SerializeField] float hideDelay = 0.5f;  // seconds the pointer can be off the target and tooltip before it closes
+    [SerializeField] float titleSize = 30f;   // header size. Panel size, colors and hint text are set on the prefab
+
+    const string PrefabPath = "Tooltip"; // Assets/Assets/Resources/Tooltip.prefab
 
     Canvas canvas;
     RectTransform canvasRect, panel;
     CanvasGroup group;
     TextMeshProUGUI label;
+    GameObject hint; // "Right-click to view in guide" line on the prefab
+    InputSystemUIInputModule inputModule;
 
-    string pendingTitle, pendingBody;
-    bool hovering, shown;
-    float hoverTime;
+    // Options Menu objects used to open a guide page
+    Transform optionsMenu, helpPages, guidePage;
+    SquashStretchButton helpTabButton;
+    readonly Dictionary<string, SquashStretchButton> tocButtons = new Dictionary<string, SquashStretchButton>();
+
+    readonly Dictionary<string, Entry> entriesByName = new Dictionary<string, Entry>();
+    readonly Dictionary<GameObject, Entry> registered = new Dictionary<GameObject, Entry>();
+
+    GameObject lastHovered;  // object under the pointer last frame
+    GameObject hoverOwner;   // object with a tooltip under the pointer
+    GameObject shownOwner;   // object whose tooltip is open
+    Entry hoverEntry;
+    float hoverTime, awayTime;
 
     // Rebind tooltips when starting or restarting a gameplay scene.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -92,6 +140,13 @@ public class TooltipSystem : MonoBehaviour
             new GameObject("TooltipSystem").AddComponent<TooltipSystem>();
     }
 
+    // Gives any object a tooltip without adding a component to it. Calling again updates the text
+    public static void Register(GameObject target, string title, string body, string helpPage)
+    {
+        if (Instance == null || target == null) return;
+        Instance.registered[target] = new Entry(target.name, title, body, helpPage);
+    }
+
     // Register as a shared instance
     void Awake()
     {
@@ -106,204 +161,268 @@ public class TooltipSystem : MonoBehaviour
     // Checks for canvases in the scene
     void Start()
     {
+        foreach (Entry e in Entries) entriesByName[e.objectName] = e;
+
         canvas = FindUICanvas();
-            if (canvas == null)
-            {
-                // If scene has no UI skip
-                enabled = false;
-                return;
-            }
-
-        canvasRect = canvas.GetComponent<RectTransform>();
-
-        EnsureEventSystem();
-
-        // Pick the canvas with the most entries or the one on top so tooltips are displayed dynamically
-        Canvas FindUICanvas()
+        if (canvas == null)
         {
-            var names = new System.Collections.Generic.HashSet<string>();
-            foreach (Entry e in Entries) names.Add(e.objectName);
-
-            Canvas best = null;
-            int bestScore = -1;
-            foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
-            {
-                if (!c.isRootCanvas) continue; // Skip nested canvases like the evolution menu's
-
-                int score = 0;
-                foreach (Transform t in c.GetComponentsInChildren<Transform>(true))
-                    if (names.Contains(t.name)) score++;
-
-                if (score > bestScore ||
-                    (score == bestScore && best != null && c.sortingOrder > best.sortingOrder))
-                {
-                    best = c;
-                    bestScore = score;
-                }
-            }
-            return best;
+            // If scene has no UI skip
+            enabled = false;
+            return;
         }
 
-        // Hover detection for name dobjects and builds panel for tooltip
+        canvasRect = canvas.GetComponent<RectTransform>();
         if (canvas.renderMode != RenderMode.ScreenSpaceOverlay && canvas.worldCamera == null)
             canvas.worldCamera = Camera.main;
 
-        AttachTargets();
-        BuildPanel();
+        inputModule = EnsureEventSystem();
+        RegisterPauseButton();
+        FindOptionsMenu();
+        CreatePanel();
     }
 
-    // Used to detect the mouse
-    void EnsureEventSystem()
+    // Pick the canvas with the most entries or the one on top so tooltips are displayed dynamically
+    Canvas FindUICanvas()
     {
-        // Checks for an existing eventsystem and makes one if not
-        EventSystem es = FindFirstObjectByType<EventSystem>();
+        Canvas best = null;
+        int bestScore = -1;
+        foreach (Canvas c in FindObjectsByType<Canvas>())
+        {
+            if (!c.isRootCanvas) continue; // Skip nested canvases like the traits menu's
+
+            int score = 0;
+            foreach (Transform t in c.GetComponentsInChildren<Transform>(true))
+                if (entriesByName.ContainsKey(t.name)) score++;
+
+            if (score > bestScore ||
+                (score == bestScore && best != null && c.sortingOrder > best.sortingOrder))
+            {
+                best = c;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    // Used to detect the mouse. Checks for an existing eventsystem and makes one if not
+    InputSystemUIInputModule EnsureEventSystem()
+    {
+        EventSystem es = FindAnyObjectByType<EventSystem>();
         if (es == null)
             es = new GameObject("EventSystem").AddComponent<EventSystem>();
 
         var oldModule = es.GetComponent<StandaloneInputModule>();
         if (oldModule != null) Destroy(oldModule);
 
-        if (es.GetComponent<InputSystemUIInputModule>() == null)
+        var module = es.GetComponent<InputSystemUIInputModule>();
+        if (module == null)
         {
-            var module = es.gameObject.AddComponent<InputSystemUIInputModule>();
+            module = es.gameObject.AddComponent<InputSystemUIInputModule>();
             module.AssignDefaultActions();
         }
-    }
-
-    // Iterates through objects on cavans and gives a tooltiptarget to the component
-    void AttachTargets()
-    {
-        // Converts entires to a dict
-        var lookup = new System.Collections.Generic.Dictionary<string, Entry>();
-        foreach (Entry e in Entries) lookup[e.objectName] = e;
-
-        foreach (Transform t in canvas.GetComponentsInChildren<Transform>(true))
-        {
-            if (IsPauseButton(t))
-                AttachTarget(t, PauseTooltip);
-            else if (lookup.TryGetValue(t.name, out Entry entry))
-                AttachTarget(t, entry);
-        }
+        return module;
     }
 
     // Several controls share the name "Button". Only the pause control calls TickEngine.TogglePaused.
-    static bool IsPauseButton(Transform t)
+    void RegisterPauseButton()
     {
-        if (!t.TryGetComponent(out Button button)) return false;
-        for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+        foreach (Button button in canvas.GetComponentsInChildren<Button>(true))
         {
-            if (button.onClick.GetPersistentTarget(i) is TickEngine &&
-                button.onClick.GetPersistentMethodName(i) == nameof(TickEngine.TogglePaused))
-                return true;
+            for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+            {
+                if (button.onClick.GetPersistentTarget(i) is TickEngine &&
+                    button.onClick.GetPersistentMethodName(i) == nameof(TickEngine.TogglePaused))
+                    registered[button.gameObject] = PauseTooltip;
+            }
         }
-        return false;
     }
 
-    static void AttachTarget(Transform t, Entry entry)
+    // Spawns the tooltip prefab on the canvas
+    void CreatePanel()
     {
-        if (!t.TryGetComponent(out TooltipTarget target))
-            target = t.gameObject.AddComponent<TooltipTarget>();
-        target.title = entry.title;
-        target.body = entry.body;
-    }
+        GameObject prefab = Resources.Load<GameObject>(PrefabPath);
+        if (prefab == null)
+        {
+            Debug.LogWarning("TooltipSystem: Tooltip prefab missing from a Resources folder.");
+            enabled = false;
+            return;
+        }
 
-    // Tooltip box formatting
-    void BuildPanel()
-    {
-        var go = new GameObject("Tooltip", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
-        go.transform.SetParent(canvas.transform, false);
-
-        // Cursor in top left corner
+        GameObject go = Instantiate(prefab, canvas.transform, false);
+        go.name = prefab.name;
         panel = (RectTransform)go.transform;
-        panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f);
-        panel.pivot = new Vector2(0f, 1f);
-
-        // Draw it over the tilemap
-        var overrideCanvas = go.AddComponent<Canvas>();
-        overrideCanvas.overrideSorting = true;
-        overrideCanvas.sortingOrder = 1000;
-
-        // Transparent and uninteractable
         group = go.GetComponent<CanvasGroup>();
+        label = FindChild(panel, "Label").GetComponent<TextMeshProUGUI>();
+        hint = FindChild(panel, "Hint").gameObject;
+
+        HidePanel();
+    }
+
+    // Follows a chain of child names. Names may contain '/', like "Frame/Header", so Transform.Find is not used
+    static Transform FindChild(Transform parent, params string[] names)
+    {
+        foreach (string childName in names)
+        {
+            if (parent == null) return null;
+
+            Transform match = null;
+            foreach (Transform child in parent)
+            {
+                if (child.name == childName)
+                {
+                    match = child;
+                    break;
+                }
+            }
+            parent = match;
+        }
+        return parent;
+    }
+
+    void FindOptionsMenu()
+    {
+        optionsMenu = FindChild(canvas.transform, "Options Menu");
+        helpPages = FindChild(optionsMenu, "Setting Groups", "Help Pages");
+
+        Transform helpTab = FindChild(optionsMenu, "Tabs", "Help Button", "Button");
+        if (helpTab != null) helpTabButton = helpTab.GetComponent<SquashStretchButton>();
+
+        // Each table of contents entry is named after its page
+        Transform toc = FindChild(optionsMenu, "Setting Groups", "Help", "TOC");
+        if (toc == null) return;
+        foreach (SquashStretchButton entry in toc.GetComponentsInChildren<SquashStretchButton>(true))
+            tocButtons[entry.transform.parent.name] = entry;
+    }
+
+    // Links the tooltip to the entry's Help Page, and hides the right-click hint when there is no page
+    void ConfigureGuideLink(string pageName)
+    {
+        bool hasPage = !string.IsNullOrEmpty(pageName) && helpTabButton != null && tocButtons.ContainsKey(pageName);
+        guidePage = hasPage ? FindChild(helpPages, pageName) : null;
+        hint.SetActive(guidePage != null);
+    }
+
+    // Right-click: runs the same toggles as pressing the Help tab and then the page's table of contents entry,
+    // so the page opens with its own Title, Next, Previous and Home buttons
+    void OpenGuidePage()
+    {
+        if (guidePage == null) return;
+
+        // Close any page left open so only the linked page shows
+        foreach (Transform page in helpPages)
+            page.gameObject.SetActive(false);
+
+        SetActive(optionsMenu, true);
+        helpTabButton.onFinished.Invoke();
+        tocButtons[guidePage.name].onFinished.Invoke();
+
+        Hide();
+    }
+
+    static void SetActive(Transform target, bool on)
+    {
+        if (target != null) target.gameObject.SetActive(on);
+    }
+
+    // Closes the tooltip. The pointer has to move to another object before a tooltip can open again
+    public void Hide()
+    {
+        HidePanel();
+        hoverOwner = null;
+    }
+
+    void HidePanel()
+    {
+        shownOwner = null;
+        if (group == null) return;
         group.alpha = 0f;
         group.blocksRaycasts = false;
         group.interactable = false;
-
-        // Background
-        var bg = go.GetComponent<Image>();
-        bg.color = new Color(0.08f, 0.10f, 0.14f, 0.95f);
-        bg.raycastTarget = false;
-
-        // Text 
-        var textGo = new GameObject("Label", typeof(RectTransform));
-        textGo.transform.SetParent(panel, false);
-        label = textGo.AddComponent<TextMeshProUGUI>();
-        label.raycastTarget = false;
-        label.richText = true;
-        label.color = Color.white;
-        label.fontSize = bodySize;
-        label.textWrappingMode = TextWrappingModes.Normal;
-
-        // Size
-        RectTransform lr = label.rectTransform;
-        lr.anchorMin = Vector2.zero;
-        lr.anchorMax = Vector2.one;
-        lr.offsetMin = new Vector2(padding, padding);
-        lr.offsetMax = new Vector2(-padding, -padding);
     }
 
-    //Tooltip target stuff
-    public void Show(string title, string body)
-    {
-        if (panel == null) return;
-        group.alpha = 0f;
-        pendingTitle = title;
-        pendingBody = body;
-        hovering = true;
-        shown = false;
-        hoverTime = 0f;
-    }
-
-    public void Hide()
-    {
-        hovering = false;
-        shown = false;
-        if (group != null) group.alpha = 0f;
-    }
-
-    // Detects how long hover and makes tooltip follow the mouse
+    // Reads what the UI input module already hit under the mouse, so no extra raycast or target component is needed
     void Update()
     {
-        if (!hovering || panel == null) return;
+        if (panel == null || inputModule == null || Mouse.current == null) return;
+
+        GameObject hovered = inputModule.GetLastRaycastResult(Mouse.current.deviceId).gameObject;
+
+        // Only search parents when the hovered object changes
+        if (hovered != lastHovered)
+        {
+            lastHovered = hovered;
+
+            GameObject owner;
+            if (shownOwner != null && hovered != null && hovered.transform.IsChildOf(panel))
+                owner = shownOwner; // pointer is on the open tooltip, so it counts as still hovering
+            else
+                owner = FindOwner(hovered, out hoverEntry);
+
+            if (owner != hoverOwner)
+            {
+                hoverOwner = owner;
+                hoverTime = 0f;
+            }
+        }
+
+        // Static once shown: stays in place until the pointer is off the target and tooltip for hideDelay
+        if (shownOwner != null)
+        {
+            if (Mouse.current.rightButton.wasPressedThisFrame && guidePage != null)
+            {
+                OpenGuidePage();
+                return;
+            }
+
+            if (hoverOwner == shownOwner) awayTime = 0f;
+            else awayTime += Time.unscaledDeltaTime;
+
+            if (awayTime >= hideDelay) HidePanel();
+            return;
+        }
+
+        if (hoverOwner == null) return;
 
         hoverTime += Time.unscaledDeltaTime; // works even if the game is paused
-        if (!shown && hoverTime >= showDelay)
-        {
-            Display();
-            shown = true;
-        }
-        if (shown) Follow();
+        if (hoverTime >= showDelay) Display(hoverOwner, hoverEntry);
     }
 
-    // Shows text in box
-    void Display()
+    // Walks up from the hovered object until it finds one with a tooltip
+    GameObject FindOwner(GameObject hovered, out Entry entry)
     {
-        label.text = $"<b><size={titleSize}>{pendingTitle}</size></b>\n{pendingBody}";
-        Vector2 pref = label.GetPreferredValues(label.text, panelWidth - padding * 2f, 0f);
-        panel.sizeDelta = new Vector2(panelWidth, pref.y + padding * 2f);
+        entry = default;
+        if (hovered == null || !hovered.transform.IsChildOf(canvas.transform)) return null;
+
+        for (Transform t = hovered.transform; t != null; t = t.parent)
+        {
+            if (registered.TryGetValue(t.gameObject, out entry)) return t.gameObject;
+            if (entriesByName.TryGetValue(t.name, out entry)) return t.gameObject;
+        }
+        return null;
+    }
+
+    // Shows the header and, when a guide page is linked, the right-click hint. The body is only used by the guide
+    void Display(GameObject owner, Entry entry)
+    {
+        shownOwner = owner;
+        awayTime = 0f;
+
+        label.text = $"<b><size={titleSize}>{entry.title}</size></b>";
+        ConfigureGuideLink(entry.helpPage);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(panel); // fit the box to the new text before placing it
+        PlaceNearCursor();
+
         panel.SetAsLastSibling(); // draw on top of everything
         group.alpha = 1f;
+        group.blocksRaycasts = true; // pointer over the tooltip counts as still hovering
     }
 
-    // Takes mouse position and gives it a canvas coord
-    void Follow()
+    // Places the box beside the mouse once. It does not follow the mouse after this
+    void PlaceNearCursor()
     {
-        Mouse mouse = Mouse.current;
-        if (mouse == null) return;
-
         Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                canvasRect, mouse.position.ReadValue(), cam, out Vector2 local))
+                canvasRect, Mouse.current.position.ReadValue(), cam, out Vector2 local))
             return;
 
         Rect r = canvasRect.rect;
@@ -317,7 +436,7 @@ public class TooltipSystem : MonoBehaviour
         if (pos.x + size.x > r.width * 0.5f) pos.x = cursor.x - gap - size.x;
         if (pos.y - size.y < -r.height * 0.5f) pos.y = cursor.y + gap + size.y;
 
-        //Forces box to stay inside the canvas
+        // Forces box to stay inside the canvas
         pos.x = Mathf.Clamp(pos.x, -r.width * 0.5f, r.width * 0.5f - size.x);
         pos.y = Mathf.Clamp(pos.y, -r.height * 0.5f + size.y, r.height * 0.5f);
 

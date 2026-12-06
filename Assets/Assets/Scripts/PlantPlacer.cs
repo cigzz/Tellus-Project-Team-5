@@ -10,7 +10,7 @@ namespace WorldSim
     // can plant again (otherwise a dead planet could never be restarted).
     //
     // A click is ignored, with a line in the Console saying why, when any UI is in front of the map, when the
-    // evolution menu is open, or when the tile is too harsh for a seedling to survive (that case also shows an
+    // traits menu is open, or when the tile is too harsh for a seedling to survive (that case also shows an
     // on-screen message and does NOT use up the seed). A valid tile is marked and moved beside a Yes/No menu first.
     public class PlantPlacer : MonoBehaviour
     {
@@ -131,7 +131,7 @@ namespace WorldSim
             marker.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
             marker.color = markerColor;
             marker.sortingLayerID = tilemap.GetComponent<TilemapRenderer>().sortingLayerID;
-            marker.sortingOrder = 101; // above the TileInspector region outline
+            marker.sortingOrder = 101; // above the Region Info outline
 
             if (arrowSprite != null) CreateArrow();
             else Debug.LogWarning("[PlantPlacer] No Arrow Sprite assigned, so no arrow is drawn above the marker.");

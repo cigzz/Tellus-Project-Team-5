@@ -20,18 +20,18 @@ namespace WorldSim
         public Sprite extinctionIcon;
         public Sprite tooHotIcon;
         public string tooHotMessage = @"
-It appears the planet was too hot to accommodate your plant. There are several evolutions that can prevent this outcome.  
+It appears the planet was too hot to accommodate your plant. There are several traits that can prevent this outcome.  
 A lighter pigmentation can be used to reflect more solar energy into space. 
 More transpiration moderately lower temperatures. 
-Canopy size increases effects the magnitude of both pigmentation and transpiration evolutions as well. 
+Canopy size increases effects the magnitude of both pigmentation and transpiration traits as well. 
 You get a second chance but your plant does not. 
         ";
         public Sprite tooColdIcon;
         public string tooColdMessage = @"
-It appears the planet was too cold to accommodate your plant. There are several evolutions that can prevent this outcome. 
+It appears the planet was too cold to accommodate your plant. There are several traits that can prevent this outcome. 
 A darker pigmentation can be used to absorb more solar energy. 
 Less transpiration moderately raises temperatures. 
-Canopy size increases effects the magnitude of both pigmentation and transpiration evolutions as well. Meaning the larger the canopy, the more pigmentation and transpiration effect the environment. 
+Canopy size increases effects the magnitude of both pigmentation and transpiration traits as well. Meaning the larger the canopy, the more pigmentation and transpiration effect the environment. 
 You get a second chance but your plant does not. 
         ";
         public Sprite droughtIcon;

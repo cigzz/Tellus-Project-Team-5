@@ -9,7 +9,7 @@ namespace WorldSim
 {
     // In-game narrator. Watches the simulation while the player plays and posts short messages on the right side of
     // the screen: what just happened ("First life!", "Drought is setting in") and what to do about it, including
-    // which evolution to buy and whether it can be afforded yet.
+    // which trait change to buy and whether it can be afforded yet.
     //
     // No scene setup needed: it adds itself to any scene that has a WorldBootstrap. You can also drop it on a
     // GameObject by hand. Set GameAdvisor.AutoCreate = false (e.g. from a settings menu) to turn it off.
@@ -87,7 +87,7 @@ namespace WorldSim
 
         void OnDestroy()
         {
-            if (model != null) model.Evolution.Changed -= OnEvolutionChanged;
+            if (model != null) model.TraitUpgrades.Changed -= OnTraitsChanged;
         }
 
         // ------------------------------------------------------------------ main loop
@@ -103,8 +103,8 @@ namespace WorldSim
             {
                 model = world != null ? world.Model : null; // created in WorldBootstrap.Start
                 if (model == null) return;
-                knownTiers = model.Evolution.Tiers.ToArray();
-                model.Evolution.Changed += OnEvolutionChanged;
+                knownTiers = model.TraitUpgrades.Tiers.ToArray();
+                model.TraitUpgrades.Changed += OnTraitsChanged;
             }
 
             Watch();
@@ -114,7 +114,7 @@ namespace WorldSim
         {
             PlantStats s = model.Stats;
             WaterStats w = WaterSystem.Latest;
-            EvolutionModel evo = model.Evolution;
+            TraitsModel upgrades = model.TraitUpgrades;
             // PlantPlacer flags the very first seed before stats catch up; after that, live tile counts decide.
             bool planted = s.Occupied > 0 || (lives == 0 && planter != null && planter.HasPlanted);
             float since = Time.unscaledTime - startTime;
@@ -138,7 +138,7 @@ namespace WorldSim
                 lives++;
                 if (lives == 1)
                     Say(Tone.Good, "First life!",
-                        "A single seedling has taken root. Leave time running: it spreads on its own to neighbouring tiles that suit it. Growing plants earn DNA, which you spend in Evolution.");
+                        "A single seedling has taken root. Leave time running: it spreads on its own to neighbouring tiles that suit it. Growing plants earn DNA, which you spend in Traits.");
                 else
                     Say(Tone.Good, "Life returns",
                         "A new seedling is in the ground. This time, check the filters for the warmest, wettest ground before it spreads.");
@@ -161,7 +161,7 @@ namespace WorldSim
                 "Your plants have claimed their first patch of ground. Spread follows good land: the colony leans toward tiles with better temperature and water.");
             Milestone(0.01f, "1% of the planet is green", "A foothold. The edges of the colony are where it is most fragile, so watch them for die-back.");
             Milestone(0.05f, "5% coverage", "The colony is now big enough to change its own climate. Leaf colour and transpiration start to matter planet-wide.");
-            Milestone(0.10f, "10% coverage", "A tenth of the planet. Growth gets harder as plants reach colder, drier land; evolve for the conditions at the edge.");
+            Milestone(0.10f, "10% coverage", "A tenth of the planet. Growth gets harder as plants reach colder, drier land; adapt your traits for the conditions at the edge.");
             Milestone(0.20f, "20% coverage", "The planet is turning green. Keep an eye on CO2: plants lock carbon away, which slowly cools the world.");
 
             // --- decline
@@ -173,15 +173,15 @@ namespace WorldSim
             }
 
             // --- DNA
-            if (evo.Segments >= 1)
+            if (upgrades.Segments >= 1)
                 SayOnce("first-dna", Tone.Info, "DNA earned",
-                    $"You have a DNA segment to spend. Open Evolution in the bottom-left. Lowering a trait costs 1 segment; raising one past the default costs 3+. {Recommend(s, w)}");
-            if (evo.Segments >= 3)
-                Remind("dna-banked", Tone.Info, $"{evo.Segments} DNA segments banked",
+                    $"You have a DNA segment to spend. Open Traits in the bottom-left. Lowering a trait costs 1 segment; raising one past the default costs 3+. {Recommend(s, w)}");
+            if (upgrades.Segments >= 3)
+                Remind("dna-banked", Tone.Info, $"{upgrades.Segments} DNA segments banked",
                     $"Unspent DNA does nothing for your plants. {Recommend(s, w)}");
-            if (evo.Segments >= EvolutionModel.MaxSegments)
+            if (upgrades.Segments >= TraitsModel.MaxSegments)
                 Remind("dna-full", Tone.Warning, "DNA is maxed out",
-                    "You can't bank more segments, so new DNA is being wasted. Spend some in Evolution.");
+                    "You can't bank more segments, so new DNA is being wasted. Spend some in Traits.");
 
             // --- climate
             bool waterReady = w.RainMultiplier > 0f; // zero until the water system's first tick
@@ -236,7 +236,7 @@ namespace WorldSim
             return "Conditions at the edge of the colony are too harsh.";
         }
 
-        // One concrete evolution to buy next, and whether it's affordable now.
+        // One concrete trait change to buy next, and whether it's affordable now.
         string Recommend(PlantStats s, WaterStats w)
         {
             PlantAttribute trait;
@@ -249,23 +249,23 @@ namespace WorldSim
             else if (s.Coverage < 0.05f && s.MeanSuitability > 0.55f) { trait = PlantAttribute.Spread; dir = +1; why = "conditions are good, so claim new land faster"; }
             else { trait = PlantAttribute.Canopy; dir = +1; why = "a bigger canopy grows faster and earns more DNA"; }
 
-            EvolutionModel evo = model.Evolution;
-            int current = evo.Tiers[trait];
+            TraitsModel upgrades = model.TraitUpgrades;
+            int current = upgrades.Tiers[trait];
             int target = current + dir;
             if (target < 0 || target > TierTable.MaxTier)
                 return $"Suggested: {trait} is already at its limit, so try Canopy or Spread instead.";
 
-            int cost = evo.CostToMoveOnto(target);
+            int cost = upgrades.CostToMoveOnto(target);
             string action = $"{(dir > 0 ? "Raise" : "Lower")} {trait}";
-            return evo.Segments >= cost
+            return upgrades.Segments >= cost
                 ? $"Suggested: {action} now ({why}). You can afford it."
                 : $"Suggested: {action} when you have {cost} segment{(cost == 1 ? "" : "s")} ({why}).";
         }
 
-        // Explains what the player just evolved.
-        void OnEvolutionChanged()
+        // Explains which trait the player just changed.
+        void OnTraitsChanged()
         {
-            var tiers = model.Evolution.Tiers;
+            var tiers = model.TraitUpgrades.Tiers;
             for (int k = 0; k < tiers.Count; k++)
             {
                 if (tiers[k] == knownTiers[k]) continue;

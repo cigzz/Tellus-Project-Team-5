@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using WorldSim;
 
-// Drives an InfoGauge ring from the planet stats or the TileInspector region.
+// Drives an InfoGauge ring from the planet stats or the region selected in Region Info.
 public class InfoGaugeDisplay : MonoBehaviour
 {
     public enum ValueSource { PlanetStats, InspectedRegion }
@@ -16,7 +16,7 @@ public class InfoGaugeDisplay : MonoBehaviour
     [SerializeField] StatType stat = StatType.MeanWater;
     [Tooltip("Grid field averaged when Source is InspectedRegion.")]
     [SerializeField] string regionField = "water";
-    [SerializeField] TileInspector tileInspector;
+    [SerializeField] RegionInfo regionInfo;
 
     [Header("Gauge")]
     [SerializeField] ImgsFillDynamic gaugeFill;
@@ -85,7 +85,7 @@ public class InfoGaugeDisplay : MonoBehaviour
         if (source == ValueSource.InspectedRegion)
         {
             value = 0f;
-            return tileInspector != null && tileInspector.TryGetRegionAverage(regionField, out value);
+            return regionInfo != null && regionInfo.TryGetRegionAverage(regionField, out value);
         }
 
         PlantModel model = bootstrap != null ? bootstrap.Model : null;

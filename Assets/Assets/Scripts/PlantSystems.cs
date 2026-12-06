@@ -364,7 +364,7 @@ namespace WorldSim
     //   dB = r * s * B * (1 - B) - mu * (1 - s)^2 * B,    r = r0 * canopy multiplier * spread multiplier
     // Below B_ext a tile goes extinct. Growth takes carbon from the air (C -= k_c * dB); lost biomass goes into
     // the tile's dead carbon (dead += k_c * -dB), which CarbonSystem releases back to the air over time.
-    // Also pays this tick's DNA income: total leaf area * the pigmentation DNA multiplier / tile count (see EvolutionModel).
+    // Also pays this tick's DNA income: total leaf area * the pigmentation DNA multiplier / tile count (see TraitsModel).
     public class GrowthSystem : ITickSystem
     {
         readonly PlantModel model;
@@ -409,7 +409,7 @@ namespace WorldSim
             }
 
             model.RaisePlantDeaths(deathReport); // sent every slow tick, even with 0 deaths, so the alert window keeps moving
-            model.Evolution.AddIncome(leafArea * tr.DnaMult / g.CellCount);
+            model.TraitUpgrades.AddIncome(leafArea * tr.DnaMult / g.CellCount);
         }
     }
 
@@ -605,7 +605,7 @@ namespace WorldSim
         }
     }
 
-    // Runs after the other plant systems: totals for the HUD, plus the 0-8 render stage the tilemap renderer and tile inspector read.
+    // Runs after the other plant systems: totals for the HUD, plus the 0-8 render stage the tilemap renderer and Region Info read.
     public class AggregateSystem : ITickSystem
     {
         readonly PlantModel model;

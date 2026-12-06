@@ -43,12 +43,12 @@ namespace WorldSim
         [Header("Tutorial")]
         [SerializeField] bool showTutorial;
 
-        [Header("Evolution menu")]
-        [Tooltip("The EvolutionMenuRoot prefab (Images/UI ASSETS/Prefabs). Spawned at start under the canvas of the " +
-                 "scene's \"Evolution\" button; the upgrade delay is set on the prefab.")]
-        [SerializeField] EvolutionMenu evolutionMenuPrefab;
+        [Header("Traits menu")]
+        [Tooltip("The TraitsMenuRoot prefab (Images/UI ASSETS/Prefabs). Spawned at start under the canvas of the " +
+                 "scene's \"TraitsButton\" button; the upgrade delay is set on the prefab.")]
+        [SerializeField] TraitsMenu traitsMenuPrefab;
 
-        // Tiers, DNA and the latest planet stats live here. PlantPlacer and the evolution menu read it.
+        // Tiers, DNA and the latest planet stats live here. PlantPlacer and the traits menu read it.
         public PlantModel Model { get; private set; }
 
         void Start()
@@ -96,13 +96,13 @@ namespace WorldSim
             {
                 if (tileRenderer != null)
                 {
-                    tileRenderer.SetPigment(Model.Traits.Pigmentation); // plant colors follow evolved pigmentation
+                    tileRenderer.SetPigment(Model.Traits.Pigmentation); // plant colors follow the pigmentation trait
                     tileRenderer.Draw(grid);
                 }
                 if (colorRenderer != null) colorRenderer.Draw(grid);
             };
 
-            EvolutionMenu.Spawn(evolutionMenuPrefab, Model, tickEngine); // before the tutorial, which looks for it
+            TraitsMenu.Spawn(traitsMenuPrefab, Model, tickEngine); // before the tutorial, which looks for it
 
             if (showTutorial)
                 GameplayTutorial.TryStart(this, victoryMinCoverage);
@@ -114,7 +114,7 @@ namespace WorldSim
             if (Model != null) Model.UpdateSurvivalThreshold();
             else if (growth != null)
                 growth.SurvivalThreshold = PlantModel.SurvivalThreshold(
-                    growth.R0 * new EvolutionModel().BuildTraits(growth.TraitStrength).GrowthMult, growth.Mu);
+                    growth.R0 * new TraitsModel().BuildTraits(growth.TraitStrength).GrowthMult, growth.Mu);
         }
 
 //PRESS F9 TO WIN OR F10 TO LOSE OR IN GAMEMANAGER MENU

@@ -9,6 +9,9 @@ public class MapZoom : MonoBehaviour
     public float minScaleFactor = 0.00001f;
     public float maxScaleFactor = 50f;
 
+    [Tooltip("While this menu is open, scrolling moves its pages instead of zooming the map.")]
+    [SerializeField] GameObject optionsMenu;
+
     public bool InputLocked { get; set; } // blocks scroll zoom and drag while true
 
     private float currentScaleFactor = 1f;
@@ -22,6 +25,7 @@ public class MapZoom : MonoBehaviour
     void Update()
     {
         if (InputLocked) return;
+        if (optionsMenu != null && optionsMenu.activeInHierarchy) return;
 
         Vector2 mouseScreen = Mouse.current.position.ReadValue();
         Vector3 mousePosition = ScreenToWorld(mouseScreen);

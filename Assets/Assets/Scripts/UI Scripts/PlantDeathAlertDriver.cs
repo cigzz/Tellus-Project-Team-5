@@ -75,8 +75,8 @@ namespace WorldSim
         [SerializeField] Image icon;
         [Tooltip("Optional. Shows the cause and the share of plants lost.")]
         [SerializeField] TMP_Text label;
-        [Tooltip("Optional. Gets the cause and advice so hovering the icon explains it.")]
-        [SerializeField] TooltipTarget tooltip;
+        [Tooltip("Optional. Hovering this object shows the cause and advice.")]
+        [SerializeField] GameObject tooltipTarget;
 
         [Header("Detection window")]
         [Tooltip("Slow ticks of deaths added together to pick the main cause and measure the death rate.")]
@@ -189,10 +189,7 @@ namespace WorldSim
             SetActive(target, on);
             if (!on) return;
 
-            TooltipTarget tip = target.GetComponentInChildren<TooltipTarget>();
-            if (tip == null) tip = target.AddComponent<TooltipTarget>();
-            tip.title = title;
-            tip.body = description;
+            TooltipSystem.Register(target, title, description, TooltipSystem.AlertHelpPage);
         }
 
         void OnDestroy()
@@ -305,11 +302,9 @@ namespace WorldSim
                 label.text = $"{title}\n-{rate * 100f:0.#}%";
                 label.color = baseColor;
             }
-            if (tooltip != null)
-            {
-                tooltip.title = $"{title} ({severity})";
-                tooltip.body = $"{(v != null ? v.advice : "")}\n\n{windowDeaths} plant tiles lost recently ({rate * 100f:0.#}% of the population).";
-            }
+            TooltipSystem.Register(tooltipTarget, $"{title} ({severity})",
+                $"{(v != null ? v.advice : "")}\n\n{windowDeaths} plant tiles lost recently ({rate * 100f:0.#}% of the population).",
+                TooltipSystem.AlertHelpPage);
 
             if (changed) AlertChanged?.Invoke(cause, severity, rate);
         }

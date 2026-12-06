@@ -5,13 +5,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using WorldSim;
 
-// The Evolution menu, driven by the EvolutionMenuRoot prefab (Images/UI ASSETS/Prefabs). The prefab holds the layout and
+// The Traits menu, driven by the TraitsMenuRoot prefab (Images/UI ASSETS/Prefabs). The prefab holds the layout and
 // look; this script, on the prefab's root, finds its parts by name (Bind), wires the buttons and keeps the numbers live.
-// The player spends banked DNA segments to move the plant's four traits one tier at a time (rules in EvolutionModel,
+// The player spends banked DNA segments to move the plant's four traits one tier at a time (rules in TraitsModel,
 // PlantModel.cs). Changing a trait locks that trait, both + and -, for upgradeCooldownTicks simulation ticks.
 // Each trait keeps its own timer, so several traits can be locked at once.
 //
-// WorldBootstrap spawns it (Spawn) under the canvas of the scene's "Evolution" button.
+// WorldBootstrap spawns it (Spawn) under the canvas of the scene's "TraitsButton" button.
 // Close it with the Close button, a click on the dimmed backdrop, or Esc.
 //
 // Parts it needs (renaming or removing one logs an error naming its path):
@@ -20,9 +20,9 @@ using WorldSim;
 //     Stats, CloseButton
 //     CanopyCard, TranspirationCard, PigmentationCard, SpreadCard:  Accent, Up/Label, Down/Label, Signal/Tier, Signal/Bar1-7
 //     DnaColumn: Count, Next, Bar/Segment1-10/Fill
-public class EvolutionMenu : MonoBehaviour
+public class TraitsMenu : MonoBehaviour
 {
-    const string OpenButtonName = "Evolution"; // name of the button (or its wrapper) on the scene's canvas
+    const string OpenButtonName = "TraitsButton"; // name of the button (or its wrapper) on the scene's canvas
     const float RefreshInterval = 0.1f;        // seconds between redraws of the live numbers
 
     // Card names in PlantAttribute order.
@@ -72,20 +72,20 @@ public class EvolutionMenu : MonoBehaviour
 
     // ------------------------------------------------------------------ setup
 
-    // Creates the menu under the canvas of the scene's Evolution button and hooks that button up.
-    // Does nothing in scenes without an Evolution button.
-    public static EvolutionMenu Spawn(EvolutionMenu prefab, PlantModel model, TickEngine ticks)
+    // Creates the menu under the canvas of the scene's Traits button and hooks that button up.
+    // Does nothing in scenes without a Traits button.
+    public static TraitsMenu Spawn(TraitsMenu prefab, PlantModel model, TickEngine ticks)
     {
         Button openButton = FindOpenButton();
         if (openButton == null) return null;
         if (prefab == null)
         {
-            Debug.LogWarning("No Evolution Menu Prefab is assigned on WorldBootstrap, so the Evolution button does nothing.");
+            Debug.LogWarning("No Traits Menu Prefab is assigned on WorldBootstrap, so the Traits button does nothing.");
             return null;
         }
 
         Canvas canvas = openButton.GetComponentInParent<Canvas>(true).rootCanvas;
-        EvolutionMenu menu = Instantiate(prefab, canvas.transform, false);
+        TraitsMenu menu = Instantiate(prefab, canvas.transform, false);
         menu.name = prefab.name;
         if (menu.TryGetComponent(out Canvas menuCanvas))
             menuCanvas.sortingLayerID = canvas.sortingLayerID; // its own canvas (sorting order 100) sorts above the HUD
@@ -173,8 +173,8 @@ public class EvolutionMenu : MonoBehaviour
 
         dnaCountText = Need<TextMeshProUGUI>("Panel/DnaColumn/Count");
         dnaNextText = Need<TextMeshProUGUI>("Panel/DnaColumn/Next");
-        dnaFills = new Image[EvolutionModel.MaxSegments];
-        dnaFillRects = new RectTransform[EvolutionModel.MaxSegments];
+        dnaFills = new Image[TraitsModel.MaxSegments];
+        dnaFillRects = new RectTransform[TraitsModel.MaxSegments];
         for (int s = 0; s < dnaFills.Length; s++)
         {
             string fill = $"Panel/DnaColumn/Bar/Segment{s + 1}/Fill";
@@ -184,7 +184,7 @@ public class EvolutionMenu : MonoBehaviour
 
         if (missing.Count > 0)
         {
-            Debug.LogError($"{name}: the Evolution menu prefab is missing {missing.Count} part(s):\n  " +
+            Debug.LogError($"{name}: the Traits menu prefab is missing {missing.Count} part(s):\n  " +
                            string.Join("\n  ", missing), this);
             return false;
         }
@@ -249,7 +249,7 @@ public class EvolutionMenu : MonoBehaviour
         var attribute = (PlantAttribute)attributeIndex;
         if (model == null || TicksLocked(attribute) > 0) return;
 
-        if (model.Evolution.TrySetTier(attribute, model.Evolution.Tiers[attribute] + direction) && ticks != null)
+        if (model.TraitUpgrades.TrySetTier(attribute, model.TraitUpgrades.Tiers[attribute] + direction) && ticks != null)
             lockedUntilTick[attributeIndex] = ticks.TickNumber + upgradeCooldownTicks;
         Refresh();
     }
@@ -263,11 +263,11 @@ public class EvolutionMenu : MonoBehaviour
         nextRefresh = Time.unscaledTime + RefreshInterval;
         if (model == null) return;
 
-        EvolutionModel evo = model.Evolution;
+        TraitsModel upgrades = model.TraitUpgrades;
         statsText.text = StatsLine(model.Stats);
-        RefreshDnaBar(evo);
+        RefreshDnaBar(upgrades);
         for (int i = 0; i < rows.Length; i++)
-            RefreshRow(rows[i], evo, (PlantAttribute)i);
+            RefreshRow(rows[i], upgrades, (PlantAttribute)i);
     }
 
     string StatsLine(PlantStats s)
@@ -281,10 +281,10 @@ public class EvolutionMenu : MonoBehaviour
     string Label(string text) => $"<color=#{statLabelHex}>{text}</color>";
 
     // Segments fill from the bottom. Banked ones are solid; the one being earned fills partway in a paler blue.
-    void RefreshDnaBar(EvolutionModel evo)
+    void RefreshDnaBar(TraitsModel upgrades)
     {
-        int banked = evo.Segments;
-        float progress = evo.SegmentProgress;
+        int banked = upgrades.Segments;
+        float progress = upgrades.SegmentProgress;
 
         for (int s = 0; s < dnaFills.Length; s++)
         {
@@ -294,13 +294,13 @@ public class EvolutionMenu : MonoBehaviour
             dnaFills[s].enabled = fill > 0f;
         }
 
-        dnaCountText.text = $"{banked} / {EvolutionModel.MaxSegments}";
-        dnaNextText.text = banked >= EvolutionModel.MaxSegments ? "Bank full" : $"Next segment {progress * 100f:0}%";
+        dnaCountText.text = $"{banked} / {TraitsModel.MaxSegments}";
+        dnaNextText.text = banked >= TraitsModel.MaxSegments ? "Bank full" : $"Next segment {progress * 100f:0}%";
     }
 
-    void RefreshRow(TraitRow row, EvolutionModel evo, PlantAttribute attribute)
+    void RefreshRow(TraitRow row, TraitsModel upgrades, PlantAttribute attribute)
     {
-        int tier = evo.Tiers[attribute];
+        int tier = upgrades.Tiers[attribute];
         row.TierText.text = $"Tier {tier} / {TierTable.MaxTier}";
 
         // Signal bars: bar b lights once the tier passes it, so tier 0 shows none and the top tier shows them all.
@@ -309,21 +309,21 @@ public class EvolutionMenu : MonoBehaviour
             row.Bars[b].color = b < tier ? lit : barOffColor;
 
         int locked = TicksLocked(attribute);
-        SetStepButton(row.Down, row.DownLabel, "-", evo, attribute, tier - 1, "MIN", locked);
-        SetStepButton(row.Up, row.UpLabel, "+", evo, attribute, tier + 1, "MAX", locked);
+        SetStepButton(row.Down, row.DownLabel, "-", upgrades, attribute, tier - 1, "MIN", locked);
+        SetStepButton(row.Up, row.UpLabel, "+", upgrades, attribute, tier + 1, "MAX", locked);
     }
 
     // A +/- button: the sign over its cost in segments, the time left while the trait is locked, or MIN / MAX at the
     // end of the tier range.
-    void SetStepButton(Button button, TextMeshProUGUI label, string sign, EvolutionModel evo,
+    void SetStepButton(Button button, TextMeshProUGUI label, string sign, TraitsModel upgrades,
         PlantAttribute attribute, int target, string atLimit, int ticksLocked)
     {
         bool inRange = target >= 0 && target <= TierTable.MaxTier;
         string detail = !inRange ? atLimit
                       : ticksLocked > 0 ? $"wait {ticksLocked / Mathf.Max(ticks.GetTickRate(), 0.01f):0.0}s"
-                      : $"cost {evo.CostToMoveOnto(target)}";
+                      : $"cost {upgrades.CostToMoveOnto(target)}";
 
-        button.interactable = ticksLocked == 0 && evo.CanMove(attribute, target);
+        button.interactable = ticksLocked == 0 && upgrades.CanMove(attribute, target);
         label.text = $"<size=34><b>{sign}</b></size>\n<size=15>{detail}</size>";
         label.color = button.interactable ? buttonTextColor : disabledButtonTextColor;
     }
