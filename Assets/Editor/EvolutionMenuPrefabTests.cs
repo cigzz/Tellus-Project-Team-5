@@ -8,7 +8,7 @@ using WorldSim;
 // Run them from Window > General > Test Runner > EditMode > Run All. They don't need Play mode or a scene.
 public class EvolutionMenuPrefabTests
 {
-    const string PrefabPath = "Assets/Assets/Images/UI ASSETS/Menu's/EvolutionMenuRoot.prefab";
+    const string PrefabPath = "Assets/Assets/Images/UI ASSETS/Prefabs/EvolutionMenuRoot.prefab";
 
     GameObject canvas;
     EvolutionMenu menu;

@@ -3261,7 +3261,7 @@ MonoBehaviour:
     DW: 0.6
     DH: 0.2
     StartCo2: 600
-    DeadCarbonDecay: 0.015
+    DeadCarbonDecay: 0.023
     GlobalMix: 0.03
     StartWater: 1.15
     StartHumidity: 0.2
@@ -3270,10 +3270,10 @@ MonoBehaviour:
     PRef: 0.2
     AMax: 0.8
   growth:
-    SurvivalThreshold: 0.3242841
+    SurvivalThreshold: 0.2945461
     R0: 0.2
-    Mu: 0.12
-    BSeed: 0.05
+    Mu: 0.1
+    BSeed: 0.1
     BExt: 0.01
     Kc: 425
     Kappa: 2
@@ -3281,12 +3281,12 @@ MonoBehaviour:
     MinSeedSuit: 0.15
     TraitStrength: 1.5
     SpreadScale: 1
-    SteeringStrength: 1.7
+    SteeringStrength: 1.3
     SteeringFloor: 0.6
     SteeringCeiling: 2
     SteeringRadius: 2
     SteeringFlatBelow: 0.002
-    Beta: 0.2
+    Beta: 0.08
     TemperatureFactor:
       Lo: 1
       OptLo: 17
@@ -3338,7 +3338,7 @@ MonoBehaviour:
     RainPatchiness: 0.75
     StormSize: 30
     WindSpeed: 0.2
-    StartWaterVariation: 0.7
+    StartWaterVariation: 0.3
     VapourGreenhouse: 7
     VapourReference: 0.1
     LatentHeat: 7
@@ -3355,14 +3355,14 @@ MonoBehaviour:
     WetFull: 2
     MaxWaterCover: 1
     IceAlbedo: 0.6
-    IceFull: 1.2
-    CanopyHidesSnow: 0.5
+    IceFull: 0.75
+    CanopyHidesSnow: 0.62
     MinAlbedo: 0.04
-  victoryMinCoverage: 0.25
+  victoryMinCoverage: 0.4
   endGame:
     victoryMinTemp: 16
     victoryMaxTemp: 27
-    victoryHoldSlowTicks: 200
+    victoryHoldSlowTicks: 600
     victoryIcon: {fileID: 6006644058018196995, guid: aa809cd4932d60c4eb486f6795f07415, type: 3}
     victoryMessage: Congratulations you have created a stable home for life!
     extinctionIcon: {fileID: 0}
@@ -3375,7 +3375,7 @@ MonoBehaviour:
     floodIcon: {fileID: -3730317744956221475, guid: f5c00f12cc0d9364c8db3f667cd55e4a, type: 3}
     floodMessage: "It appears the planet became too wet to support your plant. To prevent this, a larger canopy size can preserve water levels. \r\n\r\nYou get a second chance but your plant does not."
   showTutorial: 1
-  evolutionMenuPrefab: {fileID: 7319652208413005141, guid: 7a4cb67b045d21849a03f81748dc3f0c, type: 3}
+  evolutionMenuPrefab: {fileID: 6612265772679920363, guid: 0ed628ce8395d6545a9ef433d4320c37, type: 3}
 --- !u!114 &168468599
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3457,8 +3457,11 @@ MonoBehaviour:
   uiCanvas: {fileID: 896810379}
   confirmationPrefab: {fileID: 7982019340497808855, guid: c67eccc7502439448aa0f4d8188c8fc9, type: 3}
   notificationPrefab: {fileID: 8749599008748782345, guid: ceedeaaa67e6c624bb5aef2b13c95b99, type: 3}
-  arrowSprite: {fileID: 21300000, guid: cd284377627768a418b40b32d9db53bf, type: 3}
   markerColor: {r: 1, g: 0, b: 0, a: 0.6}
+  pickZoomGridScale: 13
+  arrowSprite: {fileID: 21300000, guid: cd284377627768a418b40b32d9db53bf, type: 3}
+  arrowSizeInTiles: 1.5
+  arrowGapInTiles: 0.5
 --- !u!114 &168468604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5615,6 +5618,7 @@ GameObject:
   - component: {fileID: 278909533}
   - component: {fileID: 278909532}
   - component: {fileID: 278909535}
+  - component: {fileID: 278909536}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5740,6 +5744,22 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &278909536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278909531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.Physics2DRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 8
+  m_MaxRayIntersections: 0
 --- !u!1 &288854140
 GameObject:
   m_ObjectHideFlags: 0
@@ -6885,7 +6905,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4712489938086643976, guid: c269d568e991fba4eb4e429690b70214, type: 3}
+  m_Sprite: {fileID: -5322526221377873438, guid: 968c66444a59a6c4f806b149b8461c55, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -7554,7 +7574,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.27450982, g: 0.2784314, b: 0.31764707, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7809,7 +7829,7 @@ GameObject:
   - component: {fileID: 439497929}
   - component: {fileID: 439497928}
   m_Layer: 5
-  m_Name: TemplateFilterButton-1
+  m_Name: SuitabilityFilterButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7915,14 +7935,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.FieldViewToggle
   targetRenderer: {fileID: 168468608}
   otherRenderer: {fileID: 168468604}
-  alternateFieldName: albedo
+  alternateFieldName: suitability
   alternateMinValue: 0
-  alternateOptimalValue: 0.3
+  alternateOptimalValue: 0.5
   alternateMaxValue: 1
-  alternateTolerance: 0.1
-  alternateLowColor: {r: 0, g: 0, b: 0, a: 1}
-  alternateOptimalColor: {r: 0, g: 1, b: 0, a: 1}
-  alternateHighColor: {r: 1, g: 1, b: 1, a: 1}
+  alternateTolerance: 0
+  alternateLowColor: {r: 1, g: 0, b: 0, a: 1}
+  alternateOptimalColor: {r: 0.9562951, g: 1, b: 0, a: 1}
+  alternateHighColor: {r: 0.15972692, g: 1, b: 0, a: 1}
 --- !u!114 &439497932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14965,7 +14985,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Evolution
+  m_text: Traits
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 488236a7b75d8374189549f71fd0b9ef, type: 2}
   m_sharedMaterial: {fileID: -6704369998321869853, guid: 488236a7b75d8374189549f71fd0b9ef, type: 2}
@@ -15759,7 +15779,7 @@ GameObject:
   - component: {fileID: 873743549}
   - component: {fileID: 873743551}
   - component: {fileID: 873743550}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: DeadCarbonMap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20534,7 +20554,7 @@ GameObject:
   - component: {fileID: 1102258788}
   - component: {fileID: 1102258787}
   m_Layer: 5
-  m_Name: TemplateFilterButton-2
+  m_Name: BiomassFilterButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20640,14 +20660,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.FieldViewToggle
   targetRenderer: {fileID: 168468608}
   otherRenderer: {fileID: 168468604}
-  alternateFieldName: albedo
+  alternateFieldName: biomass
   alternateMinValue: 0
-  alternateOptimalValue: 0.3
+  alternateOptimalValue: 0.5
   alternateMaxValue: 1
-  alternateTolerance: 0.1
-  alternateLowColor: {r: 0, g: 0, b: 0, a: 1}
-  alternateOptimalColor: {r: 0, g: 1, b: 0, a: 1}
-  alternateHighColor: {r: 1, g: 1, b: 1, a: 1}
+  alternateTolerance: 0
+  alternateLowColor: {r: 1, g: 1, b: 1, a: 1}
+  alternateOptimalColor: {r: 0.5377358, g: 0.5377358, b: 0.5377358, a: 1}
+  alternateHighColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &1102258791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25522,7 +25542,7 @@ GameObject:
   - component: {fileID: 1155923013}
   - component: {fileID: 1155923012}
   m_Layer: 5
-  m_Name: AlbedoFilterIcon
+  m_Name: SuitabilityFilterIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25567,7 +25587,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4712489938086643976, guid: c269d568e991fba4eb4e429690b70214, type: 3}
+  m_Sprite: {fileID: 1041049300823793300, guid: 205b37307672f70489c07aa041aa577e, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -29074,7 +29094,7 @@ MonoBehaviour:
   alternateMinValue: 0
   alternateOptimalValue: 0.3
   alternateMaxValue: 1
-  alternateTolerance: 0.1
+  alternateTolerance: 0.05
   alternateLowColor: {r: 0, g: 0, b: 0, a: 1}
   alternateOptimalColor: {r: 0, g: 1, b: 0, a: 1}
   alternateHighColor: {r: 1, g: 1, b: 1, a: 1}
@@ -42454,7 +42474,7 @@ PrefabInstance:
     - target: {fileID: 1899898031000000009, guid: 618367a2a36d2a542b52a0fce02dbdf2, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: e22aca49478a0844c879aaa4c0fab738, type: 3}
+      objectReference: {fileID: -1401450664915986264, guid: 809df2817cdea974f96a85714f9a1725, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45180,8 +45200,8 @@ MonoBehaviour:
   - {fileID: 1746810226}
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279053888
-  m_fontColor: {r: 0.25, g: 0.18, b: 0.05, a: 1}
+    rgba: 4286767614
+  m_fontColor: {r: 0.9960785, g: 0.882353, b: 0.50980395, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

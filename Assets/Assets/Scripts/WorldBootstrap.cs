@@ -44,7 +44,7 @@ namespace WorldSim
         [SerializeField] bool showTutorial;
 
         [Header("Evolution menu")]
-        [Tooltip("The EvolutionMenuRoot prefab (Images/UI ASSETS/Menu's). Spawned at start under the canvas of the " +
+        [Tooltip("The EvolutionMenuRoot prefab (Images/UI ASSETS/Prefabs). Spawned at start under the canvas of the " +
                  "scene's \"Evolution\" button; the upgrade delay is set on the prefab.")]
         [SerializeField] EvolutionMenu evolutionMenuPrefab;
 

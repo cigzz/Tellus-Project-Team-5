@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
-using UnityEngine.UI;
 
 namespace WorldSim
 {
@@ -10,7 +9,7 @@ namespace WorldSim
     // Only one plant can be placed; after that it spreads on its own. If the whole colony dies out, the player
     // can plant again (otherwise a dead planet could never be restarted).
     //
-    // A click is ignored, with a line in the Console saying why, when it lands on a button or slider, when the
+    // A click is ignored, with a line in the Console saying why, when any UI is in front of the map, when the
     // evolution menu is open, or when the tile is too harsh for a seedling to survive (that case also shows an
     // on-screen message and does NOT use up the seed). A valid tile is marked and moved beside a Yes/No menu first.
     public class PlantPlacer : MonoBehaviour
@@ -33,7 +32,8 @@ namespace WorldSim
         [SerializeField] float arrowGapInTiles = 0.5f;
 
         PlantModel model;
-        readonly List<RaycastResult> uiHits = new List<RaycastResult>();
+        readonly List<RaycastResult> pointerHits = new List<RaycastResult>();
+        int mapLayer;
         SpriteRenderer marker;
         PlantPlacerConfirmation confirmation;
         PlantPlacerNotification notification;
@@ -43,6 +43,7 @@ namespace WorldSim
 
         void Awake()
         {
+            mapLayer = LayerMask.NameToLayer("Map");
             CreateMarker();
 
             // Spawned from the prefabs so they are not kept in the scene. Each one hides itself in its own Awake.
@@ -195,34 +196,25 @@ namespace WorldSim
             return false;
         }
 
-        // Interactive controls and the field guide surface take priority over the map.
+        // Any UI in front of the map takes priority over it. The Main Camera's Physics 2D Raycaster (Event Mask: Map)
+        // adds the map to the EventSystem's hits, which are sorted front to back, so the map must be the first hit.
         internal bool PointerBlockedByUI(out string blocker)
         {
             blocker = null;
-
-            var menu = FindFirstObjectByType<EvolutionMenu>();
-            if (menu != null && menu.IsOpen)
-            {
-                blocker = "evolution menu";
-                return true;
-            }
 
             EventSystem es = EventSystem.current;
             if (es == null) return false;
 
             var data = new PointerEventData(es) { position = Input.mousePosition };
-            uiHits.Clear();
-            es.RaycastAll(data, uiHits);
-            foreach (RaycastResult hit in uiHits)
-            {
-                if (hit.gameObject.GetComponentInParent<Selectable>() != null ||
-                    hit.gameObject.GetComponentInParent<GameplayTutorial>() != null)
-                {
-                    blocker = hit.gameObject.name;
-                    return true;
-                }
-            }
-            return false;
+            pointerHits.Clear();
+            es.RaycastAll(data, pointerHits);
+            if (pointerHits.Count == 0) return false; // nothing under the pointer
+
+            GameObject frontHit = pointerHits[0].gameObject;
+            if (frontHit.layer == mapLayer) return false;
+
+            blocker = frontHit.name;
+            return true;
         }
     }
 }

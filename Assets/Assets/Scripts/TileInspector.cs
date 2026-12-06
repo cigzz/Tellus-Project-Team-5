@@ -146,7 +146,7 @@ namespace WorldSim
             return model != null && model.Stats.Coverage > 0f;
         }
 
-        // Same rules as planting: buttons, sliders, the field guide and the evolution menu win over the map.
+        // Same rules as planting: any UI in front of the map wins over it.
         bool ClickBlockedByUI()
         {
             return plantPlacer != null && plantPlacer.PointerBlockedByUI(out _);

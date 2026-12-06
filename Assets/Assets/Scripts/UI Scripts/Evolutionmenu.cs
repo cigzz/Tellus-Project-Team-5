@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using WorldSim;
 
-// The Evolution menu, driven by the EvolutionMenuRoot prefab (Images/UI ASSETS/Menu's). The prefab holds the layout and
+// The Evolution menu, driven by the EvolutionMenuRoot prefab (Images/UI ASSETS/Prefabs). The prefab holds the layout and
 // look; this script, on the prefab's root, finds its parts by name (Bind), wires the buttons and keeps the numbers live.
 // The player spends banked DNA segments to move the plant's four traits one tier at a time (rules in EvolutionModel,
 // PlantModel.cs). Changing a trait locks that trait, both + and -, for upgradeCooldownTicks simulation ticks.
