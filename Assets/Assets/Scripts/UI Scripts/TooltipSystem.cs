@@ -95,6 +95,22 @@ public class TooltipSystem : MonoBehaviour
 
     public static TooltipSystem Instance { get; private set; }
     public bool IsVisible => shownOwner != null;
+    const string EnabledPrefKey = "TooltipsEnabled";
+
+    // Static so the setting survives scene reloads, when the TooltipSystem object is recreated
+    static bool tooltipsEnabled = PlayerPrefs.GetInt(EnabledPrefKey, 1) == 1;
+    public static bool TooltipsEnabled => tooltipsEnabled;
+
+    public static void SetTooltipsEnabled(bool on)
+    {
+        tooltipsEnabled = on;
+        PlayerPrefs.SetInt(EnabledPrefKey, on ? 1 : 0);
+        PlayerPrefs.Save();
+
+        if (!on && Instance != null) Instance.Hide();
+    }
+
+    public static void ToggleTooltips() => SetTooltipsEnabled(!tooltipsEnabled);
 
     [SerializeField] float showDelay = 1.5f;  // seconds of hovering before the tooltip appears
     [SerializeField] float hideDelay = 0.5f;  // seconds the pointer can be off the target and tooltip before it closes
@@ -344,6 +360,13 @@ public class TooltipSystem : MonoBehaviour
     void Update()
     {
         if (panel == null || inputModule == null || Mouse.current == null) return;
+
+        // Tooltips turned off: close anything open and skip all hover logic
+        if (!tooltipsEnabled)
+        {
+            if (shownOwner != null || hoverOwner != null) Hide();
+            return;
+        }
 
         GameObject hovered = inputModule.GetLastRaycastResult(Mouse.current.deviceId).gameObject;
 
