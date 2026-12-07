@@ -10,12 +10,23 @@ namespace WorldSim
     // In-game narrator. Watches the simulation while the player plays and posts short messages on the right side of
     // the screen: what just happened ("First life!", "Drought is setting in") and what to do about it, including
     // which trait change to buy and whether it can be afforded yet.
+    // Every message is also written to a scrollable event log, stamped with the world clock time. The log builds
+    // inside a panel named EventLogPanel (or the Log Container field) when there is one, otherwise in the bottom-right.
     //
-    // No scene setup needed: it adds itself to any scene that has a WorldBootstrap. You can also drop it on a
-    // GameObject by hand. Set GameAdvisor.AutoCreate = false (e.g. from a settings menu) to turn it off.
+    // Setup: put this script on the root of your prefab, with this hierarchy:
+    //   Game Advisor        (Canvas, CanvasScaler, GraphicRaycaster, GameAdvisor)
+    //     Advisor Panel     (Image)
+    //       Accent          (Image)
+    //       Title           (TMP_Text)
+    //       Text            (TMP_Text)
+    // Save the prefab as Assets/Resources/GameAdvisor.prefab and it is spawned into any scene that has a
+    // WorldBootstrap. Or drop the prefab into a scene by hand. If no prefab is found, the UI is built in code.
+    // Set GameAdvisor.AutoCreate = false (e.g. from a settings menu) to turn it off.
     public sealed class GameAdvisor : MonoBehaviour
     {
         public static bool AutoCreate = true;
+        public static bool PopupsEnabled = true; // toggled by AdvisorPopupToggle; the event log keeps recording either way
+        const string PrefabResource = "GameAdvisor"; // Resources/GameAdvisor.prefab
 
         const float PollInterval = 0.5f;     // seconds between checks (real time, works while paused)
         const float MinShowTime = 6f;
@@ -23,6 +34,10 @@ namespace WorldSim
         const float FadeTime = 0.4f;
         const float ReminderCooldown = 60f;  // repeatable tips (unspent DNA, heat, cold...) wait at least this long
         const int MaxQueue = 4;
+
+        const int MaxLogEntries = 200;       // oldest log lines are dropped past this
+        const float LogFollowDistance = 30f; // pixels from the bottom that still count as "following" the log
+        const string LogContainerName = "EventLogPanel"; // name searched for when logContainer is empty
 
         enum Tone { Info, Good, Warning }
 
@@ -37,13 +52,42 @@ namespace WorldSim
         PlantPlacer planter;
         PlantModel model;
 
+        // --- canvas
+        [Header("Canvas")]
+        [SerializeField] int sortingOrder = 100; // raise this if tiles still draw over the popup. Must be higher than the grid's canvas
+
+        // --- popup references. Left empty, they are found by child name: Advisor Panel / Accent / Title / Text
+        [Header("Popup (auto-found by name if empty)")]
+        [SerializeField] Image panel;
+        [SerializeField] Image accent;
+        [SerializeField] TMP_Text titleText;
+        [SerializeField] TMP_Text bodyText;
+
+        // --- popup, only used when no prefab hierarchy is found and the popup is built in code
+        [Header("Popup (fallback only)")]
+        [SerializeField] Vector2 popupPosition = new Vector2(-480f, 40f); // offset from the right-middle anchor; more negative = further left
+        [SerializeField] Vector2 popupSize = new Vector2(560f, 230f);
+        [SerializeField] float titleFontSize = 30f;
+        [SerializeField] float bodyFontSize = 24f;
+        [SerializeField] float bodyFontMin = 17f;
+
         // --- UI
         CanvasGroup group;
-        Image panel, accent;
-        TMP_Text titleText, bodyText;
         readonly Queue<Message> queue = new Queue<Message>();
         float showUntil, fadeStart = -1f;
         bool showing;
+
+        // --- event log
+        [Header("Event Log")]
+        [SerializeField] bool includeDetailsInLog = false; // also writes each message's longer advice under its log line
+        // Optional: an existing panel in your own canvas to build the log inside. Leave empty to use the corner panel
+        [SerializeField] RectTransform logContainer;
+        [SerializeField] float logFontSize = 21f;
+        static readonly Color StampColor = new Color(0.62f, 0.72f, 0.72f);
+        ScrollRect logScroll;
+        TMP_Text logText;
+        readonly List<string> logLines = new List<string>();
+        bool scrollPending;
 
         // --- what has already been said
         readonly HashSet<string> said = new HashSet<string>();
@@ -69,9 +113,20 @@ namespace WorldSim
             if (boot == null || boot.gameObject.scene != scene) return;
             if (FindAnyObjectByType<GameAdvisor>() != null) return;
 
-            var go = new GameObject("Game Advisor", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            GameObject go;
+            GameAdvisor prefab = Resources.Load<GameAdvisor>(PrefabResource);
+            if (prefab != null)
+            {
+                go = Instantiate(prefab.gameObject);
+                go.name = "Game Advisor";
+            }
+            else
+            {
+                // no prefab in Resources: build a bare canvas and let BuildPanel create the popup in code
+                go = new GameObject("Game Advisor", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+                go.AddComponent<GameAdvisor>();
+            }
             SceneManager.MoveGameObjectToScene(go, scene);
-            go.AddComponent<GameAdvisor>();
         }
 
         void Start()
@@ -108,6 +163,17 @@ namespace WorldSim
             }
 
             Watch();
+        }
+
+        // Scrolls the log to its newest line once the layout has grown to fit it
+        void LateUpdate()
+        {
+            if (!scrollPending || logScroll == null) return;
+            scrollPending = false;
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(logText.rectTransform);
+            if (logText.rectTransform.rect.height > logScroll.viewport.rect.height)
+                logScroll.verticalNormalizedPosition = 0f;
         }
 
         void Watch()
@@ -313,12 +379,29 @@ namespace WorldSim
         {
             while (queue.Count >= MaxQueue) queue.Dequeue(); // stale tips make way for new ones
             queue.Enqueue(new Message { Title = title, Body = body, Tone = tone });
+            AddLogEntry(tone, title, body); // the log keeps everything, even tips the popup queue drops
             Debug.Log($"[Advisor] {title}: {body}");
         }
+
+        static Color ToneColor(Tone tone) =>
+            tone == Tone.Good ? new Color(0.55f, 0.88f, 0.56f)
+            : tone == Tone.Warning ? new Color(0.96f, 0.62f, 0.38f)
+            : new Color(0.55f, 0.78f, 0.92f);
 
         void UpdateDisplay()
         {
             if (group == null) return;
+
+            // Popups hidden: drop anything queued or on screen. Messages are still in the event log.
+            if (!PopupsEnabled)
+            {
+                queue.Clear();
+                showing = false;
+                fadeStart = -1f;
+                group.alpha = 0f;
+                return;
+            }
+
             float now = Time.unscaledTime;
 
             if (!showing && queue.Count > 0)
@@ -326,17 +409,14 @@ namespace WorldSim
                 Message m = queue.Dequeue();
                 titleText.text = m.Title;
                 bodyText.text = m.Body;
-                accent.color = m.Tone == Tone.Good ? new Color(0.55f, 0.88f, 0.56f)
-                             : m.Tone == Tone.Warning ? new Color(0.96f, 0.62f, 0.38f)
-                             : new Color(0.55f, 0.78f, 0.92f);
-                titleText.color = accent.color;
+                if (accent != null) accent.color = ToneColor(m.Tone);
+                titleText.color = ToneColor(m.Tone);
                 int words = m.Body.Split(' ').Length;
                 showUntil = now + Mathf.Max(MinShowTime, words * SecondsPerWord);
                 fadeStart = -1f;
                 showing = true;
             }
 
-            group.blocksRaycasts = showing; // an invisible panel must not swallow planting clicks
             if (!showing) { group.alpha = 0f; return; }
 
             // Fade in, hold, fade out. A queued message shortens the hold so nothing waits too long.
@@ -350,10 +430,28 @@ namespace WorldSim
             else group.alpha = Mathf.MoveTowards(group.alpha, 1f, Time.unscaledDeltaTime / FadeTime);
         }
 
-        // Click the panel to dismiss the current message.
-        void Dismiss()
+        // ------------------------------------------------------------------ event log
+
+        // Adds one line: the world clock time, then the message title. Follows the newest line unless the player has scrolled up.
+        void AddLogEntry(Tone tone, string title, string body)
         {
-            if (showing && fadeStart < 0f) fadeStart = Time.unscaledTime;
+            if (logText == null) return;
+
+            // read where the player is scrolled to before the text grows
+            float overflow = logText.rectTransform.rect.height - logScroll.viewport.rect.height;
+            bool following = overflow <= 1f || logScroll.verticalNormalizedPosition * overflow <= LogFollowDistance;
+
+            string stamp = WorldClock.Current != null ? WorldClock.Current.TimeString : "--:--:--";
+            string line = $"<color=#{ColorUtility.ToHtmlStringRGB(StampColor)}>{stamp}</color>  " +
+                $"<color=#{ColorUtility.ToHtmlStringRGB(ToneColor(tone))}>{title}</color>";
+            if (includeDetailsInLog)
+                line += $"\n<color=#{ColorUtility.ToHtmlStringRGB(StampColor)}>{body}</color>";
+
+            logLines.Add(line);
+            if (logLines.Count > MaxLogEntries) logLines.RemoveAt(0);
+            logText.text = string.Join("\n", logLines);
+
+            if (following) scrollPending = true; // LateUpdate scrolls down once the layout has resized
         }
 
         // ------------------------------------------------------------------ UI
@@ -364,33 +462,71 @@ namespace WorldSim
             if (canvas == null)
             {
                 canvas = gameObject.AddComponent<Canvas>();
-                gameObject.AddComponent<CanvasScaler>();
+                var newScaler = gameObject.AddComponent<CanvasScaler>();
+                newScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                newScaler.referenceResolution = new Vector2(1920f, 1080f);
+                newScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
                 gameObject.AddComponent<GraphicRaycaster>();
             }
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 60; // above the HUD and tutorial, below the end-game overlay
-            var scaler = GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-            panel = new GameObject("Advisor Panel", typeof(Image), typeof(CanvasGroup)).GetComponent<Image>();
-            panel.transform.SetParent(transform, false);
+            // Enforced even for a prefab's own canvas: overlay mode draws after every camera,
+            // and the sort order decides the stacking against other overlay canvases.
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.overrideSorting = true; // also covers the case where this canvas ends up nested under another
+            canvas.sortingOrder = sortingOrder;
+
+            // find the popup pieces by name unless they were assigned in the inspector
+            if (panel == null) panel = FindChild<Image>(transform, "Advisor Panel");
+            if (panel != null)
+            {
+                if (accent == null) accent = FindChild<Image>(panel.transform, "Accent");
+                if (titleText == null) titleText = FindChild<TMP_Text>(panel.transform, "Title");
+                if (bodyText == null) bodyText = FindChild<TMP_Text>(panel.transform, "Text");
+            }
+            if (panel == null || titleText == null || bodyText == null)
+            {
+                if (panel != null) Debug.LogWarning("[Advisor] Advisor Panel is missing a Title or Text child. Building the default popup instead.", this);
+                BuildDefaultPopup();
+            }
+
+            // the popup only fades in and out, so it must never catch clicks meant for the world
+            panel.raycastTarget = false;
+            if (accent != null) accent.raycastTarget = false;
+            titleText.raycastTarget = false;
+            bodyText.raycastTarget = false;
+
+            group = panel.GetComponent<CanvasGroup>();
+            if (group == null) group = panel.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = 0f;
+            group.blocksRaycasts = false;
+            group.interactable = false;
+
+            BuildLog();
+        }
+
+        // Finds a named child of a given component type, including inactive ones.
+        static T FindChild<T>(Transform root, string childName) where T : Component
+        {
+            foreach (T c in root.GetComponentsInChildren<T>(true))
+                if (c.name == childName && c.transform != root) return c;
+            return null;
+        }
+
+        // Fallback when the prefab hierarchy isn't there. Layout comes from the Popup (fallback only) fields.
+        void BuildDefaultPopup()
+        {
+            if (panel != null) Destroy(panel.gameObject);
+
+            panel = new GameObject("Advisor Panel", typeof(Image)).GetComponent<Image>();
             panel.color = new Color(0.055f, 0.105f, 0.105f, 0.94f);
             RectTransform rect = panel.rectTransform;
+            rect.SetParent(transform, false);
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0.5f);
-            rect.anchoredPosition = new Vector2(-24f, 40f);
-            rect.sizeDelta = new Vector2(460f, 190f);
-            group = panel.GetComponent<CanvasGroup>();
-            group.alpha = 0f;
-
-            var button = panel.gameObject.AddComponent<Button>();
-            button.transition = Selectable.Transition.None;
-            button.onClick.AddListener(Dismiss);
+            rect.anchoredPosition = popupPosition;
+            rect.sizeDelta = popupSize;
 
             accent = new GameObject("Accent", typeof(Image)).GetComponent<Image>();
             accent.transform.SetParent(rect, false);
-            accent.raycastTarget = false;
             RectTransform a = accent.rectTransform;
             a.anchorMin = new Vector2(0f, 0f);
             a.anchorMax = new Vector2(0f, 1f);
@@ -398,15 +534,131 @@ namespace WorldSim
             a.sizeDelta = new Vector2(6f, 0f);
             a.anchoredPosition = Vector2.zero;
 
-            titleText = AddLabel(rect, 25f, new Vector2(22f, -50f), new Vector2(-16f, -12f));
+            float titleHeight = titleFontSize * 1.5f;
+            titleText = AddLabel(rect, titleFontSize, new Vector2(22f, -(titleHeight + 12f)), new Vector2(-16f, -12f));
+            titleText.name = "Title";
             titleText.rectTransform.anchorMin = new Vector2(0f, 1f); // top strip only
             titleText.fontStyle = FontStyles.Bold;
             titleText.alignment = TextAlignmentOptions.TopLeft;
-            bodyText = AddLabel(rect, 19f, new Vector2(22f, 12f), new Vector2(-16f, -52f));
+
+            bodyText = AddLabel(rect, bodyFontSize, new Vector2(22f, 12f), new Vector2(-16f, -(titleHeight + 14f)));
+            bodyText.name = "Text";
             bodyText.alignment = TextAlignmentOptions.TopLeft;
             bodyText.enableAutoSizing = true;
-            bodyText.fontSizeMin = 14f;
-            bodyText.fontSizeMax = 19f;
+            bodyText.fontSizeMin = bodyFontMin;
+            bodyText.fontSizeMax = bodyFontSize;
+        }
+
+        // Finds a panel named EventLogPanel in this scene, so it works with the auto-created advisor too
+        RectTransform FindLogContainer()
+        {
+            foreach (RectTransform r in FindObjectsByType<RectTransform>(FindObjectsInactive.Include))
+                if (r.name == LogContainerName && r.gameObject.scene == gameObject.scene) return r;
+            return null;
+        }
+
+        // Scrollable event log. Mouse wheel, dragging, or the scrollbar all scroll it.
+        // Builds inside logContainer / EventLogPanel when one exists, otherwise in the bottom-right corner.
+        void BuildLog()
+        {
+            RectTransform host = logContainer != null ? logContainer : FindLogContainer();
+            bool inHost = host != null;
+
+            var root = new GameObject("Event Log", typeof(RectTransform), typeof(ScrollRect));
+            RectTransform rect = (RectTransform)root.transform;
+            float top; // space reserved above the text
+
+            if (inHost)
+            {
+                // fill the provided panel. Its own background and sprite stay as they are
+                rect.SetParent(host, false);
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = Vector2.zero;
+                rect.offsetMax = Vector2.zero;
+                root.AddComponent<LayoutElement>().ignoreLayout = true; // a Layout Group on the panel won't move it
+                top = 10f;
+            }
+            else
+            {
+                rect.SetParent(transform, false);
+                root.AddComponent<Image>().color = new Color(0.055f, 0.105f, 0.105f, 0.94f);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+                rect.anchoredPosition = new Vector2(-24f, 24f);
+                rect.sizeDelta = new Vector2(540f, 300f);
+                top = 40f;
+
+                // header strip along the top
+                TMP_Text header = AddLabel(rect, 22f, Vector2.zero, Vector2.zero);
+                RectTransform h = header.rectTransform;
+                h.anchorMin = new Vector2(0f, 1f);
+                h.anchorMax = Vector2.one;
+                h.offsetMin = new Vector2(14f, -36f);
+                h.offsetMax = new Vector2(-14f, -6f);
+                header.text = "Event log";
+                header.fontStyle = FontStyles.Bold;
+                header.color = StampColor;
+                header.alignment = TextAlignmentOptions.MidlineLeft;
+            }
+
+            // the viewport clips the text. Its clear image is what catches the mouse wheel and drags
+            Image viewImage = new GameObject("Log Viewport", typeof(Image), typeof(RectMask2D)).GetComponent<Image>();
+            viewImage.transform.SetParent(rect, false);
+            viewImage.color = Color.clear;
+            RectTransform viewport = viewImage.rectTransform;
+            viewport.anchorMin = Vector2.zero;
+            viewport.anchorMax = Vector2.one;
+            viewport.offsetMin = new Vector2(14f, 10f);
+            viewport.offsetMax = new Vector2(-24f, -top);
+
+            // one text object holds every line. It grows downward as lines are added
+            logText = new GameObject("Log Text", typeof(TextMeshProUGUI), typeof(ContentSizeFitter)).GetComponent<TextMeshProUGUI>();
+            logText.transform.SetParent(viewport, false);
+            logText.fontSize = logFontSize;
+            logText.alignment = TextAlignmentOptions.TopLeft;
+            logText.paragraphSpacing = 8f;
+            logText.raycastTarget = false;
+            logText.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            RectTransform content = logText.rectTransform;
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = Vector2.one;
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = Vector2.zero;
+
+            // slim scrollbar on the right edge. The ScrollRect sizes the handle
+            Image track = new GameObject("Log Scrollbar", typeof(Image), typeof(Scrollbar)).GetComponent<Image>();
+            track.transform.SetParent(rect, false);
+            track.color = new Color(1f, 1f, 1f, 0.08f);
+            RectTransform t = track.rectTransform;
+            t.anchorMin = new Vector2(1f, 0f);
+            t.anchorMax = Vector2.one;
+            t.pivot = new Vector2(1f, 0.5f);
+            t.offsetMin = new Vector2(-18f, 10f);
+            t.offsetMax = new Vector2(-8f, -top);
+
+            Image handle = new GameObject("Handle", typeof(Image)).GetComponent<Image>();
+            handle.transform.SetParent(t, false);
+            handle.color = new Color(1f, 1f, 1f, 0.35f);
+            handle.rectTransform.anchorMin = Vector2.zero;
+            handle.rectTransform.anchorMax = Vector2.one;
+            handle.rectTransform.offsetMin = Vector2.zero;
+            handle.rectTransform.offsetMax = Vector2.zero;
+
+            var bar = track.GetComponent<Scrollbar>();
+            bar.handleRect = handle.rectTransform;
+            bar.targetGraphic = handle;
+            bar.direction = Scrollbar.Direction.BottomToTop;
+
+            logScroll = root.GetComponent<ScrollRect>();
+            logScroll.viewport = viewport;
+            logScroll.content = content;
+            logScroll.horizontal = false;
+            logScroll.vertical = true;
+            logScroll.movementType = ScrollRect.MovementType.Clamped;
+            logScroll.scrollSensitivity = 30f;
+            logScroll.verticalScrollbar = bar;
+            logScroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
         }
 
         // Label stretched over the parent with the given edge offsets (min = left/bottom, max = right/top).

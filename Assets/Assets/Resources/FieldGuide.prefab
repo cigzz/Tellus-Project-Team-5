@@ -370,7 +370,7 @@ GameObject:
   - component: {fileID: 4610369457926916650}
   - component: {fileID: 6729537897374981994}
   m_Layer: 0
-  m_Name: Field Guide
+  m_Name: FieldGuide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -473,6 +473,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a2f0227c44a49e0a337dd8891849888, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.GameplayTutorial
+  guideCanvas: {fileID: 6811513690021072722}
+  panel: {fileID: 4477744639795299943}
+  title: {fileID: 4484425620124161119}
+  progress: {fileID: 4535774518340291093}
+  explanation: {fileID: 8638329108488493084}
+  legend: {fileID: 1239201723970653285}
+  readings: {fileID: 7503252029415931833}
+  instruction: {fileID: 5785376939249732525}
+  firstButton: {fileID: 8936500280220815986}
+  secondButton: {fileID: 7232397425972201013}
+  hideButton: {fileID: 3794513075975896305}
+  showButton: {fileID: 3491298071374387132}
 --- !u!1 &4098738915465071278
 GameObject:
   m_ObjectHideFlags: 0
@@ -1650,6 +1662,7 @@ GameObject:
   - component: {fileID: 5791840481067801807}
   - component: {fileID: 6967507570915598578}
   - component: {fileID: 3491298071374387132}
+  - component: {fileID: 735245371735806717}
   m_Layer: 0
   m_Name: Show guide
   m_TagString: Untagged
@@ -1759,6 +1772,30 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &735245371735806717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8252118099323317757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a2f0227c44a49e0a337dd8891849888, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldSim.GameplayTutorial
+  guideCanvas: {fileID: 0}
+  panel: {fileID: 0}
+  title: {fileID: 0}
+  progress: {fileID: 0}
+  explanation: {fileID: 0}
+  legend: {fileID: 0}
+  readings: {fileID: 0}
+  instruction: {fileID: 0}
+  firstButton: {fileID: 0}
+  secondButton: {fileID: 0}
+  hideButton: {fileID: 0}
+  showButton: {fileID: 0}
 --- !u!1 &8567508689657422767
 GameObject:
   m_ObjectHideFlags: 0

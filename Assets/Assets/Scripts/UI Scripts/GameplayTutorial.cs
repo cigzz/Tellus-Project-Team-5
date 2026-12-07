@@ -27,7 +27,7 @@ namespace WorldSim
         static readonly Color Muted = new Color(0.73f, 0.82f, 0.82f);
         static readonly Color Primary = new Color(0.17f, 0.36f, 0.29f);
         static readonly Color Secondary = new Color(0.16f, 0.24f, 0.26f);
- 
+
         // whole lotta declarations
         PlantPlacer planter;
         PlantModel model;
@@ -51,7 +51,7 @@ namespace WorldSim
         string experimentTitle;
         string experimentPrediction;
         PlantStats beforeChange;
-        PlantStats? afterChange; 
+        PlantStats? afterChange;
         int changeTick;
         bool showExperiment;
 
