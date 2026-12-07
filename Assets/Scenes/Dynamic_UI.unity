@@ -2622,7 +2622,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 175, y: 59.2}
+  m_AnchoredPosition: {x: 175, y: 47.9}
   m_SizeDelta: {x: 135, y: 85}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &111727216
@@ -3521,6 +3521,7 @@ GameObject:
   - component: {fileID: 168468602}
   - component: {fileID: 168468609}
   - component: {fileID: 168468610}
+  - component: {fileID: 168468611}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3971,6 +3972,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2079603506d340240b552909ecafc24d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+--- !u!114 &168468611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168468597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13ffb06a5ef38134ebffba58b6bb1638, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasSortingDebug
 --- !u!1 &173790636
 GameObject:
   m_ObjectHideFlags: 0
@@ -4945,7 +4958,7 @@ GameObject:
   - component: {fileID: 237700949}
   - component: {fileID: 237700947}
   - component: {fileID: 237700950}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: AudioButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5411,7 +5424,7 @@ GameObject:
   - component: {fileID: 242394973}
   - component: {fileID: 242394975}
   - component: {fileID: 242394974}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8869,7 +8882,7 @@ GameObject:
   m_Component:
   - component: {fileID: 441527109}
   m_Layer: 0
-  m_Name: Tile Display
+  m_Name: Region Info
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8906,7 +8919,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 443478715}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Setting Groups
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9086,7 +9099,7 @@ GameObject:
   - component: {fileID: 481299374}
   - component: {fileID: 481299376}
   - component: {fileID: 481299375}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: backdrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10491,7 +10504,7 @@ GameObject:
   - component: {fileID: 529242790}
   - component: {fileID: 529242792}
   - component: {fileID: 529242791}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Lower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10733,7 +10746,7 @@ GameObject:
   - component: {fileID: 553673656}
   - component: {fileID: 553673655}
   - component: {fileID: 553673654}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11059,7 +11072,7 @@ MonoBehaviour:
   onFinished:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1627843807}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -14450,7 +14463,7 @@ MonoBehaviour:
   onFinished:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1400983290}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -15954,7 +15967,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 802944637}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Frame/Header
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18319,7 +18332,6 @@ RectTransform:
   - {fileID: 1350876983}
   - {fileID: 505477545}
   - {fileID: 1273358044}
-  - {fileID: 932762434}
   - {fileID: 970074273}
   - {fileID: 1662162369}
   - {fileID: 2086388082}
@@ -18429,6 +18441,109 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 908870132}
   m_CullTransparentMesh: 1
+--- !u!1 &910420487
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 910420488}
+  - component: {fileID: 910420491}
+  - component: {fileID: 910420490}
+  - component: {fileID: 910420489}
+  m_Layer: 0
+  m_Name: Options Menu Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &910420488
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910420487}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 932762434}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &910420489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910420487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &910420490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910420487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &910420491
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910420487}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 20
+  m_TargetDisplay: 0
 --- !u!1 &921247956
 GameObject:
   m_ObjectHideFlags: 0
@@ -18617,7 +18732,7 @@ GameObject:
   - component: {fileID: 932762437}
   - component: {fileID: 932762436}
   - component: {fileID: 932762435}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Options Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18631,22 +18746,22 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 932762433}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 481299374}
   - {fileID: 802944637}
   - {fileID: 1811633726}
   - {fileID: 1974751486}
   - {fileID: 443478715}
-  m_Father: {fileID: 896810380}
+  m_Father: {fileID: 910420488}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 900, y: 680}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &932762435
 MonoBehaviour:
@@ -18702,15 +18817,15 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
-  m_OverridePixelPerfect: 0
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 1
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_TargetDisplay: 0
 --- !u!1 &935045398
 GameObject:
@@ -20199,7 +20314,7 @@ GameObject:
   - component: {fileID: 991035423}
   - component: {fileID: 991035422}
   - component: {fileID: 991035421}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21823,7 +21938,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 175, y: 59.2}
+  m_AnchoredPosition: {x: 175, y: 44.3}
   m_SizeDelta: {x: 135, y: 85}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1068393316
@@ -21846,10 +21961,10 @@ MonoBehaviour:
   onFinished:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1068393320}
-        m_TargetAssemblyTypeName: WorldSim.AdvisorPopupToggle, Assembly-CSharp
-        m_MethodName: Toggle
-        m_Mode: 1
+      - m_Target: {fileID: 2882390138434994372, guid: 0d4f22b607426834d91b97cb79c9340c, type: 3}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -23387,7 +23502,7 @@ GameObject:
   - component: {fileID: 1097457487}
   - component: {fileID: 1097457485}
   - component: {fileID: 1097457488}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Help Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28830,7 +28945,7 @@ GameObject:
   - component: {fileID: 1157564477}
   - component: {fileID: 1157564475}
   - component: {fileID: 1157564478}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: GameplayButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31749,7 +31864,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1327698775}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Help Pages
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33829,7 +33944,7 @@ GameObject:
   - component: {fileID: 1409196189}
   - component: {fileID: 1409196191}
   - component: {fileID: 1409196190}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35240,7 +35355,7 @@ GameObject:
   - component: {fileID: 1492524634}
   - component: {fileID: 1492524633}
   - component: {fileID: 1492524632}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38110,7 +38225,7 @@ GameObject:
   - component: {fileID: 1611809748}
   - component: {fileID: 1611809750}
   - component: {fileID: 1611809749}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42234,7 +42349,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0.27, y: 14.6}
+  m_AnchoredPosition: {x: 0.27, y: 214.42}
   m_SizeDelta: {x: 200.7, y: 50}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1811633727
@@ -43221,7 +43336,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Tile Display
+  m_text: Region Info
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -46132,7 +46247,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -88.3}
+  m_AnchoredPosition: {x: 0, y: -78.7}
   m_SizeDelta: {x: 836, y: 360.40002}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1974751485
@@ -46144,7 +46259,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1974751486}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Tabs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47283,7 +47398,7 @@ GameObject:
   - component: {fileID: 2024356449}
   - component: {fileID: 2024356451}
   - component: {fileID: 2024356450}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50222,4 +50337,5 @@ SceneRoots:
   - {fileID: 1133009693}
   - {fileID: 896810380}
   - {fileID: 705543666}
+  - {fileID: 910420488}
   - {fileID: 635418819}

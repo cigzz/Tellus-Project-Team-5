@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
 namespace WorldSim
@@ -11,9 +12,31 @@ namespace WorldSim
     // The world runs the simulation. This script reads its state and tells the player what to try.
     public sealed class GameplayTutorial : MonoBehaviour
     {
+        const string PrefabPath = "FieldGuide"; // Assets/Resources/FieldGuide.prefab
+
         const int GrowthUpdates = 6;          // growth updates to watch after planting
         const int ExperimentUpdates = 12;    // growth updates before saving the after reading
         const float RefreshInterval = 0.2f;  // seconds between refreshing the guide text
+
+        // The two sites in the "Where would you plant?" lesson.
+        // The readings text and the map search both use these, so they always agree
+        const float SiteATemp = 19f, SiteAWater = 0.45f;
+        const float SiteBTemp = 23f, SiteBWater = 0.92f;
+        const float TempTolerance = 1f;      // a 1 °C miss counts the same as a 0.1 water miss when picking the closest block
+        const float WaterTolerance = 0.1f;
+        const int SiteSize = 5;              // each site outline covers SiteSize x SiteSize tiles (keep this odd)
+        const int SiteRadius = SiteSize / 2;
+        const int SiteSpacing = 8;           // minimum tiles between the two site centers
+        const float MarkerThickness = 4f;    // outline width in canvas units
+        const float MarkerPulseSeconds = 1.6f; // one full red, black, red cycle
+        static readonly Color MarkerColor = Color.red;
+
+        // Call-to-action arrows. Each step lists the UI objects to point at, by name. The first one that is visible wins
+        static readonly CallToAction.Step TempFilterStep = new CallToAction.Step(CallToAction.Side.Auto, "TempFilterButton", "Show/Hide");
+        static readonly CallToAction.Step WaterFilterStep = new CallToAction.Step(CallToAction.Side.Auto, "WaterFilterButton", "Show/Hide");
+        static readonly CallToAction.Step AlbedoFilterStep = new CallToAction.Step(CallToAction.Side.Auto, "AlbedoFilterButton", "Show/Hide");
+        static readonly CallToAction.Step TickStep = new CallToAction.Step(CallToAction.Side.Below, "Tick scroll bar");
+        static readonly CallToAction.Step TraitsStep = new CallToAction.Step(CallToAction.Side.Auto, "TraitsButton");
 
         // stores for lesson order and holds it for the lesson number display
         enum Lesson { Survey, ChooseSite, Seed, Growth, Dna, Tradeoff, Monitor }
@@ -22,11 +45,23 @@ namespace WorldSim
         [System.Flags]
         enum Surveyed { None = 0, Temperature = 1, Water = 2, Albedo = 4, All = Temperature | Water | Albedo }
 
+        // Only used when the prefab is missing and the panel is built in code
         static readonly Color Surface = new Color(0.045f, 0.09f, 0.095f, 0.98f);
         static readonly Color Accent = new Color(0.66f, 0.91f, 0.75f);
         static readonly Color Muted = new Color(0.73f, 0.82f, 0.82f);
         static readonly Color Primary = new Color(0.17f, 0.36f, 0.29f);
         static readonly Color Secondary = new Color(0.16f, 0.24f, 0.26f);
+
+        // UI references. Assign these on the FieldGuide prefab.
+        // showButton must sit outside panel, directly under the root canvas, so it stays visible when the panel hides
+        [Header("UI (assign on the FieldGuide prefab)")]
+        [SerializeField] RectTransform panel;
+        [SerializeField] Canvas guideCanvas;
+        [SerializeField] TMP_Text title, progress, explanation, legend, readings, instruction;
+        [SerializeField] Button firstButton, secondButton, hideButton, showButton;
+
+        [Header("Site outlines")]
+        [SerializeField] bool flipMapRows; // turn on if the A/B outlines appear upside down compared to the map
 
         // whole lotta declarations
         PlantPlacer planter;
@@ -55,10 +90,19 @@ namespace WorldSim
         int changeTick;
         bool showExperiment;
 
-        RectTransform panel;
-        Canvas guideCanvas;
-        TMP_Text title, progress, explanation, legend, readings, instruction;
-        Button firstButton, secondButton, showButton;
+        // Site A/B outlines on the map for the choose-a-site lesson
+        Tilemap tilemap;
+        Vector2Int tileOrigin;       // cell of the grid's tile 0, taken from the tilemap bounds
+        int gridHeight;
+        Vector2Int siteA, siteB;     // center tile of each site block
+        bool sitesSearched, sitesValid;
+        RectTransform markerRoot, markerA, markerB;
+        Graphic[] markerGraphics;    // every edge and letter, so the pulse can recolor them together
+
+        // Call-to-action arrow
+        CallToAction callToAction;
+        bool openedTraits;           // set once the player opens Traits during the DNA lesson
+
         string firstOption, secondOption;
         bool collapsed;
         float nextRefresh;
@@ -69,10 +113,24 @@ namespace WorldSim
             if (!world.TryGetComponent(out PlantPlacer planter) || !planter.isActiveAndEnabled)
                 return;
 
-            var overlay = new GameObject("Field Guide", typeof(RectTransform),
-                typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            SceneManager.MoveGameObjectToScene(overlay, world.gameObject.scene);
-            var guide = overlay.AddComponent<GameplayTutorial>();
+            GameplayTutorial guide;
+            GameplayTutorial prefab = Resources.Load<GameplayTutorial>(PrefabPath);
+            if (prefab != null)
+            {
+                guide = Instantiate(prefab);
+                guide.name = "Field Guide";
+                SceneManager.MoveGameObjectToScene(guide.gameObject, world.gameObject.scene);
+            }
+            else
+            {
+                // Fallback: the old code-built panel
+                Debug.LogWarning("GameplayTutorial: FieldGuide prefab not found in Resources, building default panel.");
+                var overlay = new GameObject("Field Guide", typeof(RectTransform),
+                    typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+                SceneManager.MoveGameObjectToScene(overlay, world.gameObject.scene);
+                guide = overlay.AddComponent<GameplayTutorial>();
+            }
+
             guide.planter = planter;
             guide.model = world.Model;
             guide.ticks = world.GetComponent<TickEngine>();
@@ -82,7 +140,7 @@ namespace WorldSim
             // The menu can start hidden
             foreach (var menu in FindObjectsByType<TraitsMenu>(FindObjectsInactive.Include))
             {
-                if (menu.gameObject.scene != overlay.scene) continue;
+                if (menu.gameObject.scene != guide.gameObject.scene) continue;
                 guide.traitsMenu = menu;
                 break;
             }
@@ -93,7 +151,11 @@ namespace WorldSim
 
             guide.model.TraitUpgrades.Changed += guide.OnTraitChanged;
             FieldViewToggle.FilterToggled += guide.OnFilterToggled;
-            guide.BuildPanel();
+
+            if (guide.panel != null) guide.WirePrefab(); // prefab path: references were assigned in the Inspector
+            else guide.BuildPanel();                     // fallback path
+
+            guide.callToAction = CallToAction.Create(guide.guideCanvas);
             guide.ShowLesson(Lesson.Survey);
         }
 
@@ -162,6 +224,13 @@ namespace WorldSim
                     afterChange = model.Stats;
             }
 
+            // opening Traits during the DNA lesson completes its arrow
+            if (lesson == Lesson.Dna && traitsMenu != null && traitsMenu.IsOpen) openedTraits = true;
+
+            // runs every frame so the outlines stay on their tiles when the camera moves
+            UpdateSiteMarkers();
+            UpdateCallToAction();
+
             bool wasVisible = guideCanvas.enabled;
             guideCanvas.enabled = traitsMenu == null || !traitsMenu.IsOpen;
             if (collapsed || !guideCanvas.enabled || (wasVisible && Time.unscaledTime < nextRefresh)) return;
@@ -180,6 +249,7 @@ namespace WorldSim
             lesson = next;
             answered = false;
             answerFeedback = null;
+            openedTraits = false;
             // used to detect speed up/slowdown lesson completion
             if (next == Lesson.Growth)
             {
@@ -196,7 +266,11 @@ namespace WorldSim
         {
             // even when paused it can still update because real time
             nextRefresh = Time.unscaledTime + RefreshInterval;
-            progress.text = lesson == Lesson.Monitor ? "Live field guide" : $"Lesson {(int)lesson + 1} of {(int)Lesson.Monitor}";
+
+            // the lesson counter is hidden entirely once the lessons are done
+            progress.gameObject.SetActive(lesson != Lesson.Monitor);
+            if (lesson != Lesson.Monitor) progress.text = $"{(int)lesson + 1} / {(int)Lesson.Monitor}";
+
             legend.text = activeFilter switch
             {
                 Surveyed.Temperature => "Temperature   |   Blue-purple = cold   •   Green = mild   •   Red = hot",
@@ -215,7 +289,7 @@ namespace WorldSim
                 case Lesson.ChooseSite:
                     ShowQuestion("Where would you plant?",
                         "Both sites have mild temperatures. Light, humidity, and CO2 are the same. Which site would you try first?",
-                        "Site A   19 °C, water 0.45\nSite B   23 °C, water 0.92",
+                        $"Site A   {SiteATemp:0} °C, water {SiteAWater:0.00}\nSite B   {SiteBTemp:0} °C, water {SiteBWater:0.00}",
                         "Plant at Site A", "Plant at Site B");
                     break;
                 case Lesson.Seed:
@@ -506,13 +580,275 @@ namespace WorldSim
             if (!hide) Refresh();
         }
 
+        // ---------- Call-to-action arrows ----------
+
+        // Which UI element the player should be pointed at right now, or null for none
+        CallToAction.Step CurrentStep()
+        {
+            switch (lesson)
+            {
+                case Lesson.Survey:
+                    // one filter at a time: Temperature, then Water, then Albedo
+                    if ((surveyed & Surveyed.Temperature) == 0) return TempFilterStep;
+                    if ((surveyed & Surveyed.Water) == 0) return WaterFilterStep;
+                    if ((surveyed & Surveyed.Albedo) == 0) return AlbedoFilterStep;
+                    return null;
+                case Lesson.Growth:
+                    return usedTimeControls ? null : TickStep;
+                case Lesson.Dna:
+                    return openedTraits ? null : TraitsStep;
+                default:
+                    return null;
+            }
+        }
+
+        void UpdateCallToAction()
+        {
+            if (callToAction == null) return;
+
+            CallToAction.Step step = collapsed ? null : CurrentStep();
+            if (step != null) callToAction.Show(step);
+            else callToAction.Hide();
+        }
+
+        // ---------- Site A / B outlines ----------
+
+        // Shows or hides the outlines and keeps them on their tiles. Only visible during the choose-a-site lesson
+        void UpdateSiteMarkers()
+        {
+            bool show = lesson == Lesson.ChooseSite && !collapsed && FindSites() && Camera.main != null;
+
+            if (markerRoot == null)
+            {
+                if (!show) return;
+                BuildSiteMarkers();
+            }
+
+            if (markerRoot.gameObject.activeSelf != show) markerRoot.gameObject.SetActive(show);
+            if (!show) return;
+
+            PlaceMarker(markerA, siteA);
+            PlaceMarker(markerB, siteB);
+
+            // flash red, fade to black, fade back to red (unscaled time so it keeps pulsing while paused)
+            float pulse = 0.5f + 0.5f * Mathf.Cos(Time.unscaledTime * Mathf.PI * 2f / MarkerPulseSeconds);
+            Color color = Color.Lerp(Color.black, MarkerColor, pulse);
+            foreach (Graphic g in markerGraphics) g.color = color;
+        }
+
+        // Searches the map once for the SiteSize x SiteSize blocks closest to the stats listed in the lesson
+        bool FindSites()
+        {
+            if (sitesSearched) return sitesValid;
+            sitesSearched = true;
+
+            tilemap = FindMapTilemap();
+            if (tilemap == null)
+            {
+                Debug.LogWarning("GameplayTutorial: no Tilemap found, so the Site A/B outlines can't be placed.");
+                return false;
+            }
+
+            WorldGrid grid = ticks.Grid;
+            gridHeight = grid.Height;
+            Vector3Int boundsMin = tilemap.cellBounds.min;
+            tileOrigin = new Vector2Int(boundsMin.x, boundsMin.y);
+
+            // declared up front because the second search is skipped when the first fails
+            float aTemp = 0f, aWater = 0f, bTemp = 0f, bWater = 0f;
+            sitesValid = TryFindSite(grid, SiteATemp, SiteAWater, null, out siteA, out aTemp, out aWater)
+                      && TryFindSite(grid, SiteBTemp, SiteBWater, siteA, out siteB, out bTemp, out bWater);
+
+            if (sitesValid)
+                Debug.Log($"GameplayTutorial: Site A at {siteA.x}, {siteA.y} averages {aTemp:0.0} °C, water {aWater:0.00}. " +
+                          $"Site B at {siteB.x}, {siteB.y} averages {bTemp:0.0} °C, water {bWater:0.00}.");
+            else
+                Debug.LogWarning("GameplayTutorial: couldn't find two blocks for the Site A/B outlines.");
+
+            return sitesValid;
+        }
+
+        // Picks the tilemap that covers the most cells, in this guide's scene
+        Tilemap FindMapTilemap()
+        {
+            Tilemap best = null;
+            int bestCells = 0;
+            foreach (Tilemap t in FindObjectsByType<Tilemap>(FindObjectsInactive.Include))
+            {
+                if (t.gameObject.scene != gameObject.scene) continue;
+                BoundsInt b = t.cellBounds;
+                int cells = b.size.x * b.size.y;
+                if (cells > bestCells)
+                {
+                    best = t;
+                    bestCells = cells;
+                }
+            }
+            return best;
+        }
+
+        // Scores every SiteSize x SiteSize block by how far its average temperature and water are from the targets,
+        // with a small pull toward the middle of the map so both blocks stay on screen
+        static bool TryFindSite(WorldGrid grid, float targetTemp, float targetWater, Vector2Int? avoid,
+            out Vector2Int site, out float siteTemp, out float siteWater)
+        {
+            site = default;
+            siteTemp = siteWater = 0f;
+
+            var temperature = grid.GetField("temperature");
+            var water = grid.GetField("water");
+            int width = grid.Width, height = grid.Height;
+
+            float bestScore = float.MaxValue;
+            bool found = false;
+
+            for (int y = SiteRadius; y < height - SiteRadius; y++)
+            {
+                for (int x = SiteRadius; x < width - SiteRadius; x++)
+                {
+                    // keep the second site clear of the first
+                    if (avoid.HasValue &&
+                        Mathf.Max(Mathf.Abs(x - avoid.Value.x), Mathf.Abs(y - avoid.Value.y)) < SiteSpacing)
+                        continue;
+
+                    float t = 0f, w = 0f;
+                    for (int dy = -SiteRadius; dy <= SiteRadius; dy++)
+                    {
+                        for (int dx = -SiteRadius; dx <= SiteRadius; dx++)
+                        {
+                            int i = (y + dy) * width + (x + dx);
+                            t += temperature[i];
+                            w += water[i];
+                        }
+                    }
+                    t /= SiteSize * SiteSize;
+                    w /= SiteSize * SiteSize;
+
+                    float dT = (t - targetTemp) / TempTolerance;
+                    float dW = (w - targetWater) / WaterTolerance;
+                    float cx = (x - width * 0.5f) / width;
+                    float cy = (y - height * 0.5f) / height;
+                    float score = dT * dT + dW * dW + 2f * (cx * cx + cy * cy);
+
+                    if (score < bestScore)
+                    {
+                        bestScore = score;
+                        site = new Vector2Int(x, y);
+                        siteTemp = t;
+                        siteWater = w;
+                        found = true;
+                    }
+                }
+            }
+            return found;
+        }
+
+        // Builds both outlines under the guide canvas, behind the guide panel
+        void BuildSiteMarkers()
+        {
+            var go = new GameObject("Site Markers", typeof(RectTransform));
+            markerRoot = (RectTransform)go.transform;
+            markerRoot.SetParent(guideCanvas.transform, false);
+            markerRoot.anchorMin = Vector2.zero;
+            markerRoot.anchorMax = Vector2.one;
+            markerRoot.offsetMin = markerRoot.offsetMax = Vector2.zero;
+            markerRoot.SetAsFirstSibling(); // draws under the panel and buttons
+
+            markerA = BuildMarker(markerRoot, "A");
+            markerB = BuildMarker(markerRoot, "B");
+            markerGraphics = markerRoot.GetComponentsInChildren<Graphic>(true);
+        }
+
+        // One outline: four edge images and a letter above the top edge
+        static RectTransform BuildMarker(Transform parent, string letter)
+        {
+            var root = (RectTransform)new GameObject($"Site {letter}", typeof(RectTransform)).transform;
+            root.SetParent(parent, false);
+            root.anchorMin = root.anchorMax = root.pivot = new Vector2(0.5f, 0.5f);
+
+            const float t = MarkerThickness;
+            AddEdge(root, "Top", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, t));
+            AddEdge(root, "Bottom", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, t));
+            AddEdge(root, "Left", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(t, 0f));
+            AddEdge(root, "Right", new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(1f, 0.5f), new Vector2(t, 0f));
+
+            TMP_Text label = AddLabel(root, "Letter", 34f, 0f, 0f, 60f, 40f, MarkerColor);
+            label.text = letter;
+            label.fontStyle = FontStyles.Bold;
+            label.alignment = TextAlignmentOptions.Center;
+            RectTransform r = label.rectTransform;
+            r.anchorMin = r.anchorMax = new Vector2(0.5f, 1f);
+            r.pivot = new Vector2(0.5f, 0f);
+            r.anchoredPosition = new Vector2(0f, 4f);
+            r.sizeDelta = new Vector2(60f, 40f);
+
+            return root;
+        }
+
+        static void AddEdge(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 size)
+        {
+            Image edge = AddImage(parent, name, MarkerColor);
+            edge.raycastTarget = false;
+            RectTransform r = edge.rectTransform;
+            r.anchorMin = anchorMin;
+            r.anchorMax = anchorMax;
+            r.pivot = pivot;
+            r.anchoredPosition = Vector2.zero;
+            r.sizeDelta = size;
+        }
+
+        // Converts a SiteSize x SiteSize block (centered on site) from tile coordinates to screen, then to canvas space
+        void PlaceMarker(RectTransform marker, Vector2Int site)
+        {
+            // lower-left tile of the block, flipped if the map's rows run the other way
+            int row = flipMapRows ? gridHeight - 1 - site.y - SiteRadius : site.y - SiteRadius;
+            var cell = new Vector3Int(tileOrigin.x + site.x - SiteRadius, tileOrigin.y + row, 0);
+
+            Camera cam = Camera.main;
+            Vector2 s0 = cam.WorldToScreenPoint(tilemap.CellToWorld(cell));
+            Vector2 s1 = cam.WorldToScreenPoint(tilemap.CellToWorld(cell + new Vector3Int(SiteSize, SiteSize, 0)));
+
+            // the guide canvas is screen space overlay, so no camera is passed
+            var canvasRect = (RectTransform)guideCanvas.transform;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, s0, null, out Vector2 l0);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, s1, null, out Vector2 l1);
+
+            Vector2 min = Vector2.Min(l0, l1);
+            Vector2 max = Vector2.Max(l0, l1);
+            marker.anchoredPosition = (min + max) * 0.5f;
+            marker.sizeDelta = max - min;
+        }
+
+        // Hooks the script up to the UI already built on the prefab
+        // Layout, fonts and colors all come from the prefab, so edit them there
+        void WirePrefab()
+        {
+            if (guideCanvas == null)
+                guideCanvas = GetComponent<Canvas>();
+
+            guideCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            guideCanvas.overrideSorting = true;
+            guideCanvas.sortingOrder = 10;
+
+            firstButton.onClick.AddListener(SelectFirst);
+            secondButton.onClick.AddListener(SelectSecond);
+
+            if (hideButton != null)
+                hideButton.onClick.AddListener(() => SetCollapsed(true));
+
+            showButton.onClick.AddListener(() => SetCollapsed(false));
+            showButton.gameObject.SetActive(false);
+        }
+
+        // FALLBACK ONLY: builds the default panel in code when the FieldGuide prefab is missing
         // edit panel layout and font sizes here
         void BuildPanel()
         {
             // draw over the map and scale the guide for different screen sizes
             guideCanvas = GetComponent<Canvas>();
             guideCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            guideCanvas.sortingOrder = 50;
+            guideCanvas.overrideSorting = true;
+            guideCanvas.sortingOrder = 10;
             var scaler = GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -541,7 +877,8 @@ namespace WorldSim
 
             firstButton = AddButton(panel, "Primary action", 24f, 12f, 250f, Primary, SelectFirst);
             secondButton = AddButton(panel, "Secondary action", 286f, 12f, 250f, Secondary, SelectSecond);
-            SetButton(AddButton(panel, "Hide guide", 713f, 12f, 113f, Secondary, () => SetCollapsed(true)), "Hide");
+            hideButton = AddButton(panel, "Hide guide", 713f, 12f, 113f, Secondary, () => SetCollapsed(true));
+            SetButton(hideButton, "Hide");
 
             // put the reopen button outside the panel so hiding the panel does not hide the button
             showButton = AddButton(transform, "Show guide", 0f, 24f, 182f, Primary, () => SetCollapsed(false));

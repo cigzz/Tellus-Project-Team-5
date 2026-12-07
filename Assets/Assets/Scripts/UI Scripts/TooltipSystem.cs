@@ -27,7 +27,7 @@ public class TooltipSystem : MonoBehaviour
     // Page names under Options Menu > Setting Groups > Help Pages. NoPage hides the right-click hint
     const string GagesPage = "Gages";
     const string FiltersPage = "Filters";
-    const string TileDisplayPage = "Tile Display";
+    const string RegionInfo = "Region Info";
     const string TraitsPage = "Traits";
     const string EventsPage = "Events";
     const string NoPage = "";
@@ -53,10 +53,10 @@ public class TooltipSystem : MonoBehaviour
             GagesPage),
         new Entry("InspectBar", "Region Info",
             "Hover over a tile to see its conditions. Every spot on the planet is different, so check where your plants are struggling.",
-            TileDisplayPage),
+            RegionInfo),
         new Entry("RegionInfoIcon", "Region Info",
             "Hover over a tile to see its conditions. Every spot on the planet is different, so check where your plants are struggling.",
-            TileDisplayPage),
+            RegionInfo),
         new Entry("Show/Hide", "Map Filters",
             "Open or close the map filters.",
             FiltersPage),
@@ -128,6 +128,7 @@ public class TooltipSystem : MonoBehaviour
     // Options Menu objects used to open a guide page
     Transform optionsMenu, helpPages, guidePage;
     SquashStretchButton helpTabButton;
+    // Keyed by Key(pageName) so "Region Info", "RegionInfo" and "region info " all match
     readonly Dictionary<string, SquashStretchButton> tocButtons = new Dictionary<string, SquashStretchButton>();
 
     readonly Dictionary<string, Entry> entriesByName = new Dictionary<string, Entry>();
@@ -138,6 +139,10 @@ public class TooltipSystem : MonoBehaviour
     GameObject shownOwner;   // object whose tooltip is open
     Entry hoverEntry;
     float hoverTime, awayTime;
+
+    // Ignores case, spaces and underscores so "Region Info", "RegionInfo" and "region_info " all match
+    static string Key(string s) =>
+        string.IsNullOrEmpty(s) ? "" : s.Replace(" ", "").Replace("_", "").Trim().ToLowerInvariant();
 
     // Rebind tooltips when starting or restarting a gameplay scene.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -305,16 +310,54 @@ public class TooltipSystem : MonoBehaviour
 
         // Each table of contents entry is named after its page
         Transform toc = FindChild(optionsMenu, "Setting Groups", "Help", "TOC");
-        if (toc == null) return;
+        if (toc == null)
+        {
+            Debug.LogWarning("TooltipSystem: Options Menu > Setting Groups > Help > TOC not found.");
+            return;
+        }
+
         foreach (SquashStretchButton entry in toc.GetComponentsInChildren<SquashStretchButton>(true))
-            tocButtons[entry.transform.parent.name] = entry;
+        {
+            // Register under the button's own name and every ancestor up to the TOC,
+            // so the entry is found however deeply it is nested
+            for (Transform t = entry.transform; t != null && t != toc; t = t.parent)
+            {
+                string k = Key(t.name);
+                if (!tocButtons.ContainsKey(k)) tocButtons[k] = entry;
+            }
+        }
+
+        Debug.Log("[Tooltip] TOC keys: " + string.Join(", ", tocButtons.Keys));
     }
 
     // Links the tooltip to the entry's Help Page, and hides the right-click hint when there is no page
     void ConfigureGuideLink(string pageName)
     {
-        bool hasPage = !string.IsNullOrEmpty(pageName) && helpTabButton != null && tocButtons.ContainsKey(pageName);
-        guidePage = hasPage ? FindChild(helpPages, pageName) : null;
+        guidePage = null;
+
+        if (!string.IsNullOrEmpty(pageName) && helpTabButton != null && helpPages != null)
+        {
+            // Find the page ignoring case/spaces
+            foreach (Transform page in helpPages)
+            {
+                if (Key(page.name) == Key(pageName))
+                {
+                    guidePage = page;
+                    break;
+                }
+            }
+
+            if (guidePage == null)
+            {
+                Debug.LogWarning($"TooltipSystem: no page named '{pageName}' under Help Pages.");
+            }
+            else if (!tocButtons.ContainsKey(Key(guidePage.name)))
+            {
+                Debug.LogWarning($"TooltipSystem: no TOC entry whose parent is named '{pageName}'.");
+                guidePage = null;
+            }
+        }
+
         hint.SetActive(guidePage != null);
     }
 
@@ -330,7 +373,7 @@ public class TooltipSystem : MonoBehaviour
 
         SetActive(optionsMenu, true);
         helpTabButton.onFinished.Invoke();
-        tocButtons[guidePage.name].onFinished.Invoke();
+        tocButtons[Key(guidePage.name)].onFinished.Invoke();
 
         Hide();
     }
@@ -427,6 +470,7 @@ public class TooltipSystem : MonoBehaviour
     // Shows the header and, when a guide page is linked, the right-click hint. The body is only used by the guide
     void Display(GameObject owner, Entry entry)
     {
+        Debug.Log($"Tooltip owner='{owner.name}' title='{entry.title}' helpPage='{entry.helpPage}'", owner);
         shownOwner = owner;
         awayTime = 0f;
 

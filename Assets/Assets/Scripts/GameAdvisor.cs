@@ -54,7 +54,7 @@ namespace WorldSim
 
         // --- canvas
         [Header("Canvas")]
-        [SerializeField] int sortingOrder = 100; // raise this if tiles still draw over the popup. Must be higher than the grid's canvas
+        [SerializeField] int sortingOrder = 10; // raise this if tiles still draw over the popup. Must be higher than the grid's canvas
 
         // --- popup references. Left empty, they are found by child name: Advisor Panel / Accent / Title / Text
         [Header("Popup (auto-found by name if empty)")]

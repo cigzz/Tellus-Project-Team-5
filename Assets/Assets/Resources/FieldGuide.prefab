@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2337614833680330267}
   - component: {fileID: 7697105586250414733}
   - component: {fileID: 5509174715500538196}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148,13 +148,13 @@ GameObject:
   - component: {fileID: 1227282673760290327}
   - component: {fileID: 7381160831731881734}
   - component: {fileID: 992818471087936882}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Top border
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1227282673760290327
 RectTransform:
   m_ObjectHideFlags: 0
@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 4089880858492701632}
   - component: {fileID: 8936500280220815986}
   - component: {fileID: 3289207972147719918}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Primary action
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -369,7 +369,7 @@ GameObject:
   - component: {fileID: 1293223484809591255}
   - component: {fileID: 4610369457926916650}
   - component: {fileID: 6729537897374981994}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FieldGuide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -419,7 +419,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 50
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &1293223484809591255
 MonoBehaviour:
@@ -473,8 +473,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a2f0227c44a49e0a337dd8891849888, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.GameplayTutorial
-  guideCanvas: {fileID: 6811513690021072722}
   panel: {fileID: 4477744639795299943}
+  guideCanvas: {fileID: 6811513690021072722}
   title: {fileID: 4484425620124161119}
   progress: {fileID: 4535774518340291093}
   explanation: {fileID: 8638329108488493084}
@@ -485,6 +485,7 @@ MonoBehaviour:
   secondButton: {fileID: 7232397425972201013}
   hideButton: {fileID: 3794513075975896305}
   showButton: {fileID: 3491298071374387132}
+  flipMapRows: 0
 --- !u!1 &4098738915465071278
 GameObject:
   m_ObjectHideFlags: 0
@@ -496,7 +497,7 @@ GameObject:
   - component: {fileID: 8050154432030827340}
   - component: {fileID: 6432557149384798681}
   - component: {fileID: 4484425620124161119}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Lesson title
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -519,7 +520,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 41.2, y: 312.5}
+  m_AnchoredPosition: {x: 41.2, y: 304.8}
   m_SizeDelta: {x: 667.5, y: 43}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &6432557149384798681
@@ -577,8 +578,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44.3
-  m_fontSizeBase: 44.3
+  m_fontSize: 42.1
+  m_fontSizeBase: 42.1
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -633,7 +634,7 @@ GameObject:
   - component: {fileID: 3271665051069465957}
   - component: {fileID: 4437164393690141732}
   - component: {fileID: 5785376939249732525}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Next action
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -770,7 +771,7 @@ GameObject:
   - component: {fileID: 4477744639795299943}
   - component: {fileID: 925430068041210995}
   - component: {fileID: 8727071874017305435}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Field Guide Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -827,7 +828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.9019608}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -855,7 +856,7 @@ GameObject:
   - component: {fileID: 2600804068209140108}
   - component: {fileID: 7846865239620990747}
   - component: {fileID: 8951081968804891882}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -992,7 +993,7 @@ GameObject:
   - component: {fileID: 607619808777993911}
   - component: {fileID: 7187976788994634718}
   - component: {fileID: 2613085399948889898}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1129,7 +1130,7 @@ GameObject:
   - component: {fileID: 439305286281276630}
   - component: {fileID: 646596752928222556}
   - component: {fileID: 7503252029415931833}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Readings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1267,7 +1268,7 @@ GameObject:
   - component: {fileID: 1741166671826068673}
   - component: {fileID: 6619159242521261871}
   - component: {fileID: 3794513075975896305}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Hide guide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1387,7 +1388,7 @@ GameObject:
   - component: {fileID: 8886804461866932559}
   - component: {fileID: 1450298162576112145}
   - component: {fileID: 8638329108488493084}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Explanation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1524,7 +1525,7 @@ GameObject:
   - component: {fileID: 8559149051785451039}
   - component: {fileID: 4397480798549238283}
   - component: {fileID: 9185674445258364963}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1663,7 +1664,7 @@ GameObject:
   - component: {fileID: 6967507570915598578}
   - component: {fileID: 3491298071374387132}
   - component: {fileID: 735245371735806717}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Show guide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1784,8 +1785,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a2f0227c44a49e0a337dd8891849888, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.GameplayTutorial
-  guideCanvas: {fileID: 0}
   panel: {fileID: 0}
+  guideCanvas: {fileID: 0}
   title: {fileID: 0}
   progress: {fileID: 0}
   explanation: {fileID: 0}
@@ -1796,6 +1797,7 @@ MonoBehaviour:
   secondButton: {fileID: 0}
   hideButton: {fileID: 0}
   showButton: {fileID: 0}
+  flipMapRows: 0
 --- !u!1 &8567508689657422767
 GameObject:
   m_ObjectHideFlags: 0
@@ -1809,7 +1811,7 @@ GameObject:
   - component: {fileID: 3174861024552333913}
   - component: {fileID: 7232397425972201013}
   - component: {fileID: 4578183800718248270}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Secondary action
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1951,7 +1953,7 @@ GameObject:
   - component: {fileID: 3398661152709122766}
   - component: {fileID: 1898449478091174556}
   - component: {fileID: 1239201723970653285}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Map colors
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2088,7 +2090,7 @@ GameObject:
   - component: {fileID: 2613732347841475779}
   - component: {fileID: 6648727297702537163}
   - component: {fileID: 4535774518340291093}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Lesson progress
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2111,7 +2113,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 635.1, y: 315}
+  m_AnchoredPosition: {x: 635.1, y: 304.8}
   m_SizeDelta: {x: 176, y: 43}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &6648727297702537163
