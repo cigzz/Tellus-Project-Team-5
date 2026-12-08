@@ -56,6 +56,14 @@ License URL: https://creativecommons.org/licenses/by/4.0/
    License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
    Modifications: Recolored / resized for UI integration.
 
+4. "Light Awash" Kevin MacLeod (incompetech.com)
+    Licensed under Creative Commons: By Attribution 4.0 License
+    http://creativecommons.org/licenses/by/4.0/ 
+
+5. "New Direction" Kevin MacLeod (incompetech.com)
+    Licensed under Creative Commons: By Attribution 4.0 License
+    http://creativecommons.org/licenses/by/4.0/ 
+
 
 ================================================================================
 Pexels Photo ("Stars on Night Sky")
@@ -77,6 +85,20 @@ Recommended Citation:
 Fergason, R. L, Hare, T. M., & Laura, J. (2018). HRSC and MOLA Blended Digital
 Elevation Model at 200m v2. Astrogeology PDS Annex, U.S. Geological Survey.
 https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_global_200m
+
+================================================================================
+Pixabay Sound Effects
+Source: https://pixabay.com/sound-effects/
+License: Pixabay Content License (https://pixabay.com/service/license-summary/)
+================================================================================
+
+- Digital Click (357350)
+  Source: https://pixabay.com/sound-effects/film-special-effects-digital-click-357350/
+  License: Pixabay Content License
+
+- Click (345983)
+  Source: https://pixabay.com/sound-effects/film-special-effects-click-345983/
+  License: Pixabay Content License
 
 ================================================================================
 Public Domain / CC0 Assets

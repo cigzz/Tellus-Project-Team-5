@@ -16,6 +16,9 @@ public class SquashStretchButton : MonoBehaviour, IPointerClickHandler
     [SerializeField] private float stretchTime = 0.10f;
     [SerializeField] private float settleTime = 0.10f;
 
+    [Header("Sound (leave empty for default click)")]
+    [SerializeField] private AudioClip customClickSound;
+
     [Header("Events")]
     public UnityEvent onFinished;
     private Vector3 baseScale;
@@ -34,6 +37,11 @@ public class SquashStretchButton : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayButtonClickSFX(customClickSound);
+        }
+
         Play();
     }
 

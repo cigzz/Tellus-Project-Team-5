@@ -193,6 +193,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -571,6 +572,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -919,6 +921,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -2559,6 +2562,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -2724,6 +2728,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -2808,7 +2813,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8488926653082962242, guid: 879aff9ae51bf144bb11904207eb9ead, type: 3}
+  m_Sprite: {fileID: 7204943479737816420, guid: 6c1d1a1e3b52a07488ef29a2d6057871, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3133,6 +3138,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -5127,6 +5133,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -5545,7 +5552,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Fills while your plants cover enough of the planet and stay in a comfortable temperature range. If either slips, the bar starts over. Fill it to win.
+  m_text: Fills while your coverage is 40% or more of the planet and optimal  temperature range is maintained. If either slips, the bar starts over. Fill it to win.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -5699,6 +5706,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -6936,6 +6944,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 292487913}
   m_CullTransparentMesh: 1
+--- !u!1 &313900041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 313900042}
+  - component: {fileID: 313900043}
+  m_Layer: 0
+  m_Name: SFXSource
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &313900042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313900041}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -62.91826, y: 176.99832, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 770983493}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &313900043
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313900041}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -1058789344394508595, guid: 3b36a1f32cfb9ee4a8045571dfac461f, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &315686205
 GameObject:
   m_ObjectHideFlags: 0
@@ -8414,7 +8551,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[Description]'
+  m_text: 'The amount of coloring in your plant. Lower pigmentation is darker, resulting in lower albedo and higher local temperatures. Lower pigmentation mildly slows growth as it takes energy to produce and maintain. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -8767,6 +8904,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -9237,6 +9375,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -10356,6 +10495,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -10790,6 +10930,7 @@ MonoBehaviour:
   squashTime: 0.08
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -11069,6 +11210,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -11653,6 +11795,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -12793,6 +12936,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -13622,6 +13766,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -14002,6 +14147,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 687052030}
+  - component: {fileID: 687052031}
   m_Layer: 0
   m_Name: Audio
   m_TagString: Untagged
@@ -14031,6 +14177,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -41.799988}
   m_SizeDelta: {x: 736, y: 260.40002}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &687052031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687052029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6baf0906142fa2449b7e26e1bacb8bd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeController
+  masterScrollbar: {fileID: 764685081}
+  musicScrollbar: {fileID: 97896709}
+  sfxScrollbar: {fileID: 99688409}
 --- !u!1 &698402999
 GameObject:
   m_ObjectHideFlags: 0
@@ -14227,7 +14388,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'DNA is the currency a player gains overtime in relation to their planets overall health.  '
+  m_text: 'DNA is the currency a player gains overtime in relation to their plants global biomass and canopy. As coverage increases, DNA is exponential. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -14460,6 +14621,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -15193,6 +15355,58 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &770983491
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 770983493}
+  - component: {fileID: 770983492}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &770983492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770983491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 236dd154e5ceb2d4f94930d55ae5d8a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  mixer: {fileID: 24100000, guid: 3b36a1f32cfb9ee4a8045571dfac461f, type: 2}
+  musicSource: {fileID: 815742294}
+  sfxSource: {fileID: 313900043}
+  titleMusic: {fileID: 8300000, guid: 8ef659e0fd788bb43aa513f5ed81ccdc, type: 3}
+  gameMusic: {fileID: 8300000, guid: 5b3d3e3e1cbc81f4ea3918d355698079, type: 3}
+  buttonClick: {fileID: 8300000, guid: 47f98dee8db6de94ea7ad31c908e0165, type: 3}
+--- !u!4 &770983493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 770983491}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 62.91826, y: -176.99832, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 313900042}
+  - {fileID: 815742293}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &784496796
 GameObject:
   m_ObjectHideFlags: 0
@@ -15997,6 +16211,135 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &815742292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 815742293}
+  - component: {fileID: 815742294}
+  m_Layer: 0
+  m_Name: MusicSource
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &815742293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815742292}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -62.91826, y: 176.99832, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 770983493}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &815742294
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815742292}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 2184027103848559931, guid: 3b36a1f32cfb9ee4a8045571dfac461f, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.65
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &816277709
 GameObject:
   m_ObjectHideFlags: 0
@@ -16166,6 +16509,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -16509,6 +16853,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -18901,6 +19246,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -19166,6 +19512,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -19650,7 +19997,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gages
+  m_text: Gauges
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -20358,6 +20705,7 @@ MonoBehaviour:
   squashTime: 0.08
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -20536,7 +20884,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[Description]'
+  m_text: How much your plant prioritizes covering ground versus fully maturing. Higher spread decreases biomass growth rate and increases seeding rate.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -20690,6 +21038,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -21324,6 +21673,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -21958,6 +22308,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -22744,6 +23095,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -23988,6 +24340,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -29114,6 +29467,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -29297,6 +29651,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -29600,7 +29955,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[Description]'
+  m_text: 'This is the area of your plant''s leaves. More leaf surface area means more sunlight capture, growth, and DNA, but also more water usage through transpiration. Larger canopy also strengthens the effect of pigmentation by covering more of the planet in your pigment. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -29829,6 +30184,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -31344,6 +31700,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -31539,6 +31896,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -31734,6 +32092,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -32334,6 +32693,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -32669,7 +33029,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: The average temperature across the whole planet. Your plants grow best in a certain range, and too hot or too cold slows them down.
+  m_text: The average temperature of your plants across the whole planet. Your plants grow best in the optimal (green) range, and too hot or too cold slows them down. Temperature extremes will destroy plants.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -32962,6 +33322,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -33310,6 +33671,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -33812,6 +34174,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -35399,6 +35762,7 @@ MonoBehaviour:
   squashTime: 0.08
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -35726,6 +36090,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -36377,6 +36742,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -38464,6 +38830,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -38716,7 +39083,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[Description]'
+  m_text: The amount of water your plant uses to cool its surroundings. More water usage = cooler tiles and vice versa.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -39243,6 +39610,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -39437,7 +39805,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: How much water vapor is in the air. Plants release water into the air, so more plants usually means more humidity.
+  m_text: The average amount of water available to all your plants. Plants use water to grow and live. Traits significantly change plant water consumption (see traits page).
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -39535,7 +39903,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1673791577
 RectTransform:
   m_ObjectHideFlags: 0
@@ -39576,7 +39944,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Section
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -40932,6 +41300,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -41110,7 +41479,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Top bar gages '
+  m_text: 'Top bar gauges '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -41551,7 +41920,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Gages
+  m_text: 'Gauges
 
 '
   m_isRightToLeft: 0
@@ -42296,6 +42665,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -42451,6 +42821,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -42868,6 +43239,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -43475,7 +43847,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Average Humidity
+  m_text: Average Hydration
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -43884,6 +44256,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -44838,6 +45211,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -45304,6 +45678,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -46048,6 +46423,7 @@ MonoBehaviour:
   squashTime: 0.15
   stretchTime: 0.15
   settleTime: 0.15
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -48488,6 +48864,7 @@ MonoBehaviour:
   squashTime: 0.1
   stretchTime: 0.1
   settleTime: 0.1
+  customClickSound: {fileID: 0}
   onFinished:
     m_PersistentCalls:
       m_Calls:
@@ -50171,7 +50548,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'The share of the planet your plants cover. The color shows how healthy their world is: red is danger, yellow is safe for now, green is thriving.'
+  m_text: 'The share of the planet tiles your plant takes up. The color shows how healthy their world is: red is danger, yellow is safe for now, green is thriving.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
   m_sharedMaterial: {fileID: 994810748136718612, guid: 70ee50e00eadcb94d8a203c48cc4b238, type: 2}
@@ -50331,6 +50708,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 278909534}
+  - {fileID: 770983493}
   - {fileID: 1255623661}
   - {fileID: 168468600}
   - {fileID: 1982583704}
