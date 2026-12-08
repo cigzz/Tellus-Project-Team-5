@@ -273,10 +273,10 @@ namespace WorldSim
 
             legend.text = activeFilter switch
             {
-                Surveyed.Temperature => "Temperature   |   Blue-purple = cold   •   Green = mild   •   Red = hot",
-                Surveyed.Water => "Soil water   |   Red = dry   •   Green = moist   •   Blue = very wet",
-                Surveyed.Albedo => "Albedo   |   Dark = absorbs more light   •   Green = in between   •   White = reflects more",
-                _ => "Plant map   |   Darker plants = more plant material   •   Blue = open water   •   White = ice"
+                Surveyed.Temperature => "Temperature   |   Blue-purple = too cold  •  Green = mild  •  Red = too hot",
+                Surveyed.Water => "Soil water   |   Red = dry  •  Green = moist  •  Blue = too wet",
+                Surveyed.Albedo => "Albedo   |   Dark = absorbs more light (warmer)  •  Green = ideal  •  White = reflects sunlight (cooler)",
+                _ => "Plant map   |   Darker plants = higher/max growth  •  Blue = open water  •  White = ice"
             };
             // not every lesson uses all buttons so hides for now
             firstOption = secondOption = null;
@@ -330,8 +330,8 @@ namespace WorldSim
             bool ready = surveyed == Surveyed.All && activeFilter == Surveyed.None;
             string task = ready ? "You've tried all three filters. Which conditions would give your seed a good start?"
                 : "Start with Temperature, then try Water and Albedo. Click the active filter again to return to the plant map.";
-            string journal = $"{SurveyStatus(Surveyed.Temperature, "Temperature")}   •   " +
-                $"{SurveyStatus(Surveyed.Water, "Water")}   •   {SurveyStatus(Surveyed.Albedo, "Albedo")}";
+            string journal = $"{SurveyStatus(Surveyed.Temperature, "Temperature")}  •  " +
+                $"{SurveyStatus(Surveyed.Water, "Water")}  •  {SurveyStatus(Surveyed.Albedo, "Albedo")}";
             SetCopy("Get to know your planet", explanation, ReadMap(journal), task);
             if (ready) firstOption = "Make a prediction";
         }
@@ -350,12 +350,12 @@ namespace WorldSim
             float water = grid.GetField("water")[tile];
             float albedo = grid.GetField("albedo")[tile];
             float suitability = grid.GetField("suitability")[tile];
-            string values = $"Tile {tile % grid.Width}, {tile / grid.Width}   •   {temperature:0.0} °C   •   Soil water {water:0.00}   •   Albedo {albedo:0%}";
+            string values = $"Tile {tile % grid.Width}, {tile / grid.Width}  •  {temperature:0.0} °C  •  Soil water {water:0.00}  •  Albedo {albedo:0%}";
             if (lesson != Lesson.Seed) return $"{fallback}\n{values}";
             if (ticks.TickNumber == 0) return $"{values}\nPress Play to see how suitable this tile is.";
 
             string outcome = model.CanGrowAt(suitability) ? "Suitable now" : "Too harsh now";
-            return $"{values}\nSuitability {suitability:0.00}   •   {outcome}";
+            return $"{values}\nSuitability {suitability:0.00}  •  {outcome}";
         }
 
         // both options persist until correct answer is given
@@ -387,7 +387,7 @@ namespace WorldSim
 
             SetCopy("Watch growth and spread",
                 "Plants use CO2 from the air to build biomass, or plant material. Coverage tells you how much of the planet has plants.",
-                $"Biomass on your first tile {model.Growth.BSeed:0.0%} at planting, {biomass:0.0%} now\nTiles with plants {stats.Occupied:N0}   •   Planet coverage {stats.Coverage:0.000%}",
+                $"Biomass on your first tile {model.Growth.BSeed:0.0%} at planting, {biomass:0.0%} now\nTiles with plants {stats.Occupied:N0}  •  Planet coverage {stats.Coverage:0.000%}",
                 task);
             if (ready) firstOption = "Learn about DNA";
         }
@@ -409,7 +409,7 @@ namespace WorldSim
             TraitsModel dna = model.TraitUpgrades;
             string progressText = dna.Segments >= TraitsModel.MaxSegments
                 ? "Bank full" : $"Next segment {dna.SegmentProgress:0.0%}";
-            return $"DNA {dna.Segments}/{TraitsModel.MaxSegments} banked   •   {progressText}";
+            return $"DNA {dna.Segments}/{TraitsModel.MaxSegments} banked  •  {progressText}";
         }
 
         // after the lessons the player can switch between the live colony and the last experiment
@@ -418,9 +418,9 @@ namespace WorldSim
             PlantStats stats = model.Stats;
             // only tiles with plants count toward these averages
             string climate = stats.Occupied > 0
-                ? $"Colony {stats.MeanTemp:0.0} °C   •   Soil water {stats.MeanWater:0.00}   •   Suitability {stats.MeanSuitability:0.00}"
+                ? $"Colony {stats.MeanTemp:0.0} °C  •  Soil water {stats.MeanWater:0.00}  •  Suitability {stats.MeanSuitability:0.00}"
                 : "No plants are growing yet. Find a suitable tile and plant a seed.";
-            string status = $"Coverage {stats.Coverage:0.00%} / {coverageGoal:0.##%}   •   {DnaStatus()}";
+            string status = $"Coverage {stats.Coverage:0.00%} / {coverageGoal:0.##%}  •  {DnaStatus()}";
             if (showExperiment && experimentTitle != null)
             {
                 // shows live readings during the experiment and keeps the final result once it ends
@@ -428,7 +428,7 @@ namespace WorldSim
                 string data = $"Tiles with plants {beforeChange.Occupied:N0} to {sample.Occupied:N0}";
                 // only compare temperature and water if there were plants in both readings
                 if (beforeChange.Occupied > 0 && sample.Occupied > 0)
-                    data += $"   •   {beforeChange.MeanTemp:0.0} to {sample.MeanTemp:0.0} °C   •   Soil water {beforeChange.MeanWater:0.00} to {sample.MeanWater:0.00}";
+                    data += $"  •  {beforeChange.MeanTemp:0.0} to {sample.MeanTemp:0.0} °C  •  Soil water {beforeChange.MeanWater:0.00} to {sample.MeanWater:0.00}";
                 // the saved result stays put while the advice keeps using the live colony
                 string task = afterChange.HasValue ? ColonyTip(stats, sample.Occupied == 0 ? null : beforeChange.Occupied)
                     : ticks.Paused ? "Press Play to see how your colony responds to the new trait."
@@ -442,7 +442,7 @@ namespace WorldSim
                     $"between {endGame.VictoryMinTemperature:0.#} and {endGame.VictoryMaxTemperature:0.#} °C " +
                     $"for {endGame.VictoryHoldUpdates} consecutive growth updates.";
                 string hold = endGame.KeptPlaying ? "Free play" : $"Victory hold {endGame.VictoryProgress:0%}";
-                SetCopy("Grow a stable colony", conditions, $"{status}   •   {hold}\n{climate}", MonitorTip(stats));
+                SetCopy("Grow a stable colony", conditions, $"{status}  •  {hold}\n{climate}", MonitorTip(stats));
             }
 
             // only show actions for the menu and experiment when they are available
@@ -509,8 +509,8 @@ namespace WorldSim
                 ? "More water escapes through leaves. That can cool the plants, but it also dries out the soil faster."
                 : "Less water escapes through leaves, so more stays in the soil. Your plants also lose some of that cooling.",
             PlantAttribute.Pigmentation => raised
-                ? "Paler leaves reflect more sunlight, raising albedo. That can cool the surface but leave plants with less light for photosynthesis."
-                : "Darker leaves absorb more sunlight. That can warm the surface and give plants more light for photosynthesis.",
+                ? "Paler leaves reflect more sunlight, raising albedo. That can cool the surface and costs the plant less resources."
+                : "Darker leaves absorb more sunlight. That can warm the surface and pigmentation costs plant resources.",
             _ => raised
                 ? "Your plants spread to nearby suitable tiles faster, but each plant takes longer to grow."
                 : "Your plants grow faster where they already are, but take longer to spread to new tiles."

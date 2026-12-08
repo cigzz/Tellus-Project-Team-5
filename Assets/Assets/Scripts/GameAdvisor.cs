@@ -54,7 +54,7 @@ namespace WorldSim
 
         // --- canvas
         [Header("Canvas")]
-        [SerializeField] int sortingOrder = 10; // raise this if tiles still draw over the popup. Must be higher than the grid's canvas
+        [SerializeField] int sortingOrder = 8; // raise this if tiles still draw over the popup. Must be higher than the grid's canvas
 
         // --- popup references. Left empty, they are found by child name: Advisor Panel / Accent / Title / Text
         [Header("Popup (auto-found by name if empty)")]
@@ -118,12 +118,12 @@ namespace WorldSim
             if (prefab != null)
             {
                 go = Instantiate(prefab.gameObject);
-                go.name = "Game Advisor";
+                go.name = "GameAdvisor";
             }
             else
             {
                 // no prefab in Resources: build a bare canvas and let BuildPanel create the popup in code
-                go = new GameObject("Game Advisor", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+                go = new GameObject("GameAdvisor", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
                 go.AddComponent<GameAdvisor>();
             }
             SceneManager.MoveGameObjectToScene(go, scene);
@@ -135,6 +135,10 @@ namespace WorldSim
             if (world == null) { enabled = false; return; }
             planter = world.GetComponent<PlantPlacer>();
             if (planter == null) planter = FindAnyObjectByType<PlantPlacer>();
+
+            // put the advisor under the scene's Canvas, whichever spawner created it
+            GameObject sceneCanvas = GameObject.Find("Canvas");
+            if (sceneCanvas != null) transform.SetParent(sceneCanvas.transform, false);
 
             BuildPanel();
             startTime = Time.unscaledTime;
@@ -471,8 +475,8 @@ namespace WorldSim
 
             // Enforced even for a prefab's own canvas: overlay mode draws after every camera,
             // and the sort order decides the stacking against other overlay canvases.
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.overrideSorting = true; // also covers the case where this canvas ends up nested under another
+            canvas.renderMode = RenderMode.WorldSpace;
+            //canvas.overrideSorting = true; // also covers the case where this canvas ends up nested under another
             canvas.sortingOrder = sortingOrder;
 
             // find the popup pieces by name unless they were assigned in the inspector

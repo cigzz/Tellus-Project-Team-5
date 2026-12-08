@@ -3806,9 +3806,9 @@ MonoBehaviour:
     indexList: 
     amount: 1
     textures:
-    - {fileID: 11400000, guid: b754711839a4d75439480425fdc0dd67, type: 2}
+    - {fileID: 11400000, guid: eeaf242373a2de142872a57706d58f55, type: 2}
     - {fileID: 11400000, guid: a8f198ed0edc1c14996043e5ea0dae5b, type: 2}
-    - {fileID: 11400000, guid: 51bbe27f4aa13d149a71564437a7cb6f, type: 2}
+    - {fileID: 11400000, guid: 98b3551d8f4b03845b2c0cc5a0cf5bfe, type: 2}
   variantSeed: 1
   pigmentNoShift: 0.2
   pigmentFullShift: 0.94
@@ -13117,7 +13117,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 2
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 278909533}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -18530,7 +18530,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 278909533}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -42261,7 +42261,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -191498146633617320, guid: ceae28103bdc0c043a4b4f50efa49c5c, type: 3}
+  m_Sprite: {fileID: 8150554247321990968, guid: 8028b340dd52c60459d2b81f352ff973, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -45820,7 +45820,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1950000001
 RectTransform:
   m_ObjectHideFlags: 0
