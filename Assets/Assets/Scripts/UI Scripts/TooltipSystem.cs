@@ -81,9 +81,6 @@ public class TooltipSystem : MonoBehaviour
         new Entry("TraitsButton", "Traits",
             "Change your plant's traits using DNA. Different conditions need different traits.",
             TraitsPage),
-        new Entry("Options", "Options",
-            "Save your game, adjust settings, or exit.",
-            NoPage),
     };
 
     static readonly Entry PauseTooltip = new Entry("", "Play / Pause",
@@ -302,8 +299,25 @@ public class TooltipSystem : MonoBehaviour
 
     void FindOptionsMenu()
     {
-        optionsMenu = FindChild(canvas.transform, "Options Menu");
+        optionsMenu = FindOptionsMenuRoot();
         helpPages = FindChild(optionsMenu, "Setting Groups", "Help Pages");
+        // The Options Menu now lives on its own canvas, so look through every root canvas
+        Transform FindOptionsMenuRoot()
+        {
+            // main canvas first, in case it is ever moved back
+            Transform found = FindChild(canvas.transform, "Options Menu");
+            if (found != null) return found;
+
+            foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsInactive.Include))
+            {
+                if (!c.isRootCanvas) continue;
+                found = FindChild(c.transform, "Options Menu");
+                if (found != null) return found;
+            }
+
+            Debug.LogWarning("TooltipSystem: Options Menu not found under any canvas.");
+            return null;
+        }
 
         Transform helpTab = FindChild(optionsMenu, "Tabs", "Help Button", "Button");
         if (helpTab != null) helpTabButton = helpTab.GetComponent<SquashStretchButton>();
@@ -371,6 +385,13 @@ public class TooltipSystem : MonoBehaviour
         foreach (Transform page in helpPages)
             page.gameObject.SetActive(false);
 
+        // The menu's own canvas has to be on too, now that it isn't inside the main canvas
+        Canvas menuCanvas = optionsMenu.GetComponentInParent<Canvas>(true);
+        if (menuCanvas != null)
+        {
+            menuCanvas.gameObject.SetActive(true);
+            menuCanvas.enabled = true;
+        }
         SetActive(optionsMenu, true);
         helpTabButton.onFinished.Invoke();
         tocButtons[Key(guidePage.name)].onFinished.Invoke();
