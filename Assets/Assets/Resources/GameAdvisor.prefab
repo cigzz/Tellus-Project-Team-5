@@ -253,7 +253,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8034578af2c3cf40adb0f88998fb2fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldSim.GameAdvisor
-  sortingOrder: 60
+  sortingOrder: 10
   panel: {fileID: 2818470054590593314}
   accent: {fileID: 4151048548223117437}
   titleText: {fileID: 8167849515617392081}
